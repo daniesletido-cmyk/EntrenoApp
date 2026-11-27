@@ -93,6 +93,25 @@ Toda sesión de natación en análisis, programación, almacenamiento (`sessions
   - Priorizar días de CrossFit/Box con empuje horizontal/inclinado (press banca, flexiones, fondos en anillas, aperturas) y trabajo de core directo (toes-to-bar, hollow hold, planchas, GHD/rueda abdominal), ya que **no generan impacto en piernas** ni interfieren con la preparación del Maratón de Madrid.
   - En recomendaciones de accesorios post-entreno o sesiones de fuerza en casa/box, incluir progresiones seguras para pecho y abdomen sin comprometer la recuperación de carrera ni la postura escapular.
 
+---
+
+# REGLA INMUTABLE: FORMATO DE PDFs DE ENTRENAMIENTO (MODO MÓVIL / GYM VIEW / ZERO ZOOM)
+
+Siempre que diseñes o generes un archivo PDF de entrenamiento para Dani:
+1. **Formato Pantalla Móvil 9:16 (Zero Zoom Obligatorio)**:
+   - Prohibido maquetar en formato folio A4 tradicional que obligue a pellizcar la pantalla en el box.
+   - Usar `@page { size: 110mm 195mm; margin: 4mm 5mm; }` (proporción vertical 9:16 de smartphone) para que cada página llene al 100% el ancho de la pantalla del teléfono sin scroll horizontal.
+   - Tipografía grande y de alto contraste: títulos en 9.5-12pt, métricas en 8.5-10pt bold y píldoras destacadas legibles a un metro de distancia.
+2. **Optimización Extrema de Peso (< 1.5 MB, Cero Parpadeo y Cero Bloqueos)**:
+   - Toda imagen fotográfica debe optimizarse y redimensionarse previamente (resolución web/móvil ~480px, calidad JPEG ~75-80%, ~30-40 KB por imagen).
+   - El peso total del archivo PDF nunca debe superar 1.5 MB para evitar que sature la memoria del visor móvil y provoque parpadeos o cuelgues.
+3. **Estructura Visual con Fotos Reales y Botones Táctiles**:
+   - Usar siempre fotografías reales de atletas ejecutando el movimiento en un box/gimnasio (prohibido muñecos de palo o dibujos esquemáticos).
+   - Botones táctiles grandes para vídeos técnicos (1-tap a YouTube).
+   - Cues biomecánicos del fisioterapeuta directos al grano en una sola frase en negrita.
+   - Desglose estructurado por pantallas: Calentamiento, Bloques de Fuerza (máx. 2 ejercicios grandes por pantalla), Metcon/WOD con reloj visual, y Finisher/Descarga.
+
+
 
 
 
