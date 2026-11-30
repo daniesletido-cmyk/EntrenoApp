@@ -26,7 +26,7 @@ def get_base64_img(filename):
 img_catcow = get_base64_img("cat_cow_mobility_stretch_1795951247346.jpg")
 img_pvc = get_base64_img("pvc_pass_throughs_mobility_1795771487067.jpg")
 img_db_bench = get_base64_img("dumbbell_chest_flyes_bench_1795771536696.jpg")
-img_db_row = get_base64_img("ring_rows_crossfit_1796037926417.jpg")
+img_db_row = get_base64_img("face_pulls_exercise_1795715253791.jpg")
 img_dips = get_base64_img("parallel_bar_dips_exercise_1795951256316.jpg")
 img_t2b = get_base64_img("hanging_knee_raises_1795715307066.jpg")
 img_bike = get_base64_img("air_bike_sprint_1795715279557.jpg")
@@ -489,31 +489,31 @@ html_content = f"""<!DOCTYPE html>
       </div>
     </div>
 
-    <h2><span style="color:#0284c7;font-size:9pt;font-weight:900;">●</span> Ejercicio 1B: Remo en Anillas (Ring Rows)</h2>
+    <h2><span style="color:#0284c7;font-size:9pt;font-weight:900;">●</span> Ejercicio 1B: Face Pulls con Banda Elástica (o Polea)</h2>
 
     <div class="m-card back">
       <div class="card-row">
         <div class="card-thumb">
-          <img src="{img_db_row}" alt="Remo en Anillas Ring Rows">
-          <div class="card-label-tag">ESPALDA</div>
+          <img src="{img_db_row}" alt="Face Pulls con Banda">
+          <div class="card-label-tag">POSTURA</div>
         </div>
         <div class="card-content">
           <div class="card-head-row">
-            <span class="card-name">Remo en Anillas (Ring Rows)</span>
-            <a href="https://www.youtube.com/watch?v=xhlRe1bA1oE" class="btn-video" target="_blank">{svg_play}Técnica</a>
+            <span class="card-name">Face Pulls con Banda / Polea</span>
+            <a href="https://www.youtube.com/watch?v=rep-qVOkqgk" class="btn-video" target="_blank">{svg_play}Técnica</a>
           </div>
           <div class="metrics-strip">
-            <span class="pill-main">4 SERIES x 12-15 REPS</span>
-            <span class="pill-sub">Pausa 1" Arriba</span>
+            <span class="pill-main">4 SERIES x 15-20 REPS</span>
+            <span class="pill-sub">Pausa 1" Atrás</span>
             <span class="pill-green">Desc. 60"</span>
           </div>
           <div style="font-size: 6.8pt; color: #475569;">
-            <strong style="color:#0f172a;">Ejecución:</strong> Cuerpo en plancha inclinada (cuanto más horizontal, más intenso). Tira de las anillas hacia el pecho manteniendo los codos pegados al costado.
+            <strong style="color:#0f172a;">Ejecución:</strong> Banda anclada al rack a altura de la cara. Tira separando las manos hacia las orejas con codos altos y pulgares apuntando atrás.
           </div>
         </div>
       </div>
       <div class="card-footer-cue">
-        <span class="tag-shield">[POSTURA]</span> Mantén glúteos y abdomen firmes para que la cadera no caiga. Cero carga lumbar y tracción escapular limpia para compensar el pecho.
+        <span class="tag-shield">[SALUD ESCAPULAR]</span> Antagonista perfecto del press de pecho: abre la caja torácica para correr erguido con cero carga lumbar ni impacto en piernas.
       </div>
     </div>
   </div>
