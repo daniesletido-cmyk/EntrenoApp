@@ -2,7 +2,7 @@
  * Servicio unificado de persistencia, sincronización y diagnóstico de sueño (Zepp / Amazfit)
  */
 
-import { getDb } from "@/lib/db";
+import { getDb, flushDbPersistence } from "@/lib/db";
 import { upsertSleepLog, SleepRow } from "@/lib/repo/sleep";
 import { upsertRecovery } from "@/lib/repo/recovery";
 import { isSupabaseConfigured, upsertSleepToSupabase } from "@/lib/supabase";
@@ -112,6 +112,13 @@ export async function ingestSleepRecords(records: NormalizedSleepRecord[]): Prom
       `).run(JSON.stringify(info));
     } catch (err) {
       console.warn("[SleepSyncService] Error guardando settings de sync:", err);
+    }
+
+    // 5. Persistir inmediatamente en Vercel Blob si estamos en entorno serverless
+    try {
+      await flushDbPersistence();
+    } catch (blobErr) {
+      console.warn("[SleepSyncService] Aviso flushDbPersistence:", blobErr);
     }
   }
 

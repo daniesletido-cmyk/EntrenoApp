@@ -191,7 +191,7 @@ export function autoSyncZepp(force: boolean = false): { success: boolean; count:
 
       const dayMetrics = metricsByDate[date] || {};
       const hrv_rmssd = dayMetrics.sleep_hrv ?? dayMetrics.hrv_baseline ?? null;
-      const resting_hr = dayMetrics.sleep_rhr ?? dayMetrics.resting_hr ?? dayMetrics.rhr_baseline ?? null;
+      const resting_hr = dayMetrics.sleep_rhr ?? dayMetrics.resting_hr ?? dayMetrics.rhr_baseline ?? dayMetrics.device_resting_hr ?? null;
       const respiratory_rate = dayMetrics.respiratory_rate ?? null;
 
       const notesArr: string[] = [];
@@ -230,7 +230,7 @@ export function autoSyncZepp(force: boolean = false): { success: boolean; count:
         const hours = spo2Min > 0 ? Number((spo2Min / 60).toFixed(2)) : 7.6;
         const score = dayMetrics.readiness ? Math.min(100, Math.round(dayMetrics.readiness)) : 80;
         const hrv_rmssd = dayMetrics.sleep_hrv ?? dayMetrics.hrv_baseline ?? null;
-        const resting_hr = dayMetrics.sleep_rhr ?? dayMetrics.resting_hr ?? dayMetrics.rhr_baseline ?? null;
+        const resting_hr = dayMetrics.sleep_rhr ?? dayMetrics.resting_hr ?? dayMetrics.rhr_baseline ?? dayMetrics.device_resting_hr ?? null;
         const respiratory_rate = dayMetrics.respiratory_rate ?? null;
         const deep_min = Math.round(hours * 60 * 0.18);
         const rem_min = Math.round(hours * 60 * 0.22);

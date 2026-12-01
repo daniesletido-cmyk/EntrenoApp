@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { refreshDbFromBlobIfNewer } from "@/lib/db";
 import { listSleepBetween, SleepRow } from "@/lib/repo/sleep";
 import { isSupabaseConfigured, fetchSleepFromSupabase } from "@/lib/supabase";
 import { parseUniversalSleepPayload } from "@/lib/sleep-parser";
@@ -24,6 +25,10 @@ export async function GET(req: NextRequest) {
     try {
       const { autoSyncZepp } = await import("@/lib/zepp-auto-sync");
       autoSyncZepp(false);
+    } catch {}
+  } else {
+    try {
+      await refreshDbFromBlobIfNewer();
     } catch {}
   }
 
