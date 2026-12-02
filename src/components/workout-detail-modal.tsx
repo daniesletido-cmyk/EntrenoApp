@@ -406,10 +406,9 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="surface animate-in"
+        className="surface animate-in w-full max-w-5xl"
         style={{
-          width: "min(820px, 100%)",
-          maxHeight: "min(760px, 94vh)",
+          maxHeight: "min(820px, 94vh)",
           display: "flex",
           flexDirection: "column",
           boxShadow: "0 20px 50px rgba(0,0,0,0.6)",
@@ -418,41 +417,19 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           overflow: "hidden",
         }}
       >
-        {/* Cabecera modal */}
-        <div
-          style={{
-            padding: "var(--space-4)",
-            borderBottom: "1px solid var(--color-border)",
-            background: "var(--color-surface-raised)",
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            gap: "var(--space-3)",
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: "var(--radius-md)",
-                backgroundColor: "var(--color-brand-subtle)",
-                color: "var(--color-brand)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <IconComp size={24} />
+        {/* Cabecera modal responsiva (PC 1 línea + botones h-9; Móvil título ancho completo + fila deslizable) */}
+        <div className="relative px-4 py-3.5 sm:px-5 sm:py-4 border-b border-zinc-200 bg-white flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0 w-full md:w-auto pr-9 md:pr-0">
+            <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+              <IconComp size={20} />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-bold text-base sm:text-lg text-zinc-900 leading-tight">
+                <h2 className="font-bold text-base sm:text-xl text-zinc-900 leading-snug md:truncate">
                   {session?.planned_code || (session?.discipline ? DISCIPLINE_LABEL[session.discipline] : "Entrenamiento")}
                 </h2>
                 <span
-                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
+                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0"
                   style={{
                     backgroundColor: statusInfo.bg,
                     color: statusInfo.color,
@@ -461,9 +438,9 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                   {statusInfo.label}
                 </span>
               </div>
-              <div className="text-xs text-zinc-500 flex items-center gap-1.5 mt-1">
-                <Calendar size={12} />
-                <span>
+              <div className="text-xs text-zinc-500 flex items-center gap-1.5 mt-0.5">
+                <Calendar size={12} className="shrink-0" />
+                <span className="truncate">
                   {session?.date
                     ? new Date(`${session.date}T12:00:00`).toLocaleDateString("es-ES", {
                         weekday: "long",
@@ -473,17 +450,25 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     : "—"}
                 </span>
                 <span>•</span>
-                <span>{session?.discipline ? DISCIPLINE_LABEL[session.discipline] : ""}</span>
+                <span className="shrink-0">{session?.discipline ? DISCIPLINE_LABEL[session.discipline] : ""}</span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            className="md:hidden absolute top-3.5 right-3.5 h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+            aria-label="Cerrar"
+            onClick={onClose}
+          >
+            <X size={18} />
+          </button>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] pb-0.5 md:pb-0 shrink-0">
             {session && (
               <button
                 type="button"
-                className="btn btn-secondary text-xs flex items-center gap-1.5"
-                style={{ padding: "0.32rem 0.65rem" }}
+                className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 onClick={async () => {
                   await copyWorkoutToClipboard(session);
                   setCopiedSession(true);
@@ -498,23 +483,28 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             {session && (
               <button
                 type="button"
-                className="btn btn-primary text-xs flex items-center gap-1.5 harbiz-press"
-                style={{
-                  padding: "0.32rem 0.65rem",
-                  background: "var(--color-brand)",
-                  color: "#ffffff",
-                  border: "none",
-                }}
+                className="h-9 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 onClick={() => setShareCardOpen(true)}
-                title="Generar tarjeta resumen 9:16 para descargar o compartir"
+                title="Generar tarjeta resumen 9:16"
               >
                 <Sparkles size={13} />
-                <span>Tarjeta Resumen</span>
+                <span>Tarjeta 9:16</span>
               </button>
             )}
+            {isRunning && session && (
+              <a
+                href={`/api/sessions/${session.id}/gpx`}
+                download
+                className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 no-underline"
+                title="Descargar ruta GPX con avisos para Suunto"
+              >
+                <Navigation size={13} className="text-emerald-600" />
+                <span>GPX (POIs)</span>
+              </a>
+            )}
             <button
-              className="btn btn-secondary text-xs flex items-center gap-1"
-              style={{ padding: "0.32rem 0.65rem" }}
+              type="button"
+              className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               disabled={uploadingFit}
               onClick={() => modalFileInputRef.current?.click()}
               title="Cargar archivo .FIT para esta sesión"
@@ -524,8 +514,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             </button>
             {onEdit && session && (
               <button
-                className="btn btn-ghost text-xs"
-                style={{ padding: "0.32rem 0.55rem" }}
+                type="button"
+                className="h-9 px-3 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-semibold inline-flex items-center shrink-0 cursor-pointer"
                 onClick={() => {
                   onClose();
                   onEdit(session.id);
@@ -534,14 +524,19 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 Editar
               </button>
             )}
-            <button className="btn btn-ghost btn-icon" aria-label="Cerrar" onClick={onClose}>
+            <button
+              type="button"
+              className="hidden md:inline-flex h-9 w-9 rounded-lg items-center justify-center text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 shrink-0 cursor-pointer"
+              aria-label="Cerrar"
+              onClick={onClose}
+            >
               <X size={18} />
             </button>
           </div>
         </div>
 
         {/* Barra de pestañas (4 pestañas limpias, sin recortes ni scrollbars visibles) */}
-        <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 py-2.5 border-b border-zinc-200 bg-white">
+        <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 sm:px-5 py-2.5 border-b border-zinc-200 bg-white shrink-0">
           <button
             type="button"
             className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
@@ -688,15 +683,84 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     );
                   })()}
 
-                  {/* Estructura visual del Entrenamiento (Ejercicios, Series, Pesos kg, Ritmos min/km) */}
+                  {/* Estructura visual del Entrenamiento + Notas rápidas Fisio/Nutrición en 2 columnas en PC */}
                   {session.notes && (
-                    <div className="p-4 rounded-2xl bg-white border border-zinc-200">
-                      <WorkoutStructuredNotes
-                        notes={session.notes}
-                        discipline={session.discipline}
-                        distanceKm={session.distance_km}
-                        durationMin={session.duration_min}
-                      />
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      <div className="lg:col-span-8 p-4 rounded-2xl bg-white border border-zinc-200 min-w-0">
+                        <WorkoutStructuredNotes
+                          notes={session.notes}
+                          discipline={session.discipline}
+                          distanceKm={session.distance_km}
+                          durationMin={session.duration_min}
+                          hideSummaryHeader={true}
+                          hideExtras={true}
+                        />
+                      </div>
+
+                      <div className="lg:col-span-4 space-y-3 min-w-0">
+                        {/* Tarjeta rápida: Fisio, Nutrición & Coach */}
+                        {(() => {
+                          const txt = session.notes || "";
+                          const hydrationMatch = txt.match(/(?:hidrataci[oó]n|agua)[^:\n]*:\s*([^\n]+)/i);
+                          const nutritionMatch = txt.match(/(?:nutrici[oó]n|media ma[nñ]ana|pre-?entreno|post-?entreno)[^:\n]*:\s*([^\n]+)/i);
+                          const strategyMatch = txt.match(/(?:clave|estrategia|fisio|t[eé]cnica)[^:\n]*:\s*([^\n]+)/i);
+                          const hasFeedback = structuredFeedback?.verdict || structuredFeedback?.intensityCheck;
+                          return (
+                            <div className="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200 space-y-3">
+                              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                                <Brain size={13} className="text-red-600" />
+                                <span>Fisio, Nutrición &amp; Coach</span>
+                              </div>
+
+                              {hasFeedback && (
+                                <div className="p-3 rounded-xl bg-white border border-zinc-200 text-xs space-y-1">
+                                  <div className="font-bold text-zinc-900">
+                                    {structuredFeedback?.verdict || "Feedback de la sesión"}
+                                  </div>
+                                  {structuredFeedback?.intensityCheck && (
+                                    <p className="text-zinc-600 leading-relaxed line-clamp-3">
+                                      {structuredFeedback.intensityCheck}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+
+                              {strategyMatch && (
+                                <div className="text-xs text-zinc-700 leading-relaxed">
+                                  <strong className="text-zinc-900 block mb-0.5">Clave técnica:</strong>
+                                  <span>{strategyMatch[1].trim()}</span>
+                                </div>
+                              )}
+
+                              {hydrationMatch && (
+                                <div className="text-xs text-zinc-700 leading-relaxed border-t border-zinc-200 pt-2.5 flex items-start gap-2">
+                                  <Droplets size={14} className="text-sky-600 shrink-0 mt-0.5" />
+                                  <div>
+                                    <strong className="text-zinc-900 block mb-0.5">Hidratación:</strong>
+                                    <span>{hydrationMatch[1].trim()}</span>
+                                  </div>
+                                </div>
+                              )}
+
+                              {nutritionMatch && (
+                                <div className="text-xs text-zinc-700 leading-relaxed border-t border-zinc-200 pt-2.5 flex items-start gap-2">
+                                  <UtensilsCrossed size={14} className="text-emerald-600 shrink-0 mt-0.5" />
+                                  <div>
+                                    <strong className="text-zinc-900 block mb-0.5">Nutrición:</strong>
+                                    <span>{nutritionMatch[1].trim()}</span>
+                                  </div>
+                                </div>
+                              )}
+
+                              {!hasFeedback && !strategyMatch && !hydrationMatch && !nutritionMatch && (
+                                <div className="text-xs text-zinc-600 leading-relaxed">
+                                  {rpeDescription(session.rpe)}. Mantén hidratación constante y registra tus sensaciones al terminar.
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
                     </div>
                   )}
 

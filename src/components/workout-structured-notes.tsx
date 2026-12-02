@@ -35,6 +35,8 @@ interface WorkoutStructuredNotesProps {
   durationMin?: number | null;
   className?: string;
   compactHoy?: boolean;
+  hideSummaryHeader?: boolean;
+  hideExtras?: boolean;
 }
 
 interface NutritionTimelineItem {
@@ -627,6 +629,8 @@ export function WorkoutStructuredNotes({
   durationMin,
   className = "",
   compactHoy = false,
+  hideSummaryHeader = false,
+  hideExtras = false,
 }: WorkoutStructuredNotesProps) {
   const [showNutrition, setShowNutrition] = useState(!compactHoy);
   const [showMental, setShowMental] = useState(!compactHoy);
@@ -1059,142 +1063,227 @@ export function WorkoutStructuredNotes({
     );
   }
 
-  // 2. RENDERIZADO LIMPIO ESTILO WODLAB PARA RUNNING, NATACIÓN Y DESCANSO
-  return (
-    <div className={`w-full flex flex-col gap-4 overflow-hidden text-sm ${className}`}>
-      {/* Cabecera */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2 font-mono font-bold text-[11px] uppercase tracking-wider text-zinc-700">
-          {isSwim ? (
-            <Waves size={14} style={{ color: themeColor }} />
-          ) : isRest ? (
-            <HeartPulse size={14} style={{ color: themeColor }} />
-          ) : (
-            <Activity size={14} style={{ color: themeColor }} />
-          )}
-          <span>{parsed.header || "Estructura del Entrenamiento"}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          {metrics.totalBadge && (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 font-mono text-xs font-semibold text-zinc-900">
-              <span className="text-zinc-500 font-sans font-medium text-[11px]">Total:</span>
-              <span>{metrics.totalBadge}</span>
-            </div>
-          )}
-          {copyButton}
-        </div>
-      </div>
+  // 2. RENDERIZADO VISUAL ESTILO GARMIN / TRAININGPEAKS PARA RUNNING, NATACIÓN Y DESCANSO
+  const stripRedundantPhasePrefix = (line: string) =>
+    line
+      .replace(/^(?:🟢|⚡|🔵)?\s*(?:calentamiento|parte\s*principal(?:\s*\([^)]*\))?|bloque\s*principal|vuelta\s*a\s*la\s*calma)(?:\s*\([^)]*\))?\s*[:\-–]\s*/i, "")
+      .trim();
 
-      {/* Bloques Estructurados con divisores finos 1px */}
-      <div className="divide-y divide-zinc-200 border-t border-zinc-200">
+  const extractWeight = (badge?: string | null, fallback = 0) => {
+    if (!badge) return fallback;
+    const kmMatch = badge.match(/([\d.]+)\s*km/i);
+    if (kmMatch) return parseFloat(kmMatch[1]) || fallback;
+    const mMatch = badge.match(/([\d.]+)\s*m\b/i);
+    if (mMatch) return parseFloat(mMatch[1]) || fallback;
+    const minMatch = badge.match(/([\d.]+)\s*min/i);
+    if (minMatch) return parseFloat(minMatch[1]) || fallback;
+    return fallback;
+  };
+
+  const hasWarmup = parsed.warmupLines.length > 0;
+  const hasMain = parsed.mainLines.length > 0;
+  const hasCooldown = parsed.cooldownLines.length > 0;
+  const wVal = hasWarmup ? extractWeight(metrics.warmup.badgeLabel, 15) : 0;
+  const mVal = hasMain ? extractWeight(metrics.main.badgeLabel, 75) : 0;
+  const cVal = hasCooldown ? extractWeight(metrics.cooldown.badgeLabel, 10) : 0;
+  const totalWeight = wVal + mVal + cVal;
+  const wPct = totalWeight > 0 ? Math.round((wVal / totalWeight) * 100) : 0;
+  const cPct = totalWeight > 0 ? Math.round((cVal / totalWeight) * 100) : 0;
+  const mPct = totalWeight > 0 ? Math.max(0, 100 - wPct - cPct) : 0;
+
+  return (
+    <div className={`w-full flex flex-col gap-3.5 overflow-hidden text-sm ${className}`}>
+      {/* Cabecera (oculta en modal para no duplicar KPIs) */}
+      {!hideSummaryHeader && (
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2 font-mono font-bold text-[11px] uppercase tracking-wider text-zinc-700">
+            {isSwim ? (
+              <Waves size={14} style={{ color: themeColor }} />
+            ) : isRest ? (
+              <HeartPulse size={14} style={{ color: themeColor }} />
+            ) : (
+              <Activity size={14} style={{ color: themeColor }} />
+            )}
+            <span>{parsed.header || "Estructura del Entrenamiento"}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            {metrics.totalBadge && (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 font-mono text-xs font-semibold text-zinc-900">
+                <span className="text-zinc-500 font-sans font-medium text-[11px]">Total:</span>
+                <span>{metrics.totalBadge}</span>
+              </div>
+            )}
+            {copyButton}
+          </div>
+        </div>
+      )}
+
+      {/* Barra gráfica de distribución proporcional (Garmin / TrainingPeaks) */}
+      {!isRest && totalWeight > 0 && (hasWarmup || hasCooldown) && (
+        <div className="space-y-1.5">
+          <div className="h-2.5 w-full rounded-full overflow-hidden flex gap-0.5 bg-zinc-100">
+            {wPct > 0 && (
+              <div
+                className="h-full bg-sky-500 transition-all"
+                style={{ width: `${wPct}%` }}
+                title={`Calentamiento ${wPct}%`}
+              />
+            )}
+            {mPct > 0 && (
+              <div
+                className="h-full bg-red-600 transition-all"
+                style={{ width: `${mPct}%` }}
+                title={`Parte Principal ${mPct}%`}
+              />
+            )}
+            {cPct > 0 && (
+              <div
+                className="h-full bg-emerald-500 transition-all"
+                style={{ width: `${cPct}%` }}
+                title={`Vuelta a la Calma ${cPct}%`}
+              />
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-zinc-600">
+            {wPct > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-sky-500" />
+                <span>{wPct}% Calentamiento</span>
+              </span>
+            )}
+            {mPct > 0 && (
+              <span className="inline-flex items-center gap-1.5 text-zinc-900 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-red-600" />
+                <span>{mPct}% Parte Principal</span>
+              </span>
+            )}
+            {cPct > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span>{cPct}% Vuelta a la Calma</span>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Tarjetas limpias por bloque con borde izquierdo de color */}
+      <div className="space-y-3">
         {/* 1. CALENTAMIENTO */}
         {parsed.warmupLines.length > 0 && (
-          <div className="py-4 space-y-2">
+          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-900">
-                <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-                <span>1. Calentamiento & Activación</span>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                Calentamiento
+              </span>
               {metrics.warmup.badgeLabel && (
-                <span className="font-mono text-xs font-medium text-zinc-600">
+                <span className="font-mono text-sm font-extrabold text-zinc-900">
                   {metrics.warmup.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.warmup.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-zinc-100 text-zinc-800 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
-                <Gauge size={13} className="shrink-0 text-zinc-600" />
-                <span className="leading-snug">Ritmo: {metrics.warmup.pace}</span>
+              <div className="inline-flex items-center gap-1.5 bg-sky-50 text-sky-900 border border-sky-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+                <Gauge size={13} className="shrink-0 text-sky-600" />
+                <span className="leading-snug">{metrics.warmup.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1.5 text-zinc-700 text-sm leading-relaxed">
-              {parsed.warmupLines.map((l, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  {parsed.warmupLines.length > 1 && <span className="text-zinc-400 font-bold">•</span>}
-                  <span>{renderFormattedText(l)}</span>
-                </div>
-              ))}
+            <div className="space-y-1 text-zinc-700 text-xs sm:text-sm leading-relaxed">
+              {parsed.warmupLines
+                .map(stripRedundantPhasePrefix)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((l, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <span className="text-sky-500 font-bold">•</span>
+                    <span>{renderFormattedText(l)}</span>
+                  </div>
+                ))}
             </div>
           </div>
         )}
 
         {/* 2. PARTE PRINCIPAL / MOVILIDAD / BLOQUE CLAVE */}
         {parsed.mainLines.length > 0 && (
-          <div className="py-4 space-y-2">
+          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-red-600 bg-white p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                <span className="w-2 h-2 rounded-full bg-red-600 shrink-0" />
-                <span>
-                  {isRest
-                    ? "Movilidad & Recuperación Activa"
-                    : isSwim
-                    ? "2. Bloque Principal & Técnica en Agua"
-                    : "2. Parte Principal (Trabajo Clave)"}
-                </span>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-red-600">
+                {isRest
+                  ? "Movilidad & Recuperación Activa"
+                  : isSwim
+                  ? "Bloque Principal"
+                  : "Parte Principal"}
+              </span>
               {metrics.main.badgeLabel && (
-                <span className="font-mono text-xs font-semibold text-zinc-900">
+                <span className="font-mono text-sm font-extrabold text-zinc-900">
                   {metrics.main.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.main.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-red-50 text-red-900 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+              <div className="inline-flex items-center gap-1.5 bg-red-50 text-red-900 border border-red-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
                 <Gauge size={13} className="shrink-0 text-red-600" />
-                <span className="leading-snug">{isSwim ? "Objetivo:" : "Ritmo:"} {metrics.main.pace}</span>
+                <span className="leading-snug">{metrics.main.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1.5 text-zinc-800 text-sm leading-relaxed">
-              {parsed.mainLines.map((l, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  {parsed.mainLines.length > 1 && <span className="text-red-600 font-bold">•</span>}
-                  <span>{renderFormattedText(l)}</span>
-                </div>
-              ))}
+            <div className="space-y-1 text-zinc-800 text-xs sm:text-sm leading-relaxed">
+              {parsed.mainLines
+                .map(stripRedundantPhasePrefix)
+                .filter(Boolean)
+                .slice(0, 3)
+                .map((l, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <span className="text-red-600 font-bold">•</span>
+                    <span>{renderFormattedText(l)}</span>
+                  </div>
+                ))}
             </div>
           </div>
         )}
 
         {/* 3. VUELTA A LA CALMA */}
         {parsed.cooldownLines.length > 0 && (
-          <div className="py-4 space-y-2">
+          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-700">
-                <span className="w-2 h-2 rounded-full bg-zinc-400 shrink-0" />
-                <span>3. Vuelta a la Calma & Recuperación</span>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Vuelta a la Calma
+              </span>
               {metrics.cooldown.badgeLabel && (
-                <span className="font-mono text-xs font-medium text-zinc-600">
+                <span className="font-mono text-sm font-extrabold text-zinc-900">
                   {metrics.cooldown.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.cooldown.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-zinc-100 text-zinc-800 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
-                <Gauge size={13} className="shrink-0 text-zinc-500" />
-                <span className="leading-snug">Ritmo: {metrics.cooldown.pace}</span>
+              <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-900 border border-emerald-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+                <Gauge size={13} className="shrink-0 text-emerald-600" />
+                <span className="leading-snug">{metrics.cooldown.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1.5 text-zinc-700 text-sm leading-relaxed">
-              {parsed.cooldownLines.map((l, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  {parsed.cooldownLines.length > 1 && <span className="text-zinc-400 font-bold">•</span>}
-                  <span>{renderFormattedText(l)}</span>
-                </div>
-              ))}
+            <div className="space-y-1 text-zinc-700 text-xs sm:text-sm leading-relaxed">
+              {parsed.cooldownLines
+                .map(stripRedundantPhasePrefix)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((l, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <span className="text-emerald-500 font-bold">•</span>
+                    <span>{renderFormattedText(l)}</span>
+                  </div>
+                ))}
             </div>
           </div>
         )}
       </div>
 
       {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
-      {compactHoy && (parsed.strategy || parsed.hydration || parsed.nutrition || parsed.mentalTip) ? (
+      {!hideExtras && compactHoy && (parsed.strategy || parsed.hydration || parsed.nutrition || parsed.mentalTip) ? (
         <div className="border-t border-zinc-200 pt-3">
           <button
             type="button"
@@ -1234,7 +1323,7 @@ export function WorkoutStructuredNotes({
             </div>
           )}
         </div>
-      ) : (
+      ) : !hideExtras ? (
         <>
           {/* Clave estratégica */}
           {parsed.strategy && (
@@ -1302,7 +1391,7 @@ export function WorkoutStructuredNotes({
             </div>
           )}
         </>
-      )}
+      ) : null}
 
       {/* Metadatos extra */}
       {parsed.extraTrailing.length > 0 && (
