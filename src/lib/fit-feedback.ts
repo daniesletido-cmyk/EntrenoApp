@@ -114,7 +114,7 @@ interface TargetZoneInfo {
 }
 
 function detectTargetZone(session?: SessionRow | null): TargetZoneInfo | null {
-  if (!session) return null;
+  if (!session || session.discipline !== "carrera") return null;
   const text = `${session.planned_code ?? ""} ${session.notes ?? ""}`.toUpperCase();
 
   if (text.includes("TIRADA LARGA") || text.includes("LONG RUN") || (text.includes("ZUERA") && (text.includes("18K") || text.includes("21K") || text.includes("TIRADA")))) {
@@ -1352,13 +1352,17 @@ export function buildUnifiedSessionDiagnostics(
     };
   }
 
+  const isPending = session.status !== "realizada" && session.status !== "parcial";
+
   return {
     structuredFeedback: {
-      summary: `Pauta de entrenamiento basada en VAM 3:59 min/km.`,
+      summary: isPending
+        ? "Sesión planificada pendiente de ejecución."
+        : "Pauta de entrenamiento basada en VAM 3:59 min/km.",
       positives,
       deviations,
-      complianceVerdict: "Cumplido",
-      complianceTone: "success",
+      complianceVerdict: isPending ? undefined : "Cumplido",
+      complianceTone: isPending ? undefined : "success",
       technicalBullets: [
         {
           icon: "heart",

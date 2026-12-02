@@ -703,31 +703,79 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 <WorkoutModificationBanner info={modInfo} />
               )}
 
-              {/* PESTAÑA 1: RESUMEN Y FISIOLOGÍA */}
+              {/* PESTAÑA 1: RESUMEN Y FISIOLOGÍA (Visual y ordenado estilo pizarra) */}
               {activeTab === "general" && (
-                <div className="grid gap-4">
-                  {/* Banner Tarjeta Resumen 9:16 */}
-                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 shadow-xs">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-red-50 text-red-600 border border-red-100">
-                        <Sparkles size={18} />
+                <div className="space-y-4">
+                  {/* Franja única de KPIs principales con divisores finos 1px */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
+                    {discipline === "crossfit" ? (
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Modalidad</div>
+                        <div className="text-sm font-bold text-zinc-900 mt-1 truncate">Fuerza + WOD</div>
                       </div>
-                      <div>
-                        <div className="text-xs sm:text-sm font-bold text-zinc-900">Tarjeta Resumen 9:16</div>
-                        <div className="text-[11px] text-zinc-600">Descarga la vista previa en formato vertical para compartir</div>
+                    ) : (
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Distancia</div>
+                        <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                          {session.distance_km !== null ? `${session.distance_km} km` : "—"}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-3.5">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Duración</div>
+                      <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                        {formatDurationDetailed(session.duration_min)}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setShareCardOpen(true)}
-                      className="btn text-xs font-bold flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white shadow-xs harbiz-press cursor-pointer"
-                    >
-                      <Sparkles size={13} />
-                      <span>Generar Tarjeta</span>
-                    </button>
+
+                    {isRunning || isWalking ? (
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo Medio</div>
+                        <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
+                          {formatPace(load?.avgPaceMinKm ?? fit?.avgPaceMinKm)}
+                        </div>
+                      </div>
+                    ) : isSwimming ? (
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo /100m</div>
+                        <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
+                          {deep?.swimmingMetrics?.pacePer100mFormatted || "—"}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Esfuerzo</div>
+                        <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                          RPE {session.rpe ?? "7-8"}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-3.5">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                        {fit?.avgHeartRate ? "FC Media" : "Carga"}
+                      </div>
+                      <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                        {fit?.avgHeartRate ? `${fit.avgHeartRate} lpm` : `${load?.fosterLoad ?? 0} pts`}
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Grid de KPIs principales */}
+                  {/* Estructura visual del Entrenamiento (Ejercicios, Series, Pesos kg, Ritmos min/km) */}
+                  {session.notes && (
+                    <div className="p-4 rounded-2xl bg-white border border-zinc-200">
+                      <WorkoutStructuredNotes
+                        notes={session.notes}
+                        discipline={session.discipline}
+                        distanceKm={session.distance_km}
+                        durationMin={session.duration_min}
+                      />
+                    </div>
+                  )}
+
+                  {/* Ocultar KPIs antiguos duplicados */}
+                  {false && (
                   <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))" }}>
                     <div className="surface-raised" style={{ padding: "var(--space-3)" }}>
                       <div className="text-xs text-muted font-medium flex items-center gap-1">
@@ -1062,6 +1110,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                       </div>
                     )}
                   </div>
+                  )}
 
                   {/* Calzado utilizado en la sesión (Running) */}
                   {isRunning && (
@@ -1187,8 +1236,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     </div>
                   )}
 
-                  {/* Feedback del Entrenador (Análisis de intensidad y margen de mejora) */}
-                  {coachFeedback && (
+                  {/* Feedback del Entrenador (solo cuando hay datos reales o sesión completada) */}
+                  {coachFeedback && coachFeedback.status === "completed" && (
                     <div className="p-4 rounded-2xl bg-white border border-zinc-200 animate-in space-y-3 shadow-xs">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2">
@@ -1310,8 +1359,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     </div>
                   )}
 
-                  {/* Diagnóstico Técnico en Viñetas Concisas */}
-                  {structuredFeedback?.technicalBullets && structuredFeedback.technicalBullets.length > 0 && (
+                  {/* Diagnóstico Técnico en Viñetas Concisas (solo cuando está completada o con .FIT) */}
+                  {(session.status === "realizada" || session.status === "parcial" || isRealFit) && structuredFeedback?.technicalBullets && structuredFeedback.technicalBullets.length > 0 && (
                     <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 animate-in space-y-3 shadow-xs">
                       <div className="flex items-center gap-2">
                         <Activity size={15} className="text-red-600" />
