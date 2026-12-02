@@ -399,7 +399,7 @@ export default function PlanSemanalPage() {
   const totalSessions = sessions.filter((s) => s.discipline !== "descanso").length;
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden">
+    <div className="w-full max-w-6xl mx-auto px-4 md:px-6 overflow-x-hidden">
       <PageHeader
         title="Plan semanal"
         description="Planifica qué toca cada día — carrera, gimnasio, natación… — y luego registra el resultado en Registro."
@@ -498,7 +498,7 @@ export default function PlanSemanalPage() {
       )}
 
       {/* 3 Pestañas limpias del Plan: Semana | Escáner CrossFit | Competición */}
-      <div className="grid grid-cols-3 gap-1.5 p-1 bg-zinc-100 rounded-xl border border-zinc-200 mb-4 w-full max-w-md">
+      <div className="grid grid-cols-3 gap-1.5 p-1 bg-zinc-100 rounded-xl border border-zinc-200 mb-6 w-full">
         <button
           type="button"
           onClick={() => setActiveTab("semana")}
@@ -549,7 +549,7 @@ export default function PlanSemanalPage() {
       )}
 
       {activeTab === "competicion" && (
-        <div className="mb-6 flex justify-center sm:justify-start">
+        <div className="mb-6 w-full">
           <RaceStrategyModal
             isOpen={true}
             onClose={() => setActiveTab("semana")}

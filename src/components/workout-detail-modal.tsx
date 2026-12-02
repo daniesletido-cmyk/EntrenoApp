@@ -40,6 +40,7 @@ import {
   ShieldAlert,
   Navigation,
   Droplets,
+  Copy,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -64,6 +65,7 @@ import { WorkoutShareCardModal } from "@/components/modals/workout-share-card-mo
 import { todayISO } from "@/lib/dates";
 import { getLocalSessions } from "@/lib/client-persistence";
 import { updateSessionWithOffline } from "@/lib/offline-sync";
+import { copyWorkoutToClipboard } from "@/lib/format-workout";
 
 function formatPace(minKm: number | null | undefined): string {
   if (minKm === null || minKm === undefined) return "—";
@@ -134,7 +136,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [uploadingFit, setUploadingFit] = useState(false);
-  const [activeTab, setActiveTab] = useState<"general" | "pacing" | "zones" | "charts" | "laps" | "gym" | "readiness">("general");
+  const [activeTab, setActiveTab] = useState<"general" | "zones" | "laps" | "readiness">("general");
+  const [copiedSession, setCopiedSession] = useState(false);
   const [activeChart, setActiveChart] = useState<"pace_hr" | "elevation_pace" | "cadence_stride" | "zones">("pace_hr");
   const [selectedEffortIdx, setSelectedEffortIdx] = useState<number>(0);
   const [selectedSplitTab, setSelectedSplitTab] = useState<"resumen" | "mitad1" | "mitad2">("resumen");
@@ -445,59 +448,27 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-base" style={{ color: "var(--color-text)" }}>
+                <h2 className="font-bold text-base sm:text-lg text-zinc-900 leading-tight">
                   {session?.planned_code || (session?.discipline ? DISCIPLINE_LABEL[session.discipline] : "Entrenamiento")}
-                </span>
+                </h2>
                 <span
+                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
                   style={{
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    padding: "2px 8px",
-                    borderRadius: "var(--radius-full)",
                     backgroundColor: statusInfo.bg,
                     color: statusInfo.color,
                   }}
                 >
                   {statusInfo.label}
                 </span>
-                {modInfo && modInfo.isModified && (
-                  <span className="badge badge-warning flex items-center gap-1 font-bold" style={{ fontSize: "0.7rem" }}>
-                    <Zap size={11} />
-                    <span>{modInfo.badgeLabel}</span>
-                  </span>
-                )}
-                {session?.is_long_run ? (
-                  <span className="badge badge-brand flex items-center gap-1" style={{ fontSize: "0.7rem" }}>
-                    <Star size={11} />
-                    <span>Tirada Larga</span>
-                  </span>
-                ) : null}
-                {session?.is_extra ? (
-                  <span className="badge badge-neutral" style={{ fontSize: "0.7rem" }}>
-                    Sesión Extra
-                  </span>
-                ) : null}
-                {isRealFit ? (
-                  <span className="badge badge-success flex items-center gap-1" style={{ fontSize: "0.7rem" }}>
-                    <FileCheck size={11} />
-                    Telemetría .FIT
-                  </span>
-                ) : (
-                  <span className="badge badge-neutral flex items-center gap-1" style={{ fontSize: "0.7rem" }}>
-                    <Calendar size={11} />
-                    <span>Prescripción del Plan</span>
-                  </span>
-                )}
               </div>
-              <div className="text-xs text-muted flex items-center gap-2" style={{ marginTop: 3 }}>
-                <Calendar size={13} />
+              <div className="text-xs text-zinc-500 flex items-center gap-1.5 mt-1">
+                <Calendar size={12} />
                 <span>
                   {session?.date
                     ? new Date(`${session.date}T12:00:00`).toLocaleDateString("es-ES", {
                         weekday: "long",
                         day: "numeric",
                         month: "long",
-                        year: "numeric",
                       })
                     : "—"}
                 </span>
@@ -507,7 +478,23 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {session && (
+              <button
+                type="button"
+                className="btn btn-secondary text-xs flex items-center gap-1.5"
+                style={{ padding: "0.32rem 0.65rem" }}
+                onClick={async () => {
+                  await copyWorkoutToClipboard(session);
+                  setCopiedSession(true);
+                  setTimeout(() => setCopiedSession(false), 1800);
+                }}
+                title="Copiar entrenamiento al portapapeles"
+              >
+                {copiedSession ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                <span>{copiedSession ? "Copiado" : "Copiar"}</span>
+              </button>
+            )}
             {session && (
               <button
                 type="button"
@@ -525,21 +512,9 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 <span>Tarjeta Resumen</span>
               </button>
             )}
-            {isRunning && session && (
-              <a
-                href={`/api/sessions/${session.id}/gpx`}
-                download
-                className="btn btn-secondary text-xs flex items-center gap-1.5 harbiz-press no-underline"
-                style={{ padding: "0.32rem 0.65rem" }}
-                title="Descargar ruta GPX con avisos de nutrición y agua para Suunto 9 Peak Pro"
-              >
-                <Navigation size={13} className="text-emerald-500" />
-                <span>Ruta GPX (POIs)</span>
-              </a>
-            )}
             <button
               className="btn btn-secondary text-xs flex items-center gap-1"
-              style={{ padding: "0.3rem 0.6rem" }}
+              style={{ padding: "0.32rem 0.65rem" }}
               disabled={uploadingFit}
               onClick={() => modalFileInputRef.current?.click()}
               title="Cargar archivo .FIT para esta sesión"
@@ -550,7 +525,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             {onEdit && session && (
               <button
                 className="btn btn-ghost text-xs"
-                style={{ padding: "0.3rem 0.6rem" }}
+                style={{ padding: "0.32rem 0.55rem" }}
                 onClick={() => {
                   onClose();
                   onEdit(session.id);
@@ -565,112 +540,55 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           </div>
         </div>
 
-        {/* Barra de pestañas */}
-        <div
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-2 border-b border-zinc-200 bg-white"
-        >
+        {/* Barra de pestañas (4 pestañas limpias, sin recortes ni scrollbars visibles) */}
+        <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 py-2.5 border-b border-zinc-200 bg-white">
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "general"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("general")}
           >
             <BarChart3 size={13} />
-            <span>Resumen & KPIs</span>
+            <span>Resumen</span>
           </button>
-          {(pacingAnalysis || isRunning) && (
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "pacing"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
-              }`}
-              onClick={() => setActiveTab("pacing")}
-            >
-              <Zap size={13} />
-              <span>Ritmos & Rendimiento</span>
-            </button>
-          )}
-          {(isRunning || zoneDist || hrZoneDist) && (
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "zones"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
-              }`}
-              onClick={() => setActiveTab("zones")}
-            >
-              {isRunning && zoneDist ? (
-                <>
-                  <Target size={13} />
-                  <span>Zonas VAM (3:59)</span>
-                </>
-              ) : (
-                <>
-                  <Heart size={13} />
-                  <span>Zonas FC (Z1-Z5)</span>
-                </>
-              )}
-            </button>
-          )}
-          {laps.length > 0 && (
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "charts"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
-              }`}
-              onClick={() => setActiveTab("charts")}
-            >
-              <TrendingUp size={13} />
-              <span>Gráficos & Curvas</span>
-            </button>
-          )}
-          {laps.length > 0 && (
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "laps"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
-              }`}
-              onClick={() => setActiveTab("laps")}
-            >
-              <Timer size={13} />
-              <span>Parciales ({laps.length})</span>
-            </button>
-          )}
-          {gym.length > 0 && (
-            <button
-              type="button"
-              className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === "gym"
-                  ? "bg-red-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
-              }`}
-              onClick={() => setActiveTab("gym")}
-            >
-              <Dumbbell size={13} />
-              <span>Ejercicios ({gym.length})</span>
-            </button>
-          )}
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === "zones"
+                ? "bg-red-600 text-white shadow-xs"
+                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+            }`}
+            onClick={() => setActiveTab("zones")}
+          >
+            <Target size={13} />
+            <span>Zonas &amp; Ritmo</span>
+          </button>
+          <button
+            type="button"
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === "laps"
+                ? "bg-red-600 text-white shadow-xs"
+                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+            }`}
+            onClick={() => setActiveTab("laps")}
+          >
+            <Timer size={13} />
+            <span>Parciales{laps.length > 0 ? ` (${laps.length})` : ""}</span>
+          </button>
+          <button
+            type="button"
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "readiness"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("readiness")}
           >
             <Moon size={13} />
-            <span>Recuperación & Contexto</span>
+            <span>Recuperación</span>
           </button>
         </div>
 
@@ -707,60 +625,68 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
               {activeTab === "general" && (
                 <div className="space-y-4">
                   {/* Franja única de KPIs principales con divisores finos 1px */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
-                    {discipline === "crossfit" ? (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Modalidad</div>
-                        <div className="text-sm font-bold text-zinc-900 mt-1 truncate">Fuerza + WOD</div>
-                      </div>
-                    ) : (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Distancia</div>
-                        <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
-                          {session.distance_km !== null ? `${session.distance_km} km` : "—"}
-                        </div>
-                      </div>
-                    )}
+                  {(() => {
+                    const hideDistance =
+                      session.distance_km === null ||
+                      session.distance_km === undefined ||
+                      discipline === "crossfit" ||
+                      discipline === "gimnasio";
+                    return (
+                      <div
+                        className={`grid ${
+                          hideDistance ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"
+                        } rounded-2xl border border-zinc-200 bg-zinc-50/70 overflow-hidden divide-x divide-zinc-200`}
+                      >
+                        {!hideDistance && (
+                          <div className="p-3.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Distancia</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                              {`${session.distance_km} km`}
+                            </div>
+                          </div>
+                        )}
 
-                    <div className="p-3.5">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Duración</div>
-                      <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
-                        {formatDurationDetailed(session.duration_min)}
-                      </div>
-                    </div>
+                        <div className="p-3.5">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Duración</div>
+                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                            {formatDurationDetailed(session.duration_min)}
+                          </div>
+                        </div>
 
-                    {isRunning || isWalking ? (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo Medio</div>
-                        <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
-                          {formatPace(load?.avgPaceMinKm ?? fit?.avgPaceMinKm)}
-                        </div>
-                      </div>
-                    ) : isSwimming ? (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo /100m</div>
-                        <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
-                          {deep?.swimmingMetrics?.pacePer100mFormatted || "—"}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Esfuerzo</div>
-                        <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
-                          RPE {session.rpe ?? "7-8"}
-                        </div>
-                      </div>
-                    )}
+                        {!hideDistance && (isRunning || isWalking) ? (
+                          <div className="p-3.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo Medio</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
+                              {formatPace(load?.avgPaceMinKm ?? fit?.avgPaceMinKm)}
+                            </div>
+                          </div>
+                        ) : !hideDistance && isSwimming ? (
+                          <div className="p-3.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo /100m</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
+                              {deep?.swimmingMetrics?.pacePer100mFormatted || "—"}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="p-3.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Esfuerzo</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                              RPE {session.rpe ?? "7-8"}
+                            </div>
+                          </div>
+                        )}
 
-                    <div className="p-3.5">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
-                        {fit?.avgHeartRate ? "FC Media" : "Carga"}
+                        <div className="p-3.5">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                            {fit?.avgHeartRate ? "FC Media" : "Carga"}
+                          </div>
+                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                            {fit?.avgHeartRate ? `${fit.avgHeartRate} lpm` : `${load?.fosterLoad ?? 0} pts`}
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
-                        {fit?.avgHeartRate ? `${fit.avgHeartRate} lpm` : `${load?.fosterLoad ?? 0} pts`}
-                      </div>
-                    </div>
-                  </div>
+                    );
+                  })()}
 
                   {/* Estructura visual del Entrenamiento (Ejercicios, Series, Pesos kg, Ritmos min/km) */}
                   {session.notes && (
@@ -1833,8 +1759,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 </div>
               )}
 
-              {/* PESTAÑA: RITMOS & RENDIMIENTO - 100% INTERACTIVO & SIN EMOJIS */}
-              {activeTab === "pacing" && (
+              {/* PESTAÑA: ZONAS & RITMO (Pacing + Zonas VAM/FC) */}
+              {activeTab === "zones" && (pacingAnalysis || isRunning) && (
                 <div className="grid gap-4">
                   {/* 1. Análisis de Mitades (Split 50/50) Interactivo */}
                   <div className="surface-raised" style={{ padding: "var(--space-4)" }}>
@@ -2211,7 +2137,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 <button
                                   className="btn btn-secondary text-xs flex items-center gap-1"
                                   style={{ padding: "0.25rem 0.6rem" }}
-                                  onClick={() => setActiveTab("charts")}
+                                  onClick={() => setActiveTab("laps")}
                                 >
                                   <TrendingUp size={12} />
                                   <span>Ver Curva en Gráficos</span>
@@ -2907,8 +2833,14 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 </div>
               )}
 
-              {/* PESTAÑA 3: GRÁFICOS & CURVAS */}
-              {activeTab === "charts" && (
+              {activeTab === "zones" && !pacingAnalysis && !isRunning && !zoneDist && !hrZoneDist && (
+                <div className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 text-center text-sm text-zinc-500">
+                  No hay datos de zonas de frecuencia cardíaca o ritmo registrados en esta sesión.
+                </div>
+              )}
+
+              {/* PESTAÑA: PARCIALES (Curvas + Laps + Ejercicios) */}
+              {activeTab === "laps" && laps.length > 0 && (
                 <div className="grid gap-4">
                   <div className="surface-raised" style={{ padding: "var(--space-4)" }}>
                     <div className="flex flex-wrap items-center justify-between gap-2" style={{ marginBottom: "var(--space-3)" }}>
@@ -3156,7 +3088,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
               )}
 
               {/* PESTAÑA 4: PARCIALES Y VUELTAS (LAPS) */}
-              {activeTab === "laps" && (
+              {activeTab === "laps" && laps.length > 0 && (
                 <div className="grid gap-4">
                   <div className="surface-raised" style={{ padding: "var(--space-3)", overflowX: "auto" }}>
                     <div className="text-xs uppercase text-muted font-semibold flex items-center gap-1.5" style={{ marginBottom: "var(--space-2)" }}>
@@ -3211,8 +3143,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                 </div>
               )}
 
-              {/* PESTAÑA 5: EJERCICIOS DE GIMNASIO / FUERZA */}
-              {activeTab === "gym" && (
+              {/* PESTAÑA: EJERCICIOS EN PARCIALES */}
+              {activeTab === "laps" && gym.length > 0 && (
                 <div className="grid gap-3">
                   <div className="surface-raised" style={{ padding: "var(--space-4)" }}>
                     <div className="font-semibold text-sm flex items-center gap-2" style={{ marginBottom: "var(--space-3)" }}>
@@ -3264,6 +3196,12 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                       ))}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {activeTab === "laps" && laps.length === 0 && gym.length === 0 && (
+                <div className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 text-center text-sm text-zinc-500">
+                  No hay parciales ni vueltas registradas en esta sesión.
                 </div>
               )}
 

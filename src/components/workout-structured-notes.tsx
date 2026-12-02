@@ -234,10 +234,22 @@ function parseCrossfitNotes(notes: string): {
       }
 
       if (muscles.length > 0 || stimulus || pacingAdvice) {
+        const fullLower = notes.toLowerCase();
+        const fallbackMuscles: string[] = [];
+        if (/pecho|pectoral|banca|bench|flexi[oó]n|push-?up|fondo|dip/i.test(fullLower)) fallbackMuscles.push("Pectoral y Tríceps");
+        if (/espalda|remo|row|dominada|pull-?up|dorsal/i.test(fullLower)) fallbackMuscles.push("Espalda y Bíceps");
+        if (/hombro|press|overhead|elevaci/i.test(fullLower)) fallbackMuscles.push("Hombros");
+        if (/core|abdom|plancha|hollow|t2b|toes\s*to\s*bar|ghd/i.test(fullLower)) fallbackMuscles.push("Core / Abdomen");
+        if (/deadlift|peso\s*muerto|sentadilla|squat|zancada|lunge|pierna|cu[aá]driceps|isquio|gl[uú]teo/i.test(fullLower)) {
+          fallbackMuscles.push("Cadena Posterior / Piernas");
+        }
+        if (fallbackMuscles.length === 0) {
+          fallbackMuscles.push(/recuperaci[oó]n|movilidad|descarga/i.test(fullLower) ? "Movilidad y Descarga" : "Tren Superior y Core");
+        }
         focusToday = {
-          muscles: muscles.length > 0 ? muscles : ["Cadena Posterior / Lumbar", "Isquios y Glúteos", "Hombros y Trapecio", "Core"],
-          stimulus: stimulus || "Fuerza-Potencia + Resistencia Muscular Local bajo fatiga",
-          pacingAdvice: pacingAdvice || "Dosifica desde el minuto 1. Fracciona antes del fallo muscular para proteger la columna y articulaciones.",
+          muscles: muscles.length > 0 ? muscles : fallbackMuscles,
+          stimulus: stimulus || "Fuerza y acondicionamiento controlado",
+          pacingAdvice: pacingAdvice || "Mantén técnica limpia y dosifica antes del fallo muscular.",
         };
       }
       continue;
@@ -530,23 +542,35 @@ function parseCrossfitNotes(notes: string): {
       continue;
     }
 
-    // 10. Bloque general (nunca perder texto y NUNCA llamar "Detalle Adicional")
+    // 10. Bloque general (nunca perder texto y NUNCA repetir "Instrucciones de la Sesión")
     const subLines = splitBullets(cleanSec);
     if (subLines.length === 0) continue;
     if (subLines.length === 1 && header && subLines[0].toLowerCase() === header.toLowerCase()) continue;
 
     let dynamicTitle = subLines[0].replace(/^[🟢⚡🔵🔥🏋️🏃🥊•*\-\s]+/, "").trim();
-    if (/^fuerza/i.test(dynamicTitle)) dynamicTitle = "Bloque 1 — Fuerza / Halterofilia";
+    const secLower = cleanSec.toLowerCase();
+    if (/^fuerza/i.test(dynamicTitle)) dynamicTitle = "Bloque 1 — Fuerza";
     else if (/^wod|metcon|chipper/i.test(dynamicTitle)) dynamicTitle = "Bloque 2 — WOD / Metcon";
-    else if (/^calentamiento/i.test(dynamicTitle)) dynamicTitle = "Calentamiento & Movilidad";
-    else if (/^vuelta\s*a\s*la\s*calma/i.test(dynamicTitle)) dynamicTitle = "Vuelta a la Calma";
-    else if (dynamicTitle.length > 40) dynamicTitle = "Instrucciones de la Sesión";
+    else if (/^calentamiento|movilidad/i.test(dynamicTitle)) dynamicTitle = "Calentamiento";
+    else if (/^vuelta\s*a\s*la\s*calma|descarga/i.test(dynamicTitle)) dynamicTitle = "Vuelta a la Calma";
+    else if (dynamicTitle.length > 40) {
+      if (/calentamiento|movilidad|activaci/i.test(secLower)) dynamicTitle = "Calentamiento";
+      else if (/vuelta\s*a\s*la\s*calma|estiramiento|descarga/i.test(secLower)) dynamicTitle = "Vuelta a la Calma";
+      else if (/pecho|banca|flexi|remo|dominada|serie|rep|kg|bloque\s*principal/i.test(secLower)) dynamicTitle = "Bloque Principal";
+      else dynamicTitle = `${dynamicTitle.slice(0, 36).trim()}…`;
+    }
 
-    blocks.push({
-      type: "general",
-      title: dynamicTitle || "Estructura de la Sesión",
-      items: subLines.length > 1 ? subLines.slice(1) : subLines,
-    });
+    const itemsToAdd = subLines.length > 1 ? subLines.slice(1) : subLines;
+    const existingBlock = blocks.find((b) => b.type === "general" && b.title === dynamicTitle);
+    if (existingBlock && existingBlock.items) {
+      existingBlock.items.push(...itemsToAdd);
+    } else {
+      blocks.push({
+        type: "general",
+        title: dynamicTitle || "Bloque Principal",
+        items: itemsToAdd,
+      });
+    }
   }
 
   // Si no se encontró focusToday explícito, sintetizarlo inteligentemente a partir de los bloques
@@ -554,21 +578,26 @@ function parseCrossfitNotes(notes: string): {
     const fullContent = notes.toLowerCase();
     const inferredMuscles: string[] = [];
 
+    if (/pecho|pectoral|banca|bench|flexi[oó]n|push-?up|fondo|dip/i.test(fullContent)) {
+      inferredMuscles.push("Pectoral y Tríceps");
+    }
+    if (/espalda|remo|row|dominada|pull-?up|dorsal/i.test(fullContent)) {
+      inferredMuscles.push("Espalda y Bíceps");
+    }
     if (/deadlift|peso\s*muerto|clean|cargada|snatch|arrancada/i.test(fullContent)) {
-      inferredMuscles.push("Cadena Posterior / Lumbar", "Isquios y Glúteos");
+      inferredMuscles.push("Cadena Posterior / Lumbar");
     }
     if (/clean|jerk|press|overhead|push\s*press|hombro/i.test(fullContent)) {
-      inferredMuscles.push("Hombros y Trapecio");
+      inferredMuscles.push("Hombros");
     }
     if (/step-up|caj[oó]n|squat|sentadilla|lunge|zancada/i.test(fullContent)) {
-      if (!inferredMuscles.includes("Isquios y Glúteos")) inferredMuscles.push("Glúteos y Cuádriceps");
-      else inferredMuscles.push("Cuádriceps");
+      inferredMuscles.push("Glúteos y Cuádriceps");
     }
-    if (/toes\s*to\s*bar|t2b|ghd|core|abdomina/i.test(fullContent)) {
-      inferredMuscles.push("Core y Flexores de Cadera");
+    if (/toes\s*to\s*bar|t2b|ghd|core|abdomina|plancha|hollow/i.test(fullContent)) {
+      inferredMuscles.push("Core / Abdomen");
     }
     if (inferredMuscles.length === 0) {
-      inferredMuscles.push("Cuerpo Completo (Full Body)", "Core", "Tren Superior e Inferior");
+      inferredMuscles.push(/recuperaci[oó]n|movilidad|descarga/i.test(fullContent) ? "Movilidad y Descarga" : "Tren Superior y Core");
     }
 
     const isChipperOrLong = /chipper|for\s*time|amrap\s*2\d/i.test(fullContent);
@@ -721,15 +750,12 @@ export function WorkoutStructuredNotes({
           </div>
         </div>
 
-        {/* Qué Se Trabaja Hoy: limpio con divisores finos (oculto aquí si compactHoy=true, va al acordeón) */}
+        {/* Qué Se Trabaja Hoy: píldoras reales + 1 frase concisa de Fisio/Entrenador */}
         {!compactHoy && cfData.focusToday && (
-          <div className="border-t border-zinc-200 pt-4 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-                <Target size={13} className="text-red-600" />
-                Qué se trabaja hoy
-              </span>
-              <span className="text-[11px] font-medium text-zinc-500">Preparador + Fisio</span>
+          <div className="border-t border-zinc-200 pt-3.5 space-y-2">
+            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+              <Target size={13} className="text-red-600" />
+              <span>Qué se trabaja hoy</span>
             </div>
 
             {cfData.focusToday.muscles.length > 0 && (
@@ -745,18 +771,10 @@ export function WorkoutStructuredNotes({
               </div>
             )}
 
-            {cfData.focusToday.stimulus && (
-              <p className="text-xs text-zinc-700 leading-relaxed">
-                <strong className="text-zinc-900">Estímulo:</strong> {cfData.focusToday.stimulus}
-              </p>
-            )}
-
-            {cfData.focusToday.pacingAdvice && (
-              <p className="text-xs text-red-700 leading-relaxed flex items-start gap-1.5">
-                <ShieldCheck size={14} className="text-red-600 shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-red-900">Fisio & Pacing:</strong> {cfData.focusToday.pacingAdvice}
-                </span>
+            {(cfData.focusToday.pacingAdvice || cfData.focusToday.stimulus) && (
+              <p className="text-xs text-zinc-600 leading-relaxed line-clamp-2">
+                <strong className="text-zinc-900">Fisio &amp; Coach:</strong>{" "}
+                {cfData.focusToday.pacingAdvice || cfData.focusToday.stimulus}
               </p>
             )}
           </div>

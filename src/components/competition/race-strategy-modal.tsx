@@ -289,7 +289,7 @@ export function RaceStrategyModal({
   if (!inline && !isOpen) return null;
 
   const content = (
-      <div className={inline ? "w-full max-w-xl bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden text-zinc-900" : "w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100"}>
+      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden text-zinc-900" : "w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100"}>
         {/* Cabecera limpia */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -317,8 +317,9 @@ export function RaceStrategyModal({
           )}
         </div>
 
-        {/* Contenido con scroll vertical limpio adaptado a 390px */}
-        <div className="p-3.5 sm:p-4 space-y-3.5 overflow-y-auto flex-1 min-w-0">
+        {/* Contenido: 2 columnas en PC (lg:grid-cols-12) y 1 columna en móvil */}
+        <div className={inline ? "p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-1 min-w-0" : "p-3.5 sm:p-4 space-y-3.5 overflow-y-auto flex-1 min-w-0"}>
+          <div className={inline ? "lg:col-span-6 space-y-4 min-w-0" : "space-y-3.5"}>
           {/* 1. SELECTOR ULTRA SIMPLE (2 DATOS: DISTANCIA Y TIEMPO) */}
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
             {/* Selector de distancia segmentado */}
@@ -442,7 +443,9 @@ export function RaceStrategyModal({
               </span>
             </div>
           </div>
+          </div>
 
+          <div className={inline ? "lg:col-span-6 space-y-4 min-w-0" : "space-y-3.5"}>
           {/* TARJETA 2 — PAUTA SIMPLE DE AVITUALLAMIENTO (NUTRICIONISTA) */}
           <div className="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs space-y-2.5">
             <div className="flex items-center justify-between">
@@ -510,6 +513,7 @@ export function RaceStrategyModal({
               {savedSuccess ? <Check size={14} className="text-emerald-500" /> : <Bookmark size={14} />}
               <span>{savedSuccess ? "Guardado en EntrenoApp" : "Guardar como estrategia activa"}</span>
             </button>
+          </div>
           </div>
         </div>
       </div>
