@@ -227,9 +227,9 @@ export function SessionFeedbackCard({
   }, [session, isCompleted, isRest]);
 
   return (
-    <div className="mt-3 bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm space-y-3.5 w-full min-w-0">
+    <div className="mt-2 pt-4 border-t border-zinc-200 space-y-3.5 w-full min-w-0">
       {/* Cabecera limpia y directa */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-zinc-100 w-full min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 w-full min-w-0">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center flex-shrink-0">
             <Sparkles size={15} className="text-red-600" />

@@ -38,10 +38,10 @@ export default function BibliotecaPage() {
       />
 
       {/* 1. MÓDULO PRINCIPAL: ESTRATEGIA DE COMPETICIÓN */}
-      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
+      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-4">
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-500/20 shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
               <Flag size={24} />
             </div>
             <div>
@@ -62,7 +62,7 @@ export default function BibliotecaPage() {
           <Button
             variant="primary"
             onClick={() => openStrategyWith("42k")}
-            className="text-xs py-2 px-4 h-10 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5 shadow-sm"
+            className="text-xs py-2 px-4 h-10 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5"
           >
             <Sparkles size={14} />
             <span>Configurar Estrategia</span>
@@ -137,7 +137,7 @@ export default function BibliotecaPage() {
       <PhysioLibraryCard />
 
       {/* 3. ZONAS DE RITMO FISIOLÓGICAS (VAM DE DANI: 3:59 MIN/KM · 15.06 KM/H) */}
-      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-3">
+      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <Zap size={18} className="text-red-600" />
@@ -214,7 +214,7 @@ export default function BibliotecaPage() {
       </div>
 
       {/* 3. REGLAS NUTRICIONALES Y MÉDICAS DEL ATLETA */}
-      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-3">
+      <div className="surface p-4 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-3">
         <div className="flex items-center gap-2">
           <UtensilsCrossed size={18} className="text-amber-500" />
           <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">

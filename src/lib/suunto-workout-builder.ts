@@ -408,21 +408,53 @@ export function buildStructuredWorkoutForSession(s: SessionRow): BuiltStructured
         `Warmup\n- Movilidad y activacion 10m\n\nMain Set\n- ${runLabel} ${(runMeters / 1000).toFixed(2)}km ${paceLabel} Pace\n- WOD Fuerza y Gimnasticos ${Math.round(remainingSec / 60)}m\n\nCooldown\n- Vuelta a la calma 5m`
       );
     } else {
-      const mainSec = Math.max(15 * 60, (totalMin - 15) * 60);
-      steps.push({
-        label: s.planned_code ? s.planned_code.slice(0, 40) : "Fuerza + WOD",
-        phase: "active",
-        durationType: "time",
-        durationValue: mainSec,
-        intervalsLine: `- Bloque Fuerza + WOD ${Math.round(mainSec / 60)}m`,
-      });
+      const b1Match = textAll.match(/Bloque\s*1\s*[-—–]\s*([^\n(]+)(?:\((\d+)\s*min\))?/i);
+      const b2Match = textAll.match(/Bloque\s*2\s*[-—–]\s*([^\n(]+)(?:\((\d+)\s*min\))?/i);
 
-      const cleanSummary = (s.notes || "")
-        .replace(/^-\s*/gm, "")
-        .slice(0, 600);
-      intervalsBlocks.push(
-        `Warmup\n- Movilidad y activacion 10m\n\nMain Set\n- Fuerza y WOD ${Math.round(mainSec / 60)}m\n\nCooldown\n- Vuelta a la calma 5m\n\n${cleanSummary}`
-      );
+      if (b1Match && b2Match) {
+        const b1Min = b1Match[2] ? parseInt(b1Match[2], 10) : 15;
+        const b2Min = b2Match[2] ? parseInt(b2Match[2], 10) : 18;
+        const b1Name = b1Match[1].trim();
+        const b2Name = b2Match[1].trim();
+
+        steps.push({
+          label: `B1: ${b1Name}`.slice(0, 36),
+          phase: "active",
+          durationType: "time",
+          durationValue: b1Min * 60,
+          intervalsLine: `- Bloque 1 ${b1Name} ${b1Min}m`,
+        });
+        steps.push({
+          label: `B2: ${b2Name}`.slice(0, 36),
+          phase: "active",
+          durationType: "time",
+          durationValue: b2Min * 60,
+          intervalsLine: `- Bloque 2 ${b2Name} ${b2Min}m`,
+        });
+
+        const cleanSummary = (s.notes || "")
+          .replace(/^-\s*/gm, "")
+          .slice(0, 700);
+        intervalsBlocks.push(
+          `Warmup\n- Movilidad y activacion 10m\n\nMain Set\n- Bloque 1 ${b1Name} ${b1Min}m\n- Bloque 2 ${b2Name} ${b2Min}m\n\nCooldown\n- Vuelta a la calma y descarga 7m\n\n${cleanSummary}`
+        );
+      } else {
+        const mainSec = Math.max(15 * 60, (totalMin - 15) * 60);
+        steps.push({
+          label: s.planned_code ? s.planned_code.slice(0, 40) : "Fuerza + WOD",
+          phase: "active",
+          durationType: "time",
+          durationValue: mainSec,
+          intervalsLine: `- Bloque Fuerza + WOD ${Math.round(mainSec / 60)}m`,
+        });
+
+        const cleanSummary = (s.notes || "")
+          .replace(/^-\s*/gm, "")
+          .slice(0, 600);
+        intervalsBlocks.push(
+          `Warmup\n- Movilidad y activacion 10m\n\nMain Set\n- Fuerza y WOD ${Math.round(mainSec / 60)}m\n\nCooldown\n- Vuelta a la calma 5m\n\n${cleanSummary}`
+        );
+      }
     }
 
     steps.push({

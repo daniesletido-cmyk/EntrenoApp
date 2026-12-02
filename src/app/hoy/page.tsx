@@ -571,67 +571,56 @@ export default function HoyPage() {
                   </div>
                 </div>
 
-                {/* Chips clave limpios (Distancia / Duración / RPE / Ritmo Objetivo) */}
+                {/* Franja limpia de métricas clave (Estilo WodLab con divisores 1px) */}
                 {(effectiveSession.distance_km != null || effectiveSession.duration_min != null || s.rpe != null || effectiveSession.discipline === "crossfit") && (
-                  <div className={`grid grid-cols-2 ${effectiveSession.discipline === "carrera" ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-3`}>
+                  <div
+                    className={`grid grid-cols-2 ${effectiveSession.discipline === "carrera" ? "sm:grid-cols-4" : "sm:grid-cols-3"} rounded-2xl overflow-hidden`}
+                    style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
+                  >
                     {effectiveSession.discipline === "crossfit" ? (
-                      <div
-                        className="p-3 rounded-xl"
-                        style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
-                      >
-                        <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>Modalidad</div>
-                        <div className="text-sm font-bold mt-0.5 truncate" style={{ color: "var(--color-text)" }}>
+                      <div className="p-3.5 border-b sm:border-b-0 border-r border-zinc-200/80">
+                        <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Modalidad</div>
+                        <div className="text-sm font-bold mt-1 truncate" style={{ color: "var(--color-text)" }}>
                           Fuerza + WOD
                         </div>
                       </div>
                     ) : (
                       effectiveSession.distance_km != null && (
-                        <div
-                          className="p-3 rounded-xl"
-                          style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
-                        >
-                          <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>Distancia</div>
-                          <div className="text-base font-bold tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                            {effectiveSession.distance_km} km
+                        <div className="p-3.5 border-b sm:border-b-0 border-r border-zinc-200/80">
+                          <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Distancia</div>
+                          <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
+                            {effectiveSession.distance_km} <span className="text-xs font-sans font-medium text-zinc-500">km</span>
                           </div>
                         </div>
                       )
                     )}
                     {(effectiveSession.duration_min != null || effectiveSession.discipline === "crossfit") && (
-                      <div
-                        className="p-3 rounded-xl"
-                        style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
-                      >
-                        <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>Duración</div>
-                        <div className="text-base font-bold tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                          {effectiveSession.duration_min || 60} min
+                      <div className="p-3.5 border-b sm:border-b-0 sm:border-r border-zinc-200/80">
+                        <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Duración</div>
+                        <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
+                          {effectiveSession.duration_min || 60} <span className="text-xs font-sans font-medium text-zinc-500">min</span>
                         </div>
                       </div>
                     )}
                     {effectiveSession.discipline === "carrera" && (
-                      <div
-                        className="p-3 rounded-xl"
-                        style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
-                      >
-                        <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>Ritmo Objetivo</div>
-                        <div className="text-sm font-bold tabular-nums mt-0.5 truncate" style={{ color: "var(--color-brand)" }}>
+                      <div className="p-3.5 border-r border-zinc-200/80">
+                        <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Ritmo Objetivo</div>
+                        <div className="text-sm sm:text-base font-bold font-mono tabular-nums mt-1 truncate" style={{ color: "var(--color-brand)" }}>
                           {(() => {
                             const textNotes = `${effectiveSession.planned_code || ""} ${effectiveSession.notes || ""}`;
                             const matchPace = textNotes.match(/(\d:\d{2})\s*[-–]\s*(\d:\d{2})/);
-                            if (matchPace) return `${matchPace[1]} – ${matchPace[2]} /km`;
-                            if (vamZone) return vamZone.rangeLabel.replace(" min/km", " /km");
-                            return "5:10 – 5:25 /km";
+                            if (matchPace) return `${matchPace[1]}–${matchPace[2]}`;
+                            if (vamZone) return vamZone.rangeLabel.replace(" min/km", "");
+                            return "5:10–5:25";
                           })()}
+                          <span className="text-[11px] font-sans font-medium text-zinc-500 ml-1">/km</span>
                         </div>
                       </div>
                     )}
                     {(s.rpe != null || effectiveSession.discipline === "crossfit") && (
-                      <div
-                        className="p-3 rounded-xl"
-                        style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
-                      >
-                        <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>Esfuerzo</div>
-                        <div className="text-base font-bold tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
+                      <div className="p-3.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Esfuerzo</div>
+                        <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
                           RPE {s.rpe || "7-8"}
                         </div>
                       </div>

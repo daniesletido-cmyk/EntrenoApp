@@ -35,7 +35,7 @@ export default function PerfilPage() {
 
       {/* Tarjeta de Identidad y Cuenta Privada */}
       <div
-        className="p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm"
+        className="p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
         style={{
           background: "var(--color-surface)",
           border: "1px solid var(--color-border)",
@@ -89,7 +89,7 @@ export default function PerfilPage() {
       {/* Métricas Fisiológicas y Marcas */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div
-          className="p-4 rounded-2xl flex flex-col gap-1 shadow-sm"
+          className="p-4 rounded-2xl flex flex-col gap-1"
           style={{
             background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
@@ -103,7 +103,7 @@ export default function PerfilPage() {
         </div>
 
         <div
-          className="p-4 rounded-2xl flex flex-col gap-1 shadow-sm"
+          className="p-4 rounded-2xl flex flex-col gap-1"
           style={{
             background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
@@ -117,7 +117,7 @@ export default function PerfilPage() {
         </div>
 
         <div
-          className="p-4 rounded-2xl flex flex-col gap-1 shadow-sm"
+          className="p-4 rounded-2xl flex flex-col gap-1"
           style={{
             background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
@@ -131,7 +131,7 @@ export default function PerfilPage() {
         </div>
 
         <div
-          className="p-4 rounded-2xl flex flex-col gap-1 shadow-sm"
+          className="p-4 rounded-2xl flex flex-col gap-1"
           style={{
             background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
