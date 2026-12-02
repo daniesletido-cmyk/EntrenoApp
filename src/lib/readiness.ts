@@ -66,6 +66,13 @@ export interface DailyReadiness {
     sleepTrend3dAvg: number | null;
     napMin: number | null;
     totalSleepHours: number | null;
+    hrvMs?: number | null;
+    hrvBaseline?: number | null;
+    restingHr?: number | null;
+    rhrBaseline?: number | null;
+    respRate?: number | null;
+    respBaseline?: number | null;
+    lastSyncDate?: string | null;
     todayTrained?: boolean;
     todayLoad?: number;
     yesterdayTrained: boolean;
@@ -293,19 +300,33 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
   const yesterday = addDays(targetDate, -1);
   const twoDaysAgo = addDays(targetDate, -2);
   const threeDaysAgo = addDays(targetDate, -3);
-  const sevenDaysAgo = addDays(targetDate, -7);
+  const thirtyDaysAgo = addDays(targetDate, -30);
 
-  // 1. Obtener sueño (anoche y últimos 7 días)
-  const sleepList = listSleepBetween(sevenDaysAgo, targetDate);
-  const sleepToday = sleepList.find((s) => s.date === targetDate);
-  const sleepYesterday = sleepList.find((s) => s.date === yesterday);
-  const lastNightSleep: SleepRow | undefined = sleepToday ?? sleepYesterday;
+  // 1. Obtener sueño y biometría (últimos 30 días para línea base personal 14-30d)
+  const sleepHistory = listSleepBetween(thirtyDaysAgo, targetDate);
+  const sleepToday = sleepHistory.find((s) => s.date === targetDate);
+  const sleepYesterday = sleepHistory.find((s) => s.date === yesterday);
+  const latestWithSleep = [...sleepHistory]
+    .reverse()
+    .find((s) => s.hours != null || s.hrv_rmssd != null || s.resting_hr != null);
+  const lastNightSleep: SleepRow | undefined = sleepToday ?? sleepYesterday ?? latestWithSleep;
 
-  const recent3DaysSleep = sleepList.filter((s) => s.date >= threeDaysAgo && s.date <= targetDate);
+  const recent3DaysSleep = sleepHistory.filter((s) => s.date >= threeDaysAgo && s.date <= targetDate);
   const sleepTrend3dAvg = avg(recent3DaysSleep.map((s) => s.hours ?? NaN));
 
-  // 2. Obtener sesiones (últimos 14 días y próximos 4 días)
+  // Línea base personal (últimos 14-30 días excluyendo el registro más reciente si hay suficientes muestras)
   const fourteenDaysAgo = addDays(targetDate, -14);
+  const baselinePool = sleepHistory.filter((s) => s.date >= thirtyDaysAgo && s.date < (lastNightSleep?.date ?? targetDate));
+  const baselineHrv = avg(baselinePool.map((s) => s.hrv_rmssd ?? NaN));
+  const baselineRhr = avg(baselinePool.map((s) => s.resting_hr ?? NaN));
+  const baselineResp = avg(baselinePool.map((s) => s.respiratory_rate ?? NaN));
+
+  const latestHrv = lastNightSleep?.hrv_rmssd ?? [...sleepHistory].reverse().find((s) => s.hrv_rmssd != null)?.hrv_rmssd ?? null;
+  const latestRhr = lastNightSleep?.resting_hr ?? [...sleepHistory].reverse().find((s) => s.resting_hr != null)?.resting_hr ?? null;
+  const latestResp = lastNightSleep?.respiratory_rate ?? [...sleepHistory].reverse().find((s) => s.respiratory_rate != null)?.respiratory_rate ?? null;
+  const lastSyncDate = lastNightSleep?.date ?? null;
+
+  // 2. Obtener sesiones (últimos 14 días y próximos 4 días)
   const fourDaysAhead = addDays(targetDate, 4);
   const allSessions = listSessionsBetween(fourteenDaysAgo, fourDaysAhead);
 
@@ -606,12 +627,57 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
   }
 
   // ==========================================
-  // SCORE GLOBAL DE READINESS (Ponderado)
-  // 45% Sueño + 35% Fatiga 48h + 20% Carga Semanal
+  // SCORE GLOBAL DE RECUPERACIÓN (100% DETERMINISTA)
+  // 40% HRV + 25% RHR + 25% Sueño + 10% Carga 48h & Resp.
+  // Redistribución dinámica de pesos si falta algún sensor hoy
   // ==========================================
-  const overallScore = Math.round(
-    sleepScoreVal * 0.45 + fatigueScoreVal * 0.35 + weeklyScoreVal * 0.20
-  );
+  const weightedComponents: { score: number; weight: number }[] = [];
+
+  if (latestHrv != null && Number.isFinite(latestHrv)) {
+    const refHrv = baselineHrv && baselineHrv > 0 ? baselineHrv : 55;
+    const ratio = latestHrv / refHrv;
+    let hrvScore = 75;
+    if (ratio >= 1.08) hrvScore = 96;
+    else if (ratio >= 1.0) hrvScore = 88;
+    else if (ratio >= 0.94) hrvScore = 76;
+    else if (ratio >= 0.85) hrvScore = 60;
+    else hrvScore = Math.max(18, Math.round(60 - (0.85 - ratio) * 180));
+    weightedComponents.push({ score: hrvScore, weight: 0.40 });
+  }
+
+  if (latestRhr != null && Number.isFinite(latestRhr)) {
+    const refRhr = baselineRhr && baselineRhr > 0 ? baselineRhr : 54;
+    const deltaRhr = latestRhr - refRhr;
+    let rhrScore = 80;
+    if (deltaRhr <= -2) rhrScore = 96;
+    else if (deltaRhr <= 0) rhrScore = 88;
+    else if (deltaRhr <= 2) rhrScore = 76;
+    else if (deltaRhr <= 4) rhrScore = 62;
+    else if (deltaRhr <= 8) rhrScore = 40;
+    else rhrScore = Math.max(15, Math.round(40 - (deltaRhr - 8) * 5));
+    weightedComponents.push({ score: rhrScore, weight: 0.25 });
+  }
+
+  if (lastNightSleep && (lastNightSleep.hours != null || lastNightSleep.score != null)) {
+    weightedComponents.push({ score: sleepScoreVal, weight: 0.25 });
+  }
+
+  // Carga Aguda 48h + Frecuencia Respiratoria (10%)
+  let acuteScore = fatigueScoreVal;
+  if (latestResp != null && baselineResp != null && baselineResp > 0) {
+    const respDelta = latestResp - baselineResp;
+    if (respDelta > 2.0) acuteScore = Math.max(20, acuteScore - 18);
+    else if (respDelta > 1.0) acuteScore = Math.max(30, acuteScore - 8);
+  }
+  weightedComponents.push({ score: acuteScore, weight: 0.10 });
+
+  const totalWeight = weightedComponents.reduce((acc, c) => acc + c.weight, 0);
+  const rawScore =
+    totalWeight > 0
+      ? weightedComponents.reduce((acc, c) => acc + c.score * c.weight, 0) / totalWeight
+      : Math.round(sleepScoreVal * 0.45 + fatigueScoreVal * 0.35 + weeklyScoreVal * 0.20);
+
+  const overallScore = Math.max(0, Math.min(100, Math.round(rawScore)));
 
   let level: DailyReadiness["level"] = "bueno";
   let levelLabel = "Bueno";
@@ -823,6 +889,13 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
         lastNightSleep && (lastNightSleep.hours != null || lastNightSleep.nap_min != null)
           ? (lastNightSleep.hours ?? 0) + ((lastNightSleep.nap_min ?? 0) / 60)
           : null,
+      hrvMs: latestHrv,
+      hrvBaseline: baselineHrv ? Math.round(baselineHrv) : null,
+      restingHr: latestRhr,
+      rhrBaseline: baselineRhr ? Math.round(baselineRhr) : null,
+      respRate: latestResp,
+      respBaseline: baselineResp ? Number(baselineResp.toFixed(1)) : null,
+      lastSyncDate,
       todayTrained,
       todayLoad: loadTodayCompleted,
       yesterdayTrained,

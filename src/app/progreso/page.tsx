@@ -48,6 +48,7 @@ import { MarathonProjectionCard } from "@/components/dashboard/marathon-projecti
 import { AerobicEfficiencyCard } from "@/components/dashboard/aerobic-efficiency-card";
 import { WeeklyClosingCard } from "@/components/dashboard/weekly-closing-card";
 import { WeightEvolutionCard } from "@/components/dashboard/weight-evolution-card";
+import { WeeklyMuscleMap } from "@/components/dashboard/weekly-muscle-map";
 import { RecoveryRing } from "@/components/recovery-ring";
 import {
   saveLocalHistory,
@@ -90,6 +91,7 @@ interface SleepLog {
   score: number | null;
   resting_hr?: number | null;
   hrv_rmssd?: number | null;
+  respiratory_rate?: number | null;
   deep_min: number | null;
   light_min: number | null;
   rem_min: number | null;
@@ -182,7 +184,20 @@ export default function ProgresoPage() {
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
   const [sleepLogs, setSleepLogs] = useState<SleepLog[]>([]);
   const [gymPRs, setGymPRs] = useState<GymPR[]>([]);
-  const [readinessToday, setReadinessToday] = useState<{ score: number; verdict?: { title?: string; description?: string } } | null>(null);
+  const [readinessToday, setReadinessToday] = useState<{
+    score: number;
+    verdict?: { title?: string; description?: string };
+    stats?: {
+      hrvMs?: number | null;
+      hrvBaseline?: number | null;
+      restingHr?: number | null;
+      rhrBaseline?: number | null;
+      respRate?: number | null;
+      lastSyncDate?: string | null;
+      sleepHours?: number | null;
+      sleepScore?: number | null;
+    };
+  } | null>(null);
   const [showDetailedHistory, setShowDetailedHistory] = useState(false);
   const [activeTab, setActiveTab] = useState<"todos" | "maraton" | "entrenos" | "fuerza" | "sueno" | "peso">("todos");
   const [weightForm, setWeightForm] = useState({ date: "", weight_kg: "" });
@@ -372,12 +387,20 @@ export default function ProgresoPage() {
       <section className="space-y-3">
         <RecoveryRing
           variant="full"
-          score={readinessToday?.score ?? 80}
-          hrvMs={latestSleep?.hrv_rmssd ?? null}
-          restingHr={latestSleep?.resting_hr ?? null}
-          sleepHours={latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
-          sleepScore={latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
+          score={readinessToday?.score ?? null}
+          hrvMs={readinessToday?.stats?.hrvMs ?? latestSleep?.hrv_rmssd ?? null}
+          restingHr={readinessToday?.stats?.restingHr ?? latestSleep?.resting_hr ?? null}
+          sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
+          sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
+          respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
         />
+        {readinessToday?.stats?.lastSyncDate && (
+          <div className="text-[11px] font-mono text-zinc-500 px-1">
+            Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
+            {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
+            {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
+          </div>
+        )}
 
         <div className="surface p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -416,11 +439,12 @@ export default function ProgresoPage() {
           </div>
         </div>
       </section>
-      {/* BLOQUE 2: EVOLUCIÓN Y MACROCICLO */}
+      {/* BLOQUE 2: EVOLUCIÓN, CARGA MUSCULAR Y MACROCICLO */}
       <section className="space-y-4">
         <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">
-          2. Evolución y Macrociclo
+          2. Evolución y Carga Semanal
         </div>
+        <WeeklyMuscleMap />
         <MarathonProjectionCard />
         <AerobicEfficiencyCard />
       </section>
