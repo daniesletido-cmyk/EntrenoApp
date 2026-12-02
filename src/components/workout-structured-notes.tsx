@@ -949,7 +949,7 @@ export function WorkoutStructuredNotes({
             >
               <span className="flex items-center gap-2">
                 <ShieldCheck size={14} className="text-red-600 shrink-0" />
-                <span>Notas de Fisio y Nutrición</span>
+                <span>Pauta Fisio &amp; Nutrición</span>
               </span>
               {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
             </button>
@@ -1185,7 +1185,7 @@ export function WorkoutStructuredNotes({
           >
             <span className="flex items-center gap-2">
               <ShieldCheck size={14} className="text-red-600 shrink-0" />
-              <span>Notas de Fisio y Nutrición</span>
+              <span>Pauta Fisio &amp; Nutrición</span>
             </span>
             {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
           </button>

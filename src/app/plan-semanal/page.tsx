@@ -513,13 +513,13 @@ export default function PlanSemanalPage() {
         <button
           type="button"
           onClick={() => setActiveTab("crossfit")}
-          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+          className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
             activeTab === "crossfit"
               ? "bg-white text-zinc-900 border border-zinc-200"
               : "text-zinc-600 hover:text-zinc-900"
           }`}
         >
-          Escáner CrossFit
+          CrossFit (Foto)
         </button>
         <button
           type="button"
@@ -560,7 +560,108 @@ export default function PlanSemanalPage() {
 
       {activeTab === "semana" && (
         <>
-          <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
+          <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
+            <button
+              type="button"
+              className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-all cursor-pointer ${
+                suuntoPushStage === "done"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : "bg-red-600 hover:bg-red-700 text-white"
+              }`}
+              onClick={pushWeekToSuunto}
+              disabled={pushingWeekSuunto}
+              title="Limpiar entrenamientos anteriores y enviar la nueva semana a Suunto"
+            >
+              {pushingWeekSuunto ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : suuntoPushStage === "done" ? (
+                <CheckCircle2 size={14} />
+              ) : (
+                <Watch size={14} />
+              )}
+              <span>
+                {pushingWeekSuunto
+                  ? "Enviando a Suunto..."
+                  : suuntoPushStage === "done"
+                  ? "Semana enviada ✓"
+                  : "Enviar semana a Suunto"}
+              </span>
+            </button>
+          </div>
+
+          {/* Lista limpia de 7 filas (Día + Icono + Título + Duración/Km) */}
+          <div className="surface divide-y divide-zinc-200 overflow-hidden mb-4">
+            {days.map((date, idx) => {
+              const daySessions = sessions.filter((s) => s.date === date);
+              const mainSession = daySessions.find((s) => s.discipline !== "descanso") ?? daySessions[0];
+              const dMeta = mainSession ? (DISCIPLINE_MAP[mainSession.discipline] ?? DISCIPLINE_MAP.otro) : DISCIPLINE_MAP.descanso;
+              const DIcon = dMeta.Icon;
+              const isDayToday = date === today();
+              const isDone = mainSession && (mainSession.status === "realizada" || mainSession.status === "parcial");
+              const dayShort = DAY_NAMES_ES[idx].substring(0, 3);
+              const dayNum = date.split("-")[2];
+
+              return (
+                <button
+                  key={date}
+                  type="button"
+                  onClick={() => {
+                    if (mainSession) setDetailSessionId(mainSession.id);
+                    else {
+                      setSelectedDate(date);
+                      setViewMode("horizontal");
+                    }
+                  }}
+                  className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-zinc-50 transition-colors cursor-pointer ${
+                    isDayToday ? "bg-red-50/40" : ""
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="w-10 shrink-0 text-center">
+                      <div className={`text-[10px] font-mono uppercase font-bold ${isDayToday ? "text-red-600" : "text-zinc-400"}`}>
+                        {dayShort}
+                      </div>
+                      <div className={`text-sm font-extrabold font-mono tabular-nums ${isDayToday ? "text-red-600" : "text-zinc-900"}`}>
+                        {dayNum}
+                      </div>
+                    </div>
+
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                      style={{
+                        background: isDone ? "var(--color-success-bg)" : "var(--color-surface-raised)",
+                        color: isDone ? "var(--color-success)" : "var(--color-text)",
+                      }}
+                    >
+                      <DIcon size={17} />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-bold text-zinc-900 truncate">
+                        {mainSession?.planned_code || dMeta.label}
+                      </div>
+                      <div className="text-xs text-zinc-500 truncate">
+                        {isDone ? "Completado" : dMeta.label}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 text-right">
+                    {mainSession && (mainSession.distance_km != null || mainSession.duration_min != null) && (
+                      <span className="text-xs font-mono font-bold text-zinc-700 tabular-nums">
+                        {mainSession.distance_km != null
+                          ? `${mainSession.distance_km} km`
+                          : `${mainSession.duration_min} min`}
+                      </span>
+                    )}
+                    <ChevronRight size={15} className="text-zinc-400" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
           <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
 
       {importPreview && (

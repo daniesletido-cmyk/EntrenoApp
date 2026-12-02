@@ -48,6 +48,7 @@ import { MarathonProjectionCard } from "@/components/dashboard/marathon-projecti
 import { AerobicEfficiencyCard } from "@/components/dashboard/aerobic-efficiency-card";
 import { WeeklyClosingCard } from "@/components/dashboard/weekly-closing-card";
 import { WeightEvolutionCard } from "@/components/dashboard/weight-evolution-card";
+import { RecoveryRing } from "@/components/recovery-ring";
 import {
   saveLocalHistory,
   getLocalHistory,
@@ -87,6 +88,8 @@ interface SleepLog {
   hours: number | null;
   quality: number | null;
   score: number | null;
+  resting_hr?: number | null;
+  hrv_rmssd?: number | null;
   deep_min: number | null;
   light_min: number | null;
   rem_min: number | null;
@@ -350,7 +353,13 @@ export default function ProgresoPage() {
   const currentWeek = weeks[weeks.length - 1];
   const currentAcwr = currentWeek?.acwr ? Number(currentWeek.acwr.toFixed(2)) : null;
   const latestSleep = sleepLogs.length > 0 ? [...sleepLogs].sort((a, b) => b.date.localeCompare(a.date))[0] : null;
-  const latestMeasurement = measurements.length > 0 ? [...measurements].sort((a, b) => b.date.localeCompare(a.date))[0] : null;
+  const sortedMeasurements = measurements.length > 0 ? [...measurements].sort((a, b) => b.date.localeCompare(a.date)) : [];
+  const latestMeasurement = sortedMeasurements[0] ?? null;
+  const prevWeekMeasurement = sortedMeasurements.find((m) => m.date <= addDays(todayISO(), -6)) ?? sortedMeasurements[sortedMeasurements.length - 1] ?? null;
+  const weightTrendKg =
+    latestMeasurement?.weight_kg != null && prevWeekMeasurement?.weight_kg != null && prevWeekMeasurement !== latestMeasurement
+      ? Number((latestMeasurement.weight_kg - prevWeekMeasurement.weight_kg).toFixed(1))
+      : null;
 
   return (
     <div className="space-y-5">
@@ -359,71 +368,54 @@ export default function ProgresoPage() {
         description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
       />
 
-      {/* BLOQUE 1: RECUPERACIÓN HOY (Readiness, Sueño Zepp, Último Peso S200) */}
-      <section className="surface p-4 sm:p-5 space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-            1. Recuperación Hoy
-          </h2>
-          {readinessToday && (
-            <span
-              className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                readinessToday.score >= 75
-                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                  : readinessToday.score >= 55
-                  ? "bg-amber-50 text-amber-800 border border-amber-200"
-                  : "bg-red-50 text-red-800 border border-red-200"
-              }`}
-            >
-              {readinessToday.score >= 75 ? "Listo para entrenar" : readinessToday.score >= 55 ? "Carga controlada" : "Prioriza descarga"}
-            </span>
-          )}
-        </div>
+      {/* BLOQUE 1: RECUPERACIÓN Y BIOMETRÍA HOY */}
+      <section className="space-y-3">
+        <RecoveryRing
+          variant="full"
+          score={readinessToday?.score ?? 80}
+          hrvMs={latestSleep?.hrv_rmssd ?? null}
+          restingHr={latestSleep?.resting_hr ?? null}
+          sleepHours={latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
+          sleepScore={latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-50/70 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
-          {/* Readiness */}
-          <div className="p-4">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Readiness</div>
-            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
-              {readinessToday ? `${Math.round(readinessToday.score)}%` : "—"}
+        <div className="surface p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 text-zinc-700">
+              <Scale size={18} />
             </div>
-            <div className="text-xs text-zinc-600 mt-0.5 truncate">
-              {currentAcwr !== null ? `ACWR ${currentAcwr}` : "Estado general diario"}
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                Último Peso (Xiaomi S200)
+              </div>
+              <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900">
+                {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
+              </div>
             </div>
           </div>
 
-          {/* Sueño Zepp */}
-          <div className="p-4">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Sueño (Zepp)</div>
-            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
-              {latestSleep?.hours != null ? `${latestSleep.hours.toFixed(1)} h` : avgSleepHours ? `${avgSleepHours} h` : "—"}
-            </div>
-            <div className="text-xs text-zinc-600 mt-0.5 truncate">
-              {latestSleep?.score != null ? `Score ${latestSleep.score}/100` : avgSleepScore ? `Media ${avgSleepScore}/100` : "Última noche"}
-            </div>
-          </div>
-
-          {/* Último Peso Xiaomi S200 / Apple Salud */}
-          <div className="p-4">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Último Peso (S200)</div>
-            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
-              {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
-            </div>
-            <div className="text-xs text-zinc-600 mt-0.5 truncate">
-              {latestMeasurement?.body_fat_pct != null
-                ? `${latestMeasurement.body_fat_pct.toFixed(1)}% grasa · ${latestMeasurement.date}`
-                : latestMeasurement?.date || "Báscula Xiaomi S200"}
-            </div>
+          <div className="text-right shrink-0">
+            {weightTrendKg !== null ? (
+              <span
+                className={`inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                  weightTrendKg <= 0
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                    : "bg-amber-50 text-amber-800 border-amber-200"
+                }`}
+              >
+                {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg / sem
+              </span>
+            ) : (
+              <span className="text-xs text-zinc-500">{latestMeasurement?.date || "Sin registro"}</span>
+            )}
+            {latestMeasurement?.body_fat_pct != null && (
+              <div className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                {latestMeasurement.body_fat_pct.toFixed(1)}% grasa
+              </div>
+            )}
           </div>
         </div>
-
-        {readinessToday?.verdict?.description && (
-          <p className="text-xs text-zinc-700 leading-relaxed">
-            <strong className="text-zinc-900">Criterio:</strong> {readinessToday.verdict.description}
-          </p>
-        )}
       </section>
-
       {/* BLOQUE 2: EVOLUCIÓN Y MACROCICLO */}
       <section className="space-y-4">
         <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">

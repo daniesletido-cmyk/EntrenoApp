@@ -360,7 +360,7 @@ export function RaceStrategyModal({
                   max="10"
                   value={hours}
                   onChange={(e) => setHours(Math.max(0, parseInt(e.target.value) || 0))}
-                  className="w-7 text-center bg-transparent focus:outline-none focus:text-red-600"
+                  className="w-8 text-center bg-transparent focus:outline-none focus:text-red-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <span className="text-zinc-400">:</span>
                 <input
@@ -369,7 +369,7 @@ export function RaceStrategyModal({
                   max="59"
                   value={minutes.toString().padStart(2, "0")}
                   onChange={(e) => setMinutes(Math.min(59, Math.max(0, parseInt(e.target.value) || 0)))}
-                  className="w-7 text-center bg-transparent focus:outline-none focus:text-red-600"
+                  className="w-9 text-center bg-transparent focus:outline-none focus:text-red-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <span className="text-zinc-400">:</span>
                 <input
@@ -378,7 +378,7 @@ export function RaceStrategyModal({
                   max="59"
                   value={seconds.toString().padStart(2, "0")}
                   onChange={(e) => setSeconds(Math.min(59, Math.max(0, parseInt(e.target.value) || 0)))}
-                  className="w-7 text-center bg-transparent focus:outline-none focus:text-red-600"
+                  className="w-9 text-center bg-transparent focus:outline-none focus:text-red-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
               </div>
             </div>

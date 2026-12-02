@@ -43,6 +43,7 @@ import { WorkoutModificationBanner } from "@/components/workout-modification-ban
 import { WorkoutDetailModal } from "@/components/workout-detail-modal";
 import { WorkoutStructuredNotes } from "@/components/workout-structured-notes";
 import { SessionFeedbackCard } from "@/components/session-feedback-card";
+import { RecoveryRing } from "@/components/recovery-ring";
 import { SuuntoPushButton, type SuuntoSyncInfo } from "@/components/suunto-push-button";
 import { detectVamZoneForSession } from "@/lib/vam-zones";
 import { CalendarAgendaBadge } from "@/components/calendar/calendar-agenda-badge";
@@ -328,32 +329,33 @@ export default function HoyPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title={selectedDate === today ? "Hoy" : "Plan del día"}
-        description={formatDateLabel(selectedDate)}
-        actions={
-          <div className="flex items-center gap-2 flex-wrap">
-            <Link
-              href="/plan-semanal"
-              className="btn btn-secondary btn-sm harbiz-press no-underline"
-              style={{ minHeight: 44 }}
-            >
-              <CalendarRange size={16} style={{ color: "var(--color-text-muted)" }} />
-              <span>Semana completa</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => load(true)}
-              disabled={refreshing}
-              className="btn btn-ghost btn-icon harbiz-press hidden sm:inline-flex"
-              aria-label="Actualizar"
-            >
-              <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
-            </button>
-          </div>
-        }
-      />
+    <div className="space-y-4">
+      {/* Cabecera mínima (Móvil + Escritorio): Día actual + Anillo compacto de Recuperación */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 leading-tight">
+            {selectedDate === today ? "Hoy" : "Plan del día"}
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-500 truncate mt-0.5">
+            {formatDateLabel(selectedDate)}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <Link href="/progreso" className="no-underline harbiz-press" title="Ver Recuperación en Estado">
+            <RecoveryRing score={readiness?.score ?? 80} variant="compact" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => load(true)}
+            disabled={refreshing}
+            className="btn btn-ghost btn-icon harbiz-press hidden sm:inline-flex"
+            aria-label="Actualizar"
+          >
+            <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
+          </button>
+        </div>
+      </div>
 
       {/* 1. Selector de día de la semana (L M X J V S D) */}
       <section className="surface p-3.5 sm:p-4">
@@ -475,42 +477,59 @@ export default function HoyPage() {
                   />
                 )}
 
-                {/* Cabecera limpia de la sesión */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 min-w-0">
+                {/* Cabecera limpia de la sesión + iconos discretos arriba a la derecha */}
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
                       style={{
                         background: isCompleted ? "var(--color-success-bg)" : "var(--color-brand-subtle)",
                         color: isCompleted ? "var(--color-success)" : "var(--color-brand)",
                       }}
                     >
-                      <Icon size={22} />
+                      <Icon size={20} />
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className={isCompleted ? "badge badge-success" : "badge badge-brand"}>
                           {isCompleted ? "Completado" : meta.label}
                         </span>
                         {isAdaptedExpress && (
                           <span className="badge badge-warning flex items-center gap-1">
                             <Zap size={10} />
-                            Versión Express
-                          </span>
-                        )}
-                        {vamZone && (
-                          <span className="badge badge-neutral tabular-nums">
-                            Objetivo {vamZone.rangeLabel}
+                            Express
                           </span>
                         )}
                       </div>
                       <h2
-                        className="text-lg sm:text-xl font-bold tracking-tight mt-1.5 leading-snug break-words"
+                        className="text-base sm:text-xl font-bold tracking-tight mt-1 leading-snug break-words"
                         style={{ color: "var(--color-text)" }}
                       >
                         {effectiveSession.planned_code || meta.label}
                       </h2>
                     </div>
+                  </div>
+
+                  {/* Dos iconos discretos arriba a la derecha: Copiar y Enviar a Suunto */}
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => copySession(effectiveSession)}
+                      className="w-10 h-10 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
+                      aria-label="Copiar entrenamiento"
+                      title="Copiar entrenamiento"
+                    >
+                      {copiedId === s.id ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDetailSessionId(s.id)}
+                      className="w-10 h-10 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
+                      aria-label="Ver detalle y telemetría"
+                      title="Ver detalle"
+                    >
+                      <Activity size={16} />
+                    </button>
                   </div>
                 </div>
 
@@ -593,8 +612,8 @@ export default function HoyPage() {
                   />
                 )}
 
-                {/* Botón principal: Exportar a Suunto + Acciones secundarias */}
-                <div className="space-y-3 pt-2">
+                {/* Botón de Enviar a Suunto + Acciones mínimas */}
+                <div className="space-y-2.5 pt-2 border-t border-zinc-200">
                   <SuuntoPushButton
                     sessionId={s.id}
                     discipline={s.discipline}
@@ -603,57 +622,28 @@ export default function HoyPage() {
                     sessionCode={s.planned_code}
                     initialSync={suuntoSyncMap[s.id] ?? null}
                     primaryMode
-                    showFitDownload
+                    showFitDownload={false}
                   />
 
-                  <Link
-                    href="/registro"
-                    className="w-full btn btn-secondary flex items-center justify-center gap-2 rounded-xl font-semibold text-sm harbiz-press"
-                    style={{ textDecoration: "none", minHeight: 44 }}
-                  >
-                    {isCompleted ? <CheckCircle2 size={16} style={{ color: "var(--color-success)" }} /> : <Zap size={16} style={{ color: "var(--color-brand)" }} />}
-                    <span>{isCompleted ? "Ver / editar registro" : "Registrar realización"}</span>
-                  </Link>
-
-                  <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/registro"
+                      className="btn btn-secondary flex items-center justify-center gap-1.5 rounded-xl font-semibold text-xs harbiz-press no-underline"
+                      style={{ minHeight: 42 }}
+                    >
+                      {isCompleted ? <CheckCircle2 size={14} style={{ color: "var(--color-success)" }} /> : <Zap size={14} style={{ color: "var(--color-brand)" }} />}
+                      <span>{isCompleted ? "Ver registro" : "Registrar"}</span>
+                    </Link>
                     <button
                       type="button"
-                      className="btn btn-ghost text-xs flex-1"
-                      onClick={() => setDetailSessionId(s.id)}
+                      className="btn btn-secondary flex items-center justify-center gap-1.5 rounded-xl font-semibold text-xs harbiz-press cursor-pointer"
+                      style={{ minHeight: 42 }}
+                      onClick={() => setSubstituteModalSession(s)}
                     >
-                      <Activity size={15} />
-                      <span>Detalle</span>
-                    </button>
-                    {isCompleted && (
-                      <button
-                        type="button"
-                        className="btn btn-ghost text-xs flex-1 flex items-center justify-center gap-1 text-red-500 hover:text-red-400 font-semibold harbiz-press"
-                        onClick={() => setShareCardSession(effectiveSession)}
-                        title="Descargar Tarjeta Resumen 9:16"
-                      >
-                        <Sparkles size={14} className="text-red-500" />
-                        <span>Tarjeta</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="btn btn-ghost text-xs flex-1"
-                      onClick={() => copySession(effectiveSession)}
-                    >
-                      {copiedId === s.id ? <Check size={15} style={{ color: "var(--color-success)" }} /> : <Copy size={15} />}
-                      <span>{copiedId === s.id ? "Copiado" : "Copiar"}</span>
+                      <Footprints size={14} className="text-amber-600" />
+                      <span>Cambiar</span>
                     </button>
                   </div>
-
-                  {/* Acción rápida de sustitución por enfermedad/recuperación */}
-                  <button
-                    type="button"
-                    className="w-full btn btn-ghost text-xs flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-dashed border-zinc-300 hover:border-red-400 text-zinc-600 hover:text-zinc-900 transition-all cursor-pointer bg-zinc-50/50"
-                    onClick={() => setSubstituteModalSession(s)}
-                  >
-                    <Footprints size={14} className="text-amber-500" />
-                    <span>Cambiar entreno (Andar / Enfermedad / Descanso)</span>
-                  </button>
                 </div>
               </section>
             );

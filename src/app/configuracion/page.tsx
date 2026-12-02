@@ -468,9 +468,9 @@ export default function ConfiguracionPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Watch size={18} className="text-red-600 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Conexiones (Suunto / Zepp / Báscula S200)</div>
+                <div className="text-sm font-bold text-zinc-900">Dispositivos Conectados (Suunto · Zepp · Xiaomi S200)</div>
                 <div className="text-xs text-zinc-500 truncate">
-                  {hasIntervalsKey ? "Suunto conectado" : "Configurar Suunto"} · Amazfit Zepp · Báscula Xiaomi
+                  {hasIntervalsKey ? "Suunto conectado" : "Configurar Suunto"} · Amazfit Zepp · Báscula S200
                 </div>
               </div>
             </div>
@@ -529,8 +529,8 @@ export default function ConfiguracionPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Sparkles size={18} className="text-zinc-700 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Perfil, Nutrición, Entrenador IA y Copias</div>
-                <div className="text-xs text-zinc-500 truncate">Menú sin frutos secos, chat IA, tema y respaldo JSON/.db</div>
+                <div className="text-sm font-bold text-zinc-900">Perfil y Objetivo</div>
+                <div className="text-xs text-zinc-500 truncate">Objetivo Maratón, nutrición, Entrenador IA y copias</div>
               </div>
             </div>
             {openSection === "sistema" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
