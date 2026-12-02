@@ -132,9 +132,9 @@ export function parseWorkoutModification(
 
     let adjStructure = "";
     if (isRest) {
-      adjStructure = `🛑 ESTRUCTURA ADAPTADA A DESCANSO REGENERATIVO:\n- 0 km de impacto en carrera.\n- Objetivo: Supercompensación y descarga de fatiga aguda.\n- Pauta opcional: 15-20 min de paseo suave o movilidad articular sin carga.`;
+      adjStructure = `ESTRUCTURA ADAPTADA A DESCANSO REGENERATIVO:\n- 0 km de impacto en carrera.\n- Objetivo: Supercompensación y descarga de fatiga aguda.\n- Pauta opcional: 15-20 min de paseo suave o movilidad articular sin carga.`;
     } else {
-      adjStructure = `⚠️ ESTRUCTURA ADAPTADA DE DESCARGA (Control de fatiga/carga):\n- 🟢 Calentamiento (~6-8 min · Ritmo: 5:45 - 5:30 min/km (Zona R0 suave)): Trote muy suave + movilidad dinámica.\n- ⚡ Parte principal: ${suggestedPace || "R0/R1 suave (>5:25 min/km) sin forzar."}\n- 🔵 Vuelta a la calma (~5-6 min · Ritmo: > 6:00 min/km): Caminata y estiramientos suaves.\n- Objetivo: Asimilación del entrenamiento y drenaje muscular.`;
+      adjStructure = `ESTRUCTURA ADAPTADA DE DESCARGA (Control de fatiga/carga):\n- Calentamiento (~6-8 min · Ritmo: 5:45 - 5:30 min/km (Zona R0 suave)): Trote muy suave + movilidad dinámica.\n- Parte principal: ${suggestedPace || "R0/R1 suave (>5:25 min/km) sin forzar."}\n- Vuelta a la calma (~5-6 min · Ritmo: > 6:00 min/km): Caminata y estiramientos suaves.\n- Objetivo: Asimilación del entrenamiento y drenaje muscular.`;
     }
 
     const adjWorkout: WorkoutDetailBlock = {
@@ -216,8 +216,8 @@ export function parseWorkoutModification(
         paceGuidance: matchedAdj.suggestedPaceGuidance ?? (isRest ? "Sin impacto aeróbico" : "Ritmo regenerativo suave"),
         structure: cleanPhasesText(
           isRest
-            ? "🛑 SESIÓN ADAPTADA A DESCANSO:\n- Prioridad absoluta a la recuperación neuromuscular y hormonal.\n- 0 km de impacto en carrera. Movilidad articular opcional."
-            : `⚠️ SESIÓN ADAPTADA POR REGULACIÓN DE CARGA:\n- 🟢 Calentamiento (~6-8 min · Ritmo: 5:45 - 5:30 min/km (Zona R0 suave)): Trote muy suave + movilidad dinámica.\n- ⚡ Parte principal (Rodaje continuo suave R1): ${matchedAdj.suggestedPaceGuidance ?? "Ritmo suave regenerativo (>5:25 min/km)"}.\n- 🔵 Vuelta a la calma (~5-6 min · Ritmo: > 6:00 min/km): Caminata y estiramientos suaves.\n- Objetivo: Asimilar el estímulo semanal sin sobreentrenamiento.`
+            ? "SESIÓN ADAPTADA A DESCANSO:\n- Prioridad absoluta a la recuperación neuromuscular y hormonal.\n- 0 km de impacto en carrera. Movilidad articular opcional."
+            : `SESIÓN ADAPTADA POR REGULACIÓN DE CARGA:\n- Calentamiento (~6-8 min · Ritmo: 5:45 - 5:30 min/km (Zona R0 suave)): Trote muy suave + movilidad dinámica.\n- Parte principal (Rodaje continuo suave R1): ${matchedAdj.suggestedPaceGuidance ?? "Ritmo suave regenerativo (>5:25 min/km)"}.\n- Vuelta a la calma (~5-6 min · Ritmo: > 6:00 min/km): Caminata y estiramientos suaves.\n- Objetivo: Asimilar el estímulo semanal sin sobreentrenamiento.`
         ),
         isAdapted: true,
       };

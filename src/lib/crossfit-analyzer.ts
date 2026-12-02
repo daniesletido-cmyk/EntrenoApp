@@ -45,7 +45,7 @@ Debes analizar la imagen adjunta con la programación semanal de CrossFit (Lunes
 - Traduce al español de forma clara y precisa todos los ejercicios, repeticiones, tiempos y pesos (convierte libras a kg: ej. 115 lbs = 52.5 kg, 95 lbs = 42.5 kg, 75 lbs = 35 kg, 50 lbs = 22.5 kg).
 - Calentamiento & Movilidad: minutos específicos y activación recomendada.
 - Fuerza / Halterofilia: Formato exacto en "strengthPart" y lista de ejercicios en "strengthExercises".
-- WOD / Metcon: PROHIBIDO CONDENSAR O RESUMIR BAJO NOMBRES GENÉRICOS COMO "Chipper" O "AMRAP". Debes desglosar CADA ejercicio individual con sus repeticiones y kilos exactos en el array "metconExercises". Si hay saltos o impactos con riesgo para gemelo/sóleo/tendón de Aquiles, incluye en el array la adaptación del fisioterapeuta (ej. "⚠️ Adaptación Fisioterapeuta: Step-ups al cajón controlados sin rebote para proteger el sóleo").
+- WOD / Metcon: PROHIBIDO CONDENSAR O RESUMIR BAJO NOMBRES GENÉRICOS COMO "Chipper" O "AMRAP". Debes desglosar CADA ejercicio individual con sus repeticiones y kilos exactos en el array "metconExercises". Si hay saltos o impactos con riesgo para gemelo/sóleo/tendón de Aquiles, incluye en el array la adaptación del fisioterapeuta (ej. "Adaptación Fisioterapeuta: Step-ups al cajón controlados sin rebote para proteger el sóleo").
 - Vuelta a la Calma: estiramientos específicos y descompresión.
 - Grupos Musculares: Lista concisa de músculos principales trabajados (ej. ["Cadena Posterior / Lumbar", "Isquios y Glúteos", "Hombros y Trapecio", "Core"]).
 - Impacto para piernas o lumbar: "baja", "moderada" o "alta".
@@ -77,7 +77,7 @@ Devuelve SIEMPRE una respuesta en formato JSON válido con la siguiente estructu
         "10 Step-ups al cajón",
         "20 Cargadas + Envión (52.5 kg)",
         "10 Step-ups al cajón",
-        "⚠️ Adaptación Fisioterapeuta: Step-ups sin rebote para proteger el sóleo"
+        "Adaptación Fisioterapeuta: Step-ups sin rebote para proteger el sóleo"
       ],
       "cooldown": "Estiramientos y descompresión...",
       "musclesWorked": ["Cadena Posterior / Lumbar", "Isquios y Glúteos", "Hombros y Trapecio", "Core"],
@@ -215,7 +215,7 @@ function getClinicalCrossfitFallback(): CrossfitWeekAnalysisResult {
         metconPart: "AMRAP 12 min (Thrusters + Saltos al Cajón)",
         metconExercises: [
           "10 Thrusters con barra (42.5/30 kg)",
-          "12 Saltos al Cajón (60 cm) → ⚠️ ADAPTACIÓN FISIOTERAPIA: Step-ups si hay sobrecarga de sóleo",
+          "12 Saltos al Cajón (60 cm) → ADAPTACIÓN FISIOTERAPIA: Step-ups si hay sobrecarga de sóleo",
           "14 V-Ups abdominales"
         ],
         musclesWorked: ["Cuádriceps", "Glúteos", "Hombros", "Core"],
@@ -292,7 +292,7 @@ function getClinicalCrossfitFallback(): CrossfitWeekAnalysisResult {
         metconPart: "Chipper",
         metconExercises: [
           "50 Wall Balls (9 kg)",
-          "40 Dobles de Comba (D.U.) → ⚠️ ADAPTACIÓN FISIOTERAPIA: Saltos simples o remo si hay fatiga de tendón de Aquiles",
+          "40 Dobles de Comba (D.U.) → ADAPTACIÓN FISIOTERAPIA: Saltos simples o remo si hay fatiga de tendón de Aquiles",
           "30 Sentadillas Frontales (50 kg)",
           "20 Saltos al cajón con paso atrás"
         ],
@@ -348,28 +348,28 @@ export function addCrossfitSessionsToCalendar(params: {
     const sessionTitle = `CrossFit WOD (19:00h)`;
 
     const strengthContent = detail?.strengthExercises && detail.strengthExercises.length > 0
-      ? `⚡ Bloque 1 — Fuerza / Halterofilia (${detail.strengthPart || "EMOM / Intervalos"}):\n` + detail.strengthExercises.map((e) => `  • ${e}`).join("\n")
-      : `⚡ Bloque 1 — Fuerza / Halterofilia:\n${detail?.strengthPart || "Trabajo de fuerza técnica"}`;
+      ? `Bloque 1 — Fuerza / Halterofilia (${detail.strengthPart || "EMOM / Intervalos"}):\n` + detail.strengthExercises.map((e) => `  • ${e}`).join("\n")
+      : `Bloque 1 — Fuerza / Halterofilia:\n${detail?.strengthPart || "Trabajo de fuerza técnica"}`;
 
     const metconContent = detail?.metconExercises && detail.metconExercises.length > 0
-      ? `⚡ Bloque 2 — WOD / Metcon (${detail.metconPart || "For Time / AMRAP"}):\n` + detail.metconExercises.map((e) => `  • ${e}`).join("\n")
-      : `⚡ Bloque 2 — WOD / Metcon:\n${detail?.metconPart || "Acondicionamiento metabólico"}`;
+      ? `Bloque 2 — WOD / Metcon (${detail.metconPart || "For Time / AMRAP"}):\n` + detail.metconExercises.map((e) => `  • ${e}`).join("\n")
+      : `Bloque 2 — WOD / Metcon:\n${detail?.metconPart || "Acondicionamiento metabólico"}`;
 
     const notesContent = [
-      `🔥 Sesión de CrossFit en Box (19:00h):`,
+      `Sesión de CrossFit en Box (19:00h):`,
       detail?.warmup
-        ? `🟢 Calentamiento & Movilidad (10-12 min):\n${detail.warmup}`
-        : `🟢 Calentamiento & Movilidad (10 min):\n• Movilidad articular dinámica de cadera, tobillo y hombro\n• Activación de core y aproximaciones de carga progresivas`,
+        ? `Calentamiento & Movilidad (10-12 min):\n${detail.warmup}`
+        : `Calentamiento & Movilidad (10 min):\n• Movilidad articular dinámica de cadera, tobillo y hombro\n• Activación de core y aproximaciones de carga progresivas`,
       strengthContent,
       metconContent,
       detail?.cooldown
-        ? `🔵 Vuelta a la Calma & Descarga (5-8 min):\n${detail.cooldown}`
-        : `🔵 Vuelta a la Calma & Descarga (5-8 min):\n• Descompresión espinal colgado en barra (dead hang 2x30s)\n• Estiramientos pasivos de cadena posterior, isquios y flexores de cadera`,
+        ? `Vuelta a la Calma & Descarga (5-8 min):\n${detail.cooldown}`
+        : `Vuelta a la Calma & Descarga (5-8 min):\n• Descompresión espinal colgado en barra (dead hang 2x30s)\n• Estiramientos pasivos de cadena posterior, isquios y flexores de cadera`,
       detail?.musclesWorked && detail.musclesWorked.length > 0
-        ? `\n🎯 Músculos principales: ${detail.musclesWorked.join(", ")}`
+        ? `\nMúsculos principales: ${detail.musclesWorked.join(", ")}`
         : null,
       detail?.coachComment
-        ? `\n🛡️ Criterio Coach & Fisio: ${detail.coachComment}`
+        ? `\nCriterio Coach & Fisio: ${detail.coachComment}`
         : null,
     ].filter(Boolean).join("\n\n");
 

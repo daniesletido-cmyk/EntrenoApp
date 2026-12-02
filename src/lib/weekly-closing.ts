@@ -253,7 +253,7 @@ export function applyDischargeToMonday(mondayDate: string): boolean {
       const newDiscipline = session.discipline === "carrera" ? "carrera" : session.discipline;
       const newDuration = Math.min(session.duration_min || 45, 40);
       const newDistance = session.discipline === "carrera" ? 6.0 : session.distance_km;
-      const noteAppend = "\n\n🟢 [Cierre Semanal]: Adaptada por el Preparador Físico y Fisioterapeuta a sesión de descarga regenerativa R0 para consolidar supercompensación.";
+      const noteAppend = "\n\n[Cierre Semanal]: Adaptada por el Preparador Físico y Fisioterapeuta a sesión de descarga regenerativa R0 para consolidar supercompensación.";
 
       db.prepare(`
         UPDATE sessions 

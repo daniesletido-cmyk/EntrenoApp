@@ -659,7 +659,7 @@ export default function PsicologiaPage() {
 
                   {tech.scienceNote && (
                     <div className="mt-2.5 p-2 rounded-lg bg-white border border-purple-200/80 text-[11px] text-purple-900 italic">
-                      🔬 {tech.scienceNote}
+                      {tech.scienceNote}
                     </div>
                   )}
                 </div>
@@ -669,7 +669,7 @@ export default function PsicologiaPage() {
                     Paso Práctico:
                   </div>
                   <div className="text-xs font-semibold text-zinc-900">
-                    👉 {tech.actionableStep}
+                    {tech.actionableStep}
                   </div>
                 </div>
               </div>

@@ -435,7 +435,7 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
       sleepMetrics.push({ label: "Noche", value: `${hrs.toFixed(1)} h` });
     }
     if (napMin > 0) {
-      sleepMetrics.push({ label: "💤 Siesta", value: `${Math.round(napMin)} min (+${napBonus} pts)` });
+      sleepMetrics.push({ label: "Siesta", value: `${Math.round(napMin)} min (+${napBonus} pts)` });
       sleepMetrics.push({ label: "Total descanso", value: `${totalEffectiveHours.toFixed(1)} h` });
     } else {
       sleepMetrics.push({ label: "Duración", value: `${hrs.toFixed(1)} h` });

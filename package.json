@@ -10,8 +10,10 @@
     "build": "next build --webpack",
     "start": "next start -p 3210",
     "lint": "next lint",
-    "build:desktop": "next build && node scripts/copy-standalone-assets.mjs && electron-builder --win",
-    "dist": "npm run build:desktop",
+    "build:desktop": "next build --webpack && node scripts/copy-standalone-assets.mjs && electron-builder --win",
+    "desktop:dev": "electron . --dev",
+    "desktop:build": "next build --webpack && node scripts/copy-standalone-assets.mjs && electron-builder --win",
+    "dist": "npm run desktop:build",
     "build:mobile": "node scripts/build-mobile.mjs && npx cap sync",
     "cap:sync": "npx cap sync",
     "cap:open:android": "npx cap open android",
@@ -79,6 +81,12 @@
     "win": {
       "target": [
         {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
           "target": "nsis",
           "arch": [
             "x64"
@@ -86,6 +94,9 @@
         }
       ],
       "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

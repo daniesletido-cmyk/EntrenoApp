@@ -57,10 +57,10 @@ Toda sesión de CrossFit en análisis, programación, almacenamiento (`sessions.
 1. **Desglose Exhaustivo Línea por Línea (PROHIBIDO RESÚMENES GENÉRICOS)**:
    - Prohibido recortar o condensar el WOD con etiquetas repetidas de "Detalle Adicional".
    - Cada bloque debe tener su propio encabezado:
-     - 🟢 **Calentamiento & Movilidad**: Minutos específicos y ejercicios de movilidad articular y activación escapular/cadera.
-     - ⚡ **Bloque 1 — Fuerza / Halterofilia**: Formato exacto, series, repeticiones, cargas en kg / RPE y foco técnico.
-     - ⚡ **Bloque 2 — WOD / Metcon**: Formato exacto (AMRAP, For Time, Chipper), listado línea por línea de cada ejercicio con repeticiones y pesos en kg, junto a notas preventivas del fisioterapeuta para articulaciones/tendones.
-     - 🔵 **Vuelta a la Calma & Descarga**: Minutos, descompresión espinal y estiramientos dirigidos.
+     - **Calentamiento & Movilidad**: Minutos específicos y ejercicios de movilidad articular y activación escapular/cadera.
+     - **Bloque 1 — Fuerza / Halterofilia**: Formato exacto, series, repeticiones, cargas en kg / RPE y foco técnico.
+     - **Bloque 2 — WOD / Metcon**: Formato exacto (AMRAP, For Time, Chipper), listado línea por línea de cada ejercicio con repeticiones y pesos en kg, junto a notas preventivas del fisioterapeuta para articulaciones/tendones.
+     - **Vuelta a la Calma & Descarga**: Minutos, descompresión espinal y estiramientos dirigidos.
 2. **Tarjeta "Qué se trabaja hoy"**:
    - Grupos musculares principales trabajados en píldoras limpias.
    - Estímulo fisiológico y sistema energético predominante.
@@ -76,13 +76,20 @@ Toda sesión de natación en análisis, programación, almacenamiento (`sessions
 1. **Desglose Estructurado Serie por Serie (PROHIBIDO RESÚMENES GENÉRICOS)**:
    - Prohibido dejar descripciones ambiguas como "300m variados" o "series con pull-buoy" sin especificar distancias, estilos, repeticiones y descansos.
    - Cada bloque de natación debe estructurarse con encabezados dedicados y desglosado en líneas limpias:
-     - 🟢 **Calentamiento & Activación en Agua**: Metros exactos, estilos (crol, espalda doble brazo, patada con tabla) y descansos en segundos (ej. `desc. 15"`).
-     - ⚡ **Bloque Principal & Técnica**: Metros exactos, series estructuradas con repeticiones, estilos y material específico (ej. `pull-buoy`, palas, aletas), descansos exactos y foco biomecánico (ej. `técnica punto muerto/recobro alto`).
-     - 🔵 **Vuelta a la Calma & Descarga**: Metros exactos, nado regenerativo y soltura articular.
+     - **Calentamiento & Activación en Agua**: Metros exactos, estilos (crol, espalda doble brazo, patada con tabla) y descansos en segundos (ej. `desc. 15"`).
+     - **Bloque Principal & Técnica**: Metros exactos, series estructuradas con repeticiones, estilos y material específico (ej. `pull-buoy`, palas, aletas), descansos exactos y foco biomecánico (ej. `técnica punto muerto/recobro alto`).
+     - **Vuelta a la Calma & Descarga**: Metros exactos, nado regenerativo y soltura articular.
 2. **Suma Exacta de Metros**:
    - La suma de los metros del Calentamiento + Bloque Principal + Vuelta a la Calma debe ser **exactamente igual** al volumen total de la sesión (`Total sesión: X.XXXm`). Ejemplo: $350\text{m} + 1200\text{m} + 250\text{m} = 1800\text{m}$ (`distance_km = 1.8`).
 3. **Separación Limpia de Nutrición e Hidratación**:
    - Prohibido mezclar las recomendaciones de hidratación o ingesta de alimentos dentro de los bloques de series acuáticas. Las pautas de nutrición/hidratación van siempre en su propio bloque dedicado/desplegable.
+
+---
+
+# REGLA INMUTABLE: PROHIBICIÓN TOTAL DE EMOJIS Y EMOTICONOS UNICODE
+
+- **PROHIBIDO GENERAR O RENDERIZAR EMOJIS UNICODE**: Queda estrictamente prohibido incluir emoticonos o emojis Unicode (ej. `🟢`, `⚡`, `🔵`, `🔥`, `👟`, `🥗`, `💤`, `⚠️`, etc.) en cualquier componente de React, respuesta del Coach AI, nota de entrenamiento (`sessions.notes`), sesión de CrossFit, natación o carrera.
+- **ICONOGRAFÍA VECTORIAL MONOCROMÁTICA**: Cualquier indicador visual debe usar exclusivamente iconos vectoriales de `lucide-react` (`strokeWidth={1.75}`, `w-4 h-4` en `text-zinc-500` o `text-red-600`) o puntos geométricos limpios (`w-2 h-2 rounded-full`).
 
 
 

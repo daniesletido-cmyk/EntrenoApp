@@ -223,7 +223,7 @@ export function WeeklyClosingCard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-xs">
           <div className="p-3 rounded-xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80">
             <div className="font-bold text-red-600 dark:text-red-400 text-[11px] mb-1">
-              🏃 Preparador Físico de Élite
+              Preparador Físico de Élite
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
               {data.verdict.coachVerdict}
@@ -232,7 +232,7 @@ export function WeeklyClosingCard() {
 
           <div className="p-3 rounded-xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80">
             <div className="font-bold text-sky-600 dark:text-sky-400 text-[11px] mb-1">
-              🩺 Fisioterapeuta Deportivo
+              Fisioterapeuta Deportivo
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
               {data.verdict.physioVerdict}

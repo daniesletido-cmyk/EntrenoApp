@@ -49,6 +49,12 @@ export async function POST(req: NextRequest) {
     const sleepHours = Number(body.sleep_hours || body.horas_sueno || body.sleep || 0) || null;
     const sleepScore = Number(body.sleep_score || body.score || body.puntuacion_sueno || 0) || null;
     const restingHr = Number(body.resting_hr || body.fc_reposo || body.hr || 0) || null;
+    const hrvRmssd = Number(body.hrv_rmssd || body.hrv || body.variabilidad || 0) || null;
+    const deepMin = Number(body.deep_min || body.sueno_profundo || 0) || null;
+    const remMin = Number(body.rem_min || body.sueno_rem || 0) || null;
+    const lightMin = Number(body.light_min || body.sueno_ligero || 0) || null;
+    const respiratoryRate = Number(body.respiratory_rate || body.frecuencia_respiratoria || 0) || null;
+    const efficiency = Number(body.efficiency || body.eficiencia_sueno || 0) || null;
 
     let updatedMetrics: string[] = [];
 
@@ -75,21 +81,56 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 2. Guardar sueño si viene reportado
-    if (sleepHours !== null || restingHr !== null) {
+    // 2. Guardar sueño y biometría nocturna si viene reportado
+    if (sleepHours !== null || restingHr !== null || hrvRmssd !== null) {
       db.prepare(`
         INSERT INTO sleep_logs (
-          date, hours, score, resting_hr, source, notes, user_id, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          date, hours, score, deep_min, rem_min, light_min, hrv_rmssd, resting_hr, respiratory_rate, efficiency, source, notes, user_id, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(date) DO UPDATE SET
           hours = COALESCE(excluded.hours, hours),
           score = COALESCE(excluded.score, score),
+          deep_min = COALESCE(excluded.deep_min, deep_min),
+          rem_min = COALESCE(excluded.rem_min, rem_min),
+          light_min = COALESCE(excluded.light_min, light_min),
+          hrv_rmssd = COALESCE(excluded.hrv_rmssd, hrv_rmssd),
           resting_hr = COALESCE(excluded.resting_hr, resting_hr),
+          respiratory_rate = COALESCE(excluded.respiratory_rate, respiratory_rate),
+          efficiency = COALESCE(excluded.efficiency, efficiency),
           source = excluded.source,
           updated_at = excluded.updated_at
-      `).run(date, sleepHours, sleepScore, restingHr, source, notes, userId, now, now);
+      `).run(
+        date,
+        sleepHours,
+        sleepScore,
+        deepMin,
+        remMin,
+        lightMin,
+        hrvRmssd,
+        restingHr,
+        respiratoryRate,
+        efficiency,
+        source,
+        notes,
+        userId,
+        now,
+        now
+      );
 
-      updatedMetrics.push(`Sueño: ${sleepHours}h`);
+      db.prepare(`
+        INSERT INTO settings (key, value) VALUES ('last_sleep_sync_at', ?)
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+      `).run(now);
+
+      updatedMetrics.push(
+        [
+          sleepHours != null ? `Sueño: ${sleepHours}h` : null,
+          hrvRmssd != null ? `HRV: ${hrvRmssd}ms` : null,
+          restingHr != null ? `RHR: ${restingHr}lpm` : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      );
     }
 
     // 3. Sincronizar en Supabase si está activo

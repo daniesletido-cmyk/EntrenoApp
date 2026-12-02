@@ -138,7 +138,7 @@ export function WorkoutModificationBanner({
           <div className="flex items-center justify-between gap-1.5 flex-wrap">
             <div className="flex items-center gap-1.5 text-xs text-zinc-500 font-bold tracking-wider uppercase">
               <Calendar size={14} className="text-zinc-500 shrink-0" />
-              <span>📋 PLAN PROGRAMADO ORIGINAL</span>
+              <span>PLAN PROGRAMADO ORIGINAL</span>
             </div>
             <span className="text-[10px] text-zinc-600 uppercase font-bold px-2 py-0.5 rounded bg-zinc-200/60 border border-zinc-300/70">
               Original Fijado
@@ -167,7 +167,7 @@ export function WorkoutModificationBanner({
               )}
               {info.originalWorkout?.paceGuidance && (
                 <span className="text-zinc-800 font-medium px-2 py-0.5 rounded bg-zinc-200/60 border border-zinc-300/60">
-                  🎯 Ritmo: {info.originalWorkout.paceGuidance}
+                  Ritmo: {info.originalWorkout.paceGuidance}
                 </span>
               )}
             </div>
@@ -195,7 +195,7 @@ export function WorkoutModificationBanner({
               }`}
             >
               <Zap size={14} className={isApplied ? "text-emerald-600 shrink-0" : "text-red-600 shrink-0"} />
-              <span>{isApplied ? "⚡ SESIÓN ACTIVA ADAPTADA" : "⚡ SESIÓN ADAPTADA RECOMENDADA"}</span>
+              <span>{isApplied ? "SESIÓN ACTIVA ADAPTADA" : "SESIÓN ADAPTADA RECOMENDADA"}</span>
             </div>
             <span
               className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${

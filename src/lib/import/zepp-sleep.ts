@@ -167,7 +167,7 @@ function processGroupedSessions(
     if (dailyMetrics.readiness != null && dailyMetrics.readiness !== 255) notesParts.push(`Readiness: ${Math.round(dailyMetrics.readiness)}`);
   }
   if (napNotes) {
-    notesParts.push(`💤 ${napNotes}`);
+    notesParts.push(`${napNotes}`);
   }
   if (mainNight?.notes) {
     notesParts.push(mainNight.notes);

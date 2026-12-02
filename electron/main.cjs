@@ -4,10 +4,14 @@
 // - Splash mientras el servidor arranca (sondeo HTTP), luego ventana principal.
 // - Single instance lock para evitar conflictos de puerto y cierres silenciosos.
 // - Captura global de unhandledRejection y render-process-gone para máxima estabilidad.
-const { app, BrowserWindow, session } = require("electron");
+const { app, BrowserWindow, session, Tray, Menu, globalShortcut, nativeImage } = require("electron");
 const path = require("node:path");
 const http = require("node:http");
 const fs = require("node:fs");
+const { spawn } = require("node:child_process");
+
+// Garantizar persistencia permanente de localStorage, IndexedDB y cookies en AppData\Roaming\EntrenoApp
+app.setPath("userData", path.join(app.getPath("appData"), "EntrenoApp"));
 
 // Evitar múltiples instancias simultáneas en conflicto
 const gotTheLock = app.requestSingleInstanceLock();
@@ -17,14 +21,40 @@ if (!gotTheLock) {
 }
 
 const PORT = 3211;
+const START_URL = `http://127.0.0.1:${PORT}/hoy`;
+const IS_DEV = process.argv.includes("--dev") || process.env.ENTRENO_DEV === "1";
+
 let mainWindow = null;
 let splashWindow = null;
+let tray = null;
+let isQuitting = false;
+let devServerProcess = null;
+
+function showAndFocusWindow() {
+  if (!mainWindow) {
+    createMainWindow();
+    mainWindow.loadURL(START_URL);
+    return;
+  }
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  if (!mainWindow.isVisible()) mainWindow.show();
+  mainWindow.focus();
+}
+
+function toggleMainWindow() {
+  if (!mainWindow) {
+    showAndFocusWindow();
+    return;
+  }
+  if (mainWindow.isVisible() && !mainWindow.isMinimized() && mainWindow.isFocused()) {
+    mainWindow.hide();
+  } else {
+    showAndFocusWindow();
+  }
+}
 
 app.on("second-instance", () => {
-  if (mainWindow) {
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.focus();
-  }
+  showAndFocusWindow();
 });
 
 // Prevenir cierres abruptos por promesas rechazadas en segundo plano
@@ -76,16 +106,24 @@ function createSplash() {
 }
 
 function createMainWindow() {
+  Menu.setApplicationMenu(null);
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 850,
     minWidth: 900,
     minHeight: 600,
+    center: true,
+    resizable: true,
     show: false,
     autoHideMenuBar: true,
     title: "EntrenoApp",
     icon: path.join(__dirname, "icon.ico"),
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      partition: "persist:entrenoapp",
+    },
   });
   mainWindow.setMenuBarVisibility(false);
 
@@ -98,6 +136,14 @@ function createMainWindow() {
     mainWindow.show();
   });
 
+  // Al pulsar la X de cerrar ventana, minimizar a la bandeja del sistema en lugar de cerrar
+  mainWindow.on("close", (event) => {
+    if (!isQuitting) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
+
   mainWindow.on("closed", () => {
     mainWindow = null;
   });
@@ -107,13 +153,13 @@ function createMainWindow() {
     console.error("[EntrenoApp] Renderer process gone:", detailed.reason);
     if (detailed.reason !== "clean-exit") {
       setTimeout(() => {
-        if (mainWindow) mainWindow.loadURL(`http://127.0.0.1:${PORT}/hoy`);
+        if (mainWindow) mainWindow.loadURL(START_URL);
       }, 500);
     }
   });
 
   // Diálogo nativo "Guardar como" para la copia de seguridad
-  session.defaultSession.on("will-download", (event, item) => {
+  mainWindow.webContents.session.on("will-download", (event, item) => {
     const fileName = item.getFilename();
     const savePath = require("electron").dialog.showSaveDialogSync(mainWindow, {
       defaultPath: fileName,
@@ -124,6 +170,42 @@ function createMainWindow() {
     }
     item.setSavePath(savePath);
   });
+}
+
+function createTray() {
+  if (tray) return;
+  const trayIcon = nativeImage.createFromPath(path.join(__dirname, "icon.ico"));
+  tray = new Tray(trayIcon);
+  tray.setToolTip("EntrenoApp");
+
+  const contextMenu = Menu.buildFromTemplate([
+    {
+      label: "Abrir EntrenoApp",
+      click: () => showAndFocusWindow(),
+    },
+    {
+      label: "Recargar",
+      click: () => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.reload();
+        } else {
+          showAndFocusWindow();
+        }
+      },
+    },
+    { type: "separator" },
+    {
+      label: "Salir",
+      click: () => {
+        isQuitting = true;
+        app.quit();
+      },
+    },
+  ]);
+
+  tray.setContextMenu(contextMenu);
+  tray.on("click", () => showAndFocusWindow());
+  tray.on("double-click", () => showAndFocusWindow());
 }
 
 function waitForServer(url, timeoutMs = 30000) {
@@ -215,6 +297,17 @@ function resolveServerPath() {
   return localProjectServer;
 }
 
+function startDevServer() {
+  const projectRoot = path.join(__dirname, "..");
+  const nextBin = path.join(projectRoot, "node_modules", ".bin", process.platform === "win32" ? "next.cmd" : "next");
+  devServerProcess = spawn(nextBin, ["dev", "-p", String(PORT), "-H", "127.0.0.1"], {
+    cwd: projectRoot,
+    env: { ...process.env, PORT: String(PORT), HOSTNAME: "127.0.0.1" },
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
+}
+
 app.whenReady().then(async () => {
   createSplash();
   try {
@@ -222,13 +315,26 @@ app.whenReady().then(async () => {
     process.env.HOSTNAME = "127.0.0.1";
     process.env.DB_PATH = path.join(getDataDir(), "entrenoapp.db");
 
-    const serverPath = resolveServerPath();
+    if (IS_DEV) {
+      startDevServer();
+      await waitForServer(START_URL, 60000);
+    } else {
+      const serverPath = resolveServerPath();
+      require(serverPath);
+      await waitForServer(START_URL);
+    }
 
-    require(serverPath);
-    await waitForServer(`http://127.0.0.1:${PORT}/`);
-
+    createTray();
     createMainWindow();
-    mainWindow.loadURL(`http://127.0.0.1:${PORT}/`);
+    mainWindow.loadURL(START_URL);
+
+    // Atajo global Ctrl+Shift+E para mostrar, ocultar o traer la ventana al frente
+    const registered = globalShortcut.register("CommandOrControl+Shift+E", () => {
+      toggleMainWindow();
+    });
+    if (!registered) {
+      console.warn("[EntrenoApp] No se pudo registrar el atajo global Ctrl+Shift+E");
+    }
 
     // Blindaje de fondo: sincronización automatizada continua cada 10 minutos
     setupBackgroundShield(PORT);
@@ -250,6 +356,22 @@ app.whenReady().then(async () => {
   }
 });
 
+app.on("before-quit", () => {
+  isQuitting = true;
+});
+
+app.on("will-quit", () => {
+  globalShortcut.unregisterAll();
+  if (devServerProcess && !devServerProcess.killed) {
+    try {
+      devServerProcess.kill();
+    } catch {}
+  }
+});
+
 app.on("window-all-closed", () => {
-  app.quit();
+  // Mantener la aplicación viva en segundo plano en la bandeja del sistema
+  if (isQuitting) {
+    app.quit();
+  }
 });

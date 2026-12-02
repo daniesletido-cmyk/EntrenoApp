@@ -90,11 +90,11 @@ export function buildCoachAthleteContext(todayParam?: string, userId?: string): 
 
     // Sensación y notas de Suunto
     const feelingStr = s.feeling
-      ? s.feeling === 5 ? "5/5 (Excelente 🔥)"
-        : s.feeling === 4 ? "4/5 (Bien 🙂)"
-        : s.feeling === 3 ? "3/5 (Normal 😐)"
-        : s.feeling === 2 ? "2/5 (Fatigado 😕)"
-        : "1/5 (Muy mal 😫)"
+      ? s.feeling === 5 ? "5/5 (Excelente )"
+        : s.feeling === 4 ? "4/5 (Bien )"
+        : s.feeling === 3 ? "3/5 (Normal )"
+        : s.feeling === 2 ? "2/5 (Fatigado )"
+        : "1/5 (Muy mal )"
       : "Sin feeling registrado";
 
     const notesSnippet = s.user_notes ? ` · Notas: "${s.user_notes.replace(/\n/g, " ").slice(0, 75)}"` : "";

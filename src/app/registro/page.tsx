@@ -453,7 +453,7 @@ export default function RegistroPage() {
       if (data?.autoAdapted) {
         toast.push(
           "success",
-          `🎉 ¡Semana cerrada! La siguiente semana (${data.autoAdapted.nextWeekStart}) se ha adaptado al completo según tu carga real (${data.autoAdapted.strategyTitle}).`
+          `¡Semana cerrada! La siguiente semana (${data.autoAdapted.nextWeekStart}) se ha adaptado al completo según tu carga real (${data.autoAdapted.strategyTitle}).`
         );
       } else {
         toast.push("success", "Sesión guardada (en la nube y local)");
@@ -492,7 +492,7 @@ export default function RegistroPage() {
       if (data?.autoAdapted) {
         toast.push(
           "success",
-          `🎉 ¡Semana cerrada! La siguiente semana (${data.autoAdapted.nextWeekStart}) se ha adaptado al completo según tu carga real (${data.autoAdapted.strategyTitle}).`
+          `¡Semana cerrada! La siguiente semana (${data.autoAdapted.nextWeekStart}) se ha adaptado al completo según tu carga real (${data.autoAdapted.strategyTitle}).`
         );
       } else {
         toast.push("success", "Sesión modificada correctamente");
@@ -875,7 +875,7 @@ export default function RegistroPage() {
                 )}
                 {sleepSummary.napCount && sleepSummary.napCount > 0 ? (
                   <span style={{ color: "#a855f7", fontWeight: 700 }}>
-                    {" "}· 💤 {sleepSummary.napCount} con siesta diferenciada
+                    {" "}· {sleepSummary.napCount} con siesta diferenciada
                   </span>
                 ) : null}
                 {sleepSummary.duplicateCount > 0 && (
@@ -1071,7 +1071,7 @@ export default function RegistroPage() {
                               }}
                               title={row.nap_notes || undefined}
                             >
-                              💤 Siesta: {row.nap_min}m
+                              Siesta: {row.nap_min}m
                             </span>
                           )}
                         </div>
@@ -1932,7 +1932,7 @@ export default function RegistroPage() {
                           fontWeight: 600,
                         }}
                       >
-                        💤 Siesta: {sleep.nap_min}m
+                        Siesta: {sleep.nap_min}m
                       </span>
                     )}
                     {sleep.score != null && (
@@ -2004,7 +2004,7 @@ export default function RegistroPage() {
                 {(sleep.notes || sleep.nap_notes) && (
                   <div className="text-xs text-muted flex flex-col gap-1" style={{ marginTop: "var(--space-2)" }}>
                     {sleep.notes && <div>{sleep.notes}</div>}
-                    {sleep.nap_notes && <div style={{ color: "#c084fc" }}>💤 {sleep.nap_notes}</div>}
+                    {sleep.nap_notes && <div style={{ color: "#c084fc" }}>{sleep.nap_notes}</div>}
                   </div>
                 )}
                 {sleep.hours != null && sleep.nap_min != null && sleep.nap_min > 0 && (

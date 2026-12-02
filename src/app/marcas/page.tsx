@@ -954,7 +954,7 @@ export default function MarcasPage() {
                           )}
                           {isPr && (
                             <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-                              🏆 PR Máximo
+                              PR Máximo
                             </span>
                           )}
                         </div>

@@ -326,7 +326,7 @@ export function AdaptiveWeekCard({ currentViewWeekStart, onPlanApplied }: Adapti
           </div>
 
           <div className="text-[11px] text-muted text-center mt-2.5">
-            💡 Nota: La app también ejecuta esta adaptación automáticamente cada domingo al registrar tu último entreno.
+            Nota: La app también ejecuta esta adaptación automáticamente cada domingo al registrar tu último entreno.
           </div>
         </div>
       )}

@@ -178,16 +178,16 @@ export function generateRaceStrategyCard(
     let nutColor = "#94A3B8";
 
     if (nut.badge === "gel") {
-      nutTitle = `⚡ ${nut.carbsLabel ?? "Gel CHO 30g"} + Agua 150ml`;
+      nutTitle = `${nut.carbsLabel ?? "Gel CHO 30g"} + Agua 150ml`;
       nutColor = "#F59E0B";
     } else if (nut.badge === "cafeina") {
-      nutTitle = `🔥 Gel con Cafeína 50mg + Sales + Agua`;
+      nutTitle = `Gel con Cafeína 50mg + Sales + Agua`;
       nutColor = "#EF4444";
     } else if (nut.badge === "sales") {
-      nutTitle = `🧂 Cápsula de Sales + Agua 150ml`;
+      nutTitle = `Cápsula de Sales + Agua 150ml`;
       nutColor = "#38BDF8";
     } else if (nut.badge === "meta") {
-      nutTitle = `🏁 Recuperador líquido (40g CHO) + Sales`;
+      nutTitle = `Recuperador líquido (40g CHO) + Sales`;
       nutColor = "#10B981";
     }
 
@@ -219,10 +219,10 @@ export function generateRaceStrategyCard(
   ctx.fillText("PAUTA MULTIDISCIPLINAR (PREPARADOR FÍSICO + NUTRICIONISTA)", 125, adviceY + 45);
 
   const tips = [
-    { title: "Preparador Físico (Pacing)", text: "No aceleres en el primer 5K. El split negativo asegura frescura neuromuscular para los últimos 10 km.", icon: "🏃" },
-    { title: "Nutricionista Deportivo", text: `Consumo de ${strategy.carbsPerHour}g CHO/h mediante geles limpios (glucosa/fructosa) y sales minerales en cada hora.`, icon: "⚡" },
-    { title: "Seguridad Médica (Alergia)", text: "Pauta 100% limpia de frutos secos. Prohibidas nueces, avellanas o almendras antes, durante o tras la prueba.", icon: "🛡️" },
-    { title: "Fisioterapeuta", text: "Mantén zancada elástica a 176-180 ppm sin talonar para amortiguar el impacto contra el asfalto.", icon: "🩺" },
+    { title: "Preparador Físico (Pacing)", text: "No aceleres en el primer 5K. El split negativo asegura frescura neuromuscular para los últimos 10 km.", icon: "" },
+    { title: "Nutricionista Deportivo", text: `Consumo de ${strategy.carbsPerHour}g CHO/h mediante geles limpios (glucosa/fructosa) y sales minerales en cada hora.`, icon: "" },
+    { title: "Seguridad Médica (Alergia)", text: "Pauta 100% limpia de frutos secos. Prohibidas nueces, avellanas o almendras antes, durante o tras la prueba.", icon: "" },
+    { title: "Fisioterapeuta", text: "Mantén zancada elástica a 176-180 ppm sin talonar para amortiguar el impacto contra el asfalto.", icon: "" },
   ];
 
   tips.forEach((t, idx) => {

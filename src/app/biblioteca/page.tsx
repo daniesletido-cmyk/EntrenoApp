@@ -153,7 +153,7 @@ export default function BibliotecaPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1 text-xs">
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>🟢 R0 · Regenerativo / Calentamiento</span>
+              <span>R0 · Regenerativo / Calentamiento</span>
               <span className="text-emerald-600 dark:text-emerald-400">&gt; 5:25 - 5:45 min/km</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -163,7 +163,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>🟡 R1 · Base Aeróbica Continua</span>
+              <span>R1 · Base Aeróbica Continua</span>
               <span className="text-amber-600 dark:text-amber-400">5:25 - 4:59 min/km</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -173,7 +173,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>🟣 R5 · Tirada Larga Zuera</span>
+              <span>R5 · Tirada Larga Zuera</span>
               <span className="text-purple-600 dark:text-purple-400">5:25 - 5:10 min/km</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -183,7 +183,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>🟠 R2 · Tempo / Moderado Progresivo</span>
+              <span>R2 · Tempo / Moderado Progresivo</span>
               <span className="text-orange-600 dark:text-orange-400">4:59 - 4:35 min/km</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -193,7 +193,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>🔴 R3 / R4 · Intervalos y Umbral</span>
+              <span>R3 / R4 · Intervalos y Umbral</span>
               <span className="text-red-600 dark:text-red-400">4:18 - 4:20 min/km</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -203,7 +203,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              <span>⚡ Cuestas & Rectas de Potencia</span>
+              <span>Cuestas & Rectas de Potencia</span>
               <span className="text-rose-600 dark:text-rose-400">RPE 8-9 (Explosivo)</span>
             </div>
             <p className="text-zinc-500 text-[11px]">
@@ -225,7 +225,7 @@ export default function BibliotecaPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div className="p-3.5 rounded-2xl bg-red-50/40 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40">
             <div className="font-bold text-red-700 dark:text-red-300 mb-1">
-              🛡️ Restricción Vital: Alergia a Frutos Secos
+              Restricción Vital: Alergia a Frutos Secos
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Dani tiene alergia estricta a nueces, avellanas, almendras y trazas de frutos de cáscara. Toda pauta de entrenamiento y competición utiliza exclusivamente <strong>semillas de calabaza, chía, lino, sésamo/tahini puro, avena, fruta fresca y AOVE</strong>.
@@ -234,7 +234,7 @@ export default function BibliotecaPage() {
 
           <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
             <div className="font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-              💧 Hidratación y Ratio 1:0.8
+              Hidratación y Ratio 1:0.8
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               En pruebas de más de 90 minutos se busca una ingesta de <strong>60 a 75 g CHO/h</strong> mediante combinación de maltodextrina y fructosa, asegurando vaciado gástrico rápido junto con 150ml de agua por cada toma.

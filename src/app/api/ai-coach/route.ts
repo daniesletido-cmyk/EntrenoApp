@@ -72,10 +72,10 @@ Objetivo del atleta: ${athleteContext.profile.marathonDate ? "Maratón / Carrera
 
 INSTRUCCIONES PARA ANALIZAR ESTA PIZARRA DE CROSSFIT:
 1. Transcribe y desglosa exhaustivamente línea por línea:
-   - 🟢 Calentamiento & Movilidad articular (minutos y ejercicios).
-   - ⚡ Bloque 1 — Fuerza / Halterofilia (ejercicio, series, repeticiones y cargas en kg).
-   - ⚡ Bloque 2 — WOD / Metcon (formato AMRAP / For Time, repeticiones exactas y pesos en kg).
-   - 🔵 Vuelta a la Calma & Descarga (descompresión lumbar y estiramientos).
+   - Calentamiento & Movilidad articular (minutos y ejercicios).
+   - Bloque 1 — Fuerza / Halterofilia (ejercicio, series, repeticiones y cargas en kg).
+   - Bloque 2 — WOD / Metcon (formato AMRAP / For Time, repeticiones exactas y pesos en kg).
+   - Vuelta a la Calma & Descarga (descompresión lumbar y estiramientos).
 2. Tarjeta "Qué se trabaja hoy": Grupos musculares principales, vía energética, pacing y advertencias articulares del fisioterapeuta.
 3. Propón si este entrenamiento le viene bien hoy teniendo en cuenta sus carreras de la semana.
 4. Genera al final un bloque JSON delimitado con \`\`\`json { "dayPlan": { "discipline": "crossfit", "plannedCode": "...", "durationMin": 60, "notes": "..." } } \`\`\` para que el atleta pueda agregarlo con un clic a su plan semanal.

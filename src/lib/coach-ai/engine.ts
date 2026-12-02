@@ -324,39 +324,39 @@ function generateLocalExpertResponse(
 
     reply = `¡Semana analizada y reajustada al 100%, Daniel! Aplicando nuestro criterio de **Preparador Físico de Élite + Fisioterapeuta**, el plan queda cuadrado de forma óptima y **guardado automáticamente en tu calendario**:
 
-### 📅 Plan Semanal Oficial (${dMon} al ${dSun}):
+### Plan Semanal Oficial (${dMon} al ${dSun}):
 
 1. **Lunes ${dMon.slice(5)} · Carrera Base Aeróbica R1 (6.0 km Clave · 45 min · RPE 4)**
-   - 🟢 **Calentamiento**: 10 min trote suave R0 (>5:30/km) + movilidad activa de tobillos y cadera.
-   - ⚡ **Parte Principal**: 6.0 km íntegros a ritmo 5:25 - 4:59 min/km (R1) + 4 rectas progresivas de 80m.
-   - 🔵 **Vuelta a la Calma**: 8 min trote regenerativo y caminata suave + estiramientos.
+   - **Calentamiento**: 10 min trote suave R0 (>5:30/km) + movilidad activa de tobillos y cadera.
+   - **Parte Principal**: 6.0 km íntegros a ritmo 5:25 - 4:59 min/km (R1) + 4 rectas progresivas de 80m.
+   - **Vuelta a la Calma**: 8 min trote regenerativo y caminata suave + estiramientos.
 
 2. **Martes ${dTue.slice(5)} · CrossFit Box (19:00h · \"Pain Cave\" Fuerza + Chipper · RPE 7-8)**
-   - ⚡ **Fuerza**: 5x5 Power Clean & Jerk técnico (52.5 kg).
-   - ⚡ **Metcon**: Chipper con peso moderado. ⚠️ *Adaptación Fisio:* Subidas al cajón (Step-ups) en lugar de rebote de Box Jumps para preservar sóleos y Aquiles.
-   - 🔵 **Vuelta a la Calma**: 8 min descompresión lumbar en barra + estiramiento de glúteos y cadena posterior.
+   - **Fuerza**: 5x5 Power Clean & Jerk técnico (52.5 kg).
+   - **Metcon**: Chipper con peso moderado. *Adaptación Fisio:* Subidas al cajón (Step-ups) en lugar de rebote de Box Jumps para preservar sóleos y Aquiles.
+   - **Vuelta a la Calma**: 8 min descompresión lumbar en barra + estiramiento de glúteos y cadena posterior.
 
 3. **Miércoles ${dWed.slice(5)} · Natación Compensatoria (Descarga Articular & Pull-buoy · 1.800m · RPE 5-6)**
-   - 🟢 Sesión de descarga hidrostática sin impacto podal. Bloques con pull-buoy para oxigenar tren superior y dejar las piernas descansadas tras el Box del martes.
+   - Sesión de descarga hidrostática sin impacto podal. Bloques con pull-buoy para oxigenar tren superior y dejar las piernas descansadas tras el Box del martes.
 
 4. **Jueves ${dThu.slice(5)} · CrossFit Box (19:00h · \"Steady\" AMRAP 24 min Aeróbico · RPE 6-7)**
-   - ⚡ **WOD**: AMRAP 24 min constante de carrera suave y Air Bike a ritmo regular sin sprint láctico. Cero barra pesada, dejando las piernas sin fatiga excéntrica de cara al fin de semana.
-   - 🔵 **Vuelta a la Calma**: 8 min pedaleo regenerativo suave + estiramientos completos.
+   - **WOD**: AMRAP 24 min constante de carrera suave y Air Bike a ritmo regular sin sprint láctico. Cero barra pesada, dejando las piernas sin fatiga excéntrica de cara al fin de semana.
+   - **Vuelta a la Calma**: 8 min pedaleo regenerativo suave + estiramientos completos.
 
 5. **Viernes ${dFri.slice(5)} · Descanso Total & Movilidad Lumbo-Pélvica**
-   - 🟢 15-20 min movilidad de cadera (couch stretch, paloma) y recarga de glucógeno para el bloque específico de carrera.
+   - 15-20 min movilidad de cadera (couch stretch, paloma) y recarga de glucógeno para el bloque específico de carrera.
 
 6. **Sábado ${dSat.slice(5)} · Carrera R1 Regenerativo Suave + Técnica (6.0 km Clave · 45 min · RPE 3-4)**
-   - 🟢 **Calentamiento**: 10 min trote muy suave (>5:30/km) + activación dinámica.
-   - ⚡ **Parte Principal**: 6.0 km muy cómodos a 5:25 - 5:10 min/km + 4 rectas de 80m progresivas.
-   - 🔵 **Vuelta a la Calma**: 8 min al trote muy suave y caminata + estiramientos.
+   - **Calentamiento**: 10 min trote muy suave (>5:30/km) + activación dinámica.
+   - **Parte Principal**: 6.0 km muy cómodos a 5:25 - 5:10 min/km + 4 rectas de 80m progresivas.
+   - **Vuelta a la Calma**: 8 min al trote muy suave y caminata + estiramientos.
 
 7. **Domingo ${dSun.slice(5)} · Tirada Larga Zuera R5 (18.0 km Clave · 21.5 km Total · 115 min · RPE 5-6)**
-   - 🟢 **Calentamiento**: 12 min trote suave R0 (>5:30/km) + movilidad de cadera.
-   - ⚡ **Parte Principal**: 18.0 km continuos (5:25 - 5:10 min/km), cerrando los últimos 3-4 km a Ritmo Maratón (5:05 - 5:10 min/km).
-   - 🔵 **Vuelta a la Calma**: 10 min caminando y trote suave + estiramientos completos.
+   - **Calentamiento**: 12 min trote suave R0 (>5:30/km) + movilidad de cadera.
+   - **Parte Principal**: 18.0 km continuos (5:25 - 5:10 min/km), cerrando los últimos 3-4 km a Ritmo Maratón (5:05 - 5:10 min/km).
+   - **Vuelta a la Calma**: 10 min caminando y trote suave + estiramientos completos.
 
-✨ *He aplicado y sincronizado automáticamente estos cambios en la base de datos de tu aplicación para que los veas reflejados en /hoy, /plan-semanal y en tu Suunto.*`;
+*He aplicado y sincronizado automáticamente estos cambios en la base de datos de tu aplicación para que los veas reflejados en /hoy, /plan-semanal y en tu Suunto.*`;
 
     actionCandidate = {
       type: "update_weekly_plan",
@@ -376,7 +376,7 @@ function generateLocalExpertResponse(
           discipline: "crossfit",
           plannedCode: "CrossFit Box · \"Pain Cave\" (Power Clean & Jerk + Chipper 52.5 kg & Step-ups)",
           durationMin: 55,
-          notes: "CROSSFIT BOX · PAIN CAVE (Fuerza + Chipper Metabólico · RPE 7-8):\n- 🟢 Calentamiento & Movilidad (10 min):\n  • Movilidad articular activa de muñecas, hombros, cadera y tobillo (5 min)\n  • Activación específica (3 rondas): 5 Pesos muertos con barra vacía + 5 Cargadas colgantes (Hang Power Clean) + 5 Subidas controladas al cajón (Step-ups)\n- ⚡ Bloque 1 — Fuerza / Halterofilia (EMOM 10' — Cada 2:00 durante 5 rondas):\n  • 5×5 Power Clean & Jerk (Cargada de potencia + Envión) — Touch & Go con técnica estricta\n  • Progresión de carga: empezar en peso moderado (RPE 7) y subir a moderado-pesado (RPE 8) manteniendo la espalda neutra y recepción sólida\n- ⚡ Bloque 2 — WOD \"Pain Cave\" (Por Tiempo / For Time — Peso RX: 52.5 kg):\n  • 10 Step-ups al cajón (subidas controladas alternas, evitando impacto de salto)\n  • 50 Pesos muertos (Deadlifts) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 40 Cargadas colgantes (Hang Power Cleans) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 30 Empujes de hombro (Shoulder to Overhead) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 20 Cargadas + Envión (Power Clean & Jerk) — 52.5 kg\n  • 10 Step-ups al cajón\n  • ⚠️ Adaptación Fisioterapeuta: Sustituir los Box Jumps por Step-ups firmes para proteger sóleo y tendón de Aquiles de cara a tus rodajes semanales.\n- 🔵 Vuelta a la Calma & Descarga (8 min):\n  • Descompresión lumbar colgado en barra (3×20 seg)\n  • Estiramiento suave de isquiosurales, glúteo mayor, flexores de cadera y descarga de gemelo/sóleo\n- 🥗 Estrategia Nutrición (Media Mañana / Tarde):\n  • Si vas a las 19:00h (habitual): Comida a las 13:30h rica en carbohidratos complejos (arroz/pasta con proteína magra). Merienda a las 17:15h: 3 tortitas de arroz con miel/membrillo o avena con leche vegetal/desnatada y semillas de chía o calabaza (100% libre de frutos secos).\n  • Cena post-entreno: Buena ración de carbohidratos (arroz o patata) con proteína magra para reponer glucógeno.\n- 🧠 Enfoque Psicológico & Pacing: Disciplina de ritmo: en los chippers largos, empieza a un ritmo conservador del 75%, respira en cada bloqueo y prioriza la pulcritud técnica.",
+          notes: "CROSSFIT BOX · PAIN CAVE (Fuerza + Chipper Metabólico · RPE 7-8):\n- Calentamiento & Movilidad (10 min):\n  • Movilidad articular activa de muñecas, hombros, cadera y tobillo (5 min)\n  • Activación específica (3 rondas): 5 Pesos muertos con barra vacía + 5 Cargadas colgantes (Hang Power Clean) + 5 Subidas controladas al cajón (Step-ups)\n- Bloque 1 — Fuerza / Halterofilia (EMOM 10' — Cada 2:00 durante 5 rondas):\n  • 5×5 Power Clean & Jerk (Cargada de potencia + Envión) — Touch & Go con técnica estricta\n  • Progresión de carga: empezar en peso moderado (RPE 7) y subir a moderado-pesado (RPE 8) manteniendo la espalda neutra y recepción sólida\n- Bloque 2 — WOD \"Pain Cave\" (Por Tiempo / For Time — Peso RX: 52.5 kg):\n  • 10 Step-ups al cajón (subidas controladas alternas, evitando impacto de salto)\n  • 50 Pesos muertos (Deadlifts) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 40 Cargadas colgantes (Hang Power Cleans) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 30 Empujes de hombro (Shoulder to Overhead) — 52.5 kg\n  • 10 Step-ups al cajón\n  • 20 Cargadas + Envión (Power Clean & Jerk) — 52.5 kg\n  • 10 Step-ups al cajón\n  • Adaptación Fisioterapeuta: Sustituir los Box Jumps por Step-ups firmes para proteger sóleo y tendón de Aquiles de cara a tus rodajes semanales.\n- Vuelta a la Calma & Descarga (8 min):\n  • Descompresión lumbar colgado en barra (3×20 seg)\n  • Estiramiento suave de isquiosurales, glúteo mayor, flexores de cadera y descarga de gemelo/sóleo\n- Estrategia Nutrición (Media Mañana / Tarde):\n  • Si vas a las 19:00h (habitual): Comida a las 13:30h rica en carbohidratos complejos (arroz/pasta con proteína magra). Merienda a las 17:15h: 3 tortitas de arroz con miel/membrillo o avena con leche vegetal/desnatada y semillas de chía o calabaza (100% libre de frutos secos).\n  • Cena post-entreno: Buena ración de carbohidratos (arroz o patata) con proteína magra para reponer glucógeno.\n- Enfoque Psicológico & Pacing: Disciplina de ritmo: en los chippers largos, empieza a un ritmo conservador del 75%, respira en cada bloqueo y prioriza la pulcritud técnica.",
         },
         {
           date: dWed,
@@ -384,14 +384,14 @@ function generateLocalExpertResponse(
           plannedCode: "NAT-C (Descarga Articular & Pull-buoy · 1.800m)",
           durationMin: 45,
           distanceKm: 1.8,
-          notes: "NATACIÓN COMPENSATORIA (Descarga Articular & Pull-buoy · 1.800m · RPE 5-6):\n- 🟢 Calentamiento & Activación en Agua (350m · 10 min):\n  • 150m crol suave bilateral\n  • 2×50m espalda doble brazo (desc. 15\")\n  • 2×50m pies con tabla suave (desc. 15\")\n- ⚡ Bloque Principal & Técnica en Agua (1200m · 25-30 min · RPE 5-6):\n  • 3×200m crol continuo con pull-buoy buscando deslizamiento y brazada larga (desc. 20\")\n  • 4×100m técnica punto muerto / recobro alto (desc. 15\")\n  • 4×50m progresivos suaves sin forzar patada (desc. 15\")\n- 🔵 Vuelta a la Calma & Descarga (250m · 5-8 min):\n  • 150m nado continuo muy suave alternando crol y espalda\n  • 100m soltura respirando cada 3-5 brazadas\n- 🥗 Estrategia Nutrición (Media Mañana / Tarde):\n  • Si entrenas a las 13:30h (tomar 11:45h – 12:00h): 3 tortitas de arroz o maíz con dulce de membrillo o miel + agua. En posición horizontal en el agua el vaciado gástrico es crítico; esta combinación no produce reflujo y evita pesadez. Cero frutos secos por alergia estricta.\n  • Comida post-entreno: Buena ración de carbohidratos complejos y proteína magra para reponer glucógeno sin pesadez digestiva.\n- 🧠 Enfoque Psicológico & Pacing: Sensación de Deslizamiento: La natación hoy es hidrostática y regenerativa tras el CrossFit del martes; no compitas contra el cronómetro. Céntrate en la longitud de brazada y la relajación de hombros.",
+          notes: "NATACIÓN COMPENSATORIA (Descarga Articular & Pull-buoy · 1.800m · RPE 5-6):\n- Calentamiento & Activación en Agua (350m · 10 min):\n  • 150m crol suave bilateral\n  • 2×50m espalda doble brazo (desc. 15\")\n  • 2×50m pies con tabla suave (desc. 15\")\n- Bloque Principal & Técnica en Agua (1200m · 25-30 min · RPE 5-6):\n  • 3×200m crol continuo con pull-buoy buscando deslizamiento y brazada larga (desc. 20\")\n  • 4×100m técnica punto muerto / recobro alto (desc. 15\")\n  • 4×50m progresivos suaves sin forzar patada (desc. 15\")\n- Vuelta a la Calma & Descarga (250m · 5-8 min):\n  • 150m nado continuo muy suave alternando crol y espalda\n  • 100m soltura respirando cada 3-5 brazadas\n- Estrategia Nutrición (Media Mañana / Tarde):\n  • Si entrenas a las 13:30h (tomar 11:45h – 12:00h): 3 tortitas de arroz o maíz con dulce de membrillo o miel + agua. En posición horizontal en el agua el vaciado gástrico es crítico; esta combinación no produce reflujo y evita pesadez. Cero frutos secos por alergia estricta.\n  • Comida post-entreno: Buena ración de carbohidratos complejos y proteína magra para reponer glucógeno sin pesadez digestiva.\n- Enfoque Psicológico & Pacing: Sensación de Deslizamiento: La natación hoy es hidrostática y regenerativa tras el CrossFit del martes; no compitas contra el cronómetro. Céntrate en la longitud de brazada y la relajación de hombros.",
         },
         {
           date: dThu,
           discipline: "crossfit",
           plannedCode: "CrossFit Box · \"Steady\" (AMRAP 24 min · Run + Air Bike Aeróbico)",
           durationMin: 50,
-          notes: "CROSSFIT BOX · STEADY (Capacidad Aeróbica & Condicionamiento · RPE 6-7):\n- 🟢 Calentamiento (10 min): Movilidad de tobillos, cadera y pedaleo suave en Air Bike.\n- ⚡ WOD Freedom: AMRAP 24 min (Run + Air Bike a ritmo regular sin sprint láctico). Cero barra pesada.\n- 🔵 Vuelta a la Calma (8 min): Pedaleo regenerativo suave (<30 RPM) y estiramientos.",
+          notes: "CROSSFIT BOX · STEADY (Capacidad Aeróbica & Condicionamiento · RPE 6-7):\n- Calentamiento (10 min): Movilidad de tobillos, cadera y pedaleo suave en Air Bike.\n- WOD Freedom: AMRAP 24 min (Run + Air Bike a ritmo regular sin sprint láctico). Cero barra pesada.\n- Vuelta a la Calma (8 min): Pedaleo regenerativo suave (<30 RPM) y estiramientos.",
         },
         {
           date: dFri,
@@ -475,21 +475,21 @@ En cuanto metas el archivo \`.fit\` en la app:
 
     reply = `### Protocolo del Equipo Técnico Multidisciplinar para sobrecarga en ${area}:
 
-1. **🏃 Preparador Físico de Élite**:
+1. **Preparador Físico de Élite**:
    - Con el impacto acumulado y los saltos/pesas en CrossFit, ${area} absorbe una gran carga elástica.
    - Si la molestia es sobrecarga leve (RPE ≤ 3), realizaremos **descarga activa en natación** o rodaje regenerativo R0 (>5:25 - 5:45 min/km). Si notas dolor punzante al apoyar, suspender impacto de inmediato.
 
-2. **🩺 Fisioterapeuta Deportivo**:
+2. **Fisioterapeuta Deportivo**:
    - **Acción para hoy**: Sustituir impacto por **Natación (N1 · 35-40 min suave)** o trabajo de movilidad + torso.
    - El agua genera vasoconstricción/vasodilatación natural, acelerando el drenaje y la recuperación sin impacto sobre ${area}.
    - Aplicar automasaje suave con foam roller en la fascia circundante (1-2 min) y contrastes de agua fría 3-4 min.
 
-3. **🥗 Nutricionista Deportivo**:
+3. **Nutricionista Deportivo**:
    - Reposición de magnesio, sodio y antioxidantes.
    - Pauta reparadora limpia: avena, semillas de calabaza, chía, lino, tahini puro y grasas monoinsaturadas (AOVE y aguacate).
    - ¡Recordatorio vital!: Cero frutos secos de cáscara (nueces, avellanas o almendras).
 
-4. **🧠 Psicólogo Deportivo**:
+4. **Psicólogo Deportivo**:
    - Descargar no es retroceder: cuidar ${area} hoy es lo que te permitirá estar en la línea de salida del Maratón al 100%. Cero sentimiento de culpa.`;
 
     actionCandidate = {

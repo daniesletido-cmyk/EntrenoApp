@@ -169,7 +169,7 @@ function splitBullets(rawText: string): string[] {
 
 function stripLeadingEmojiAndBullets(s: string): string {
   return s
-    .replace(/^[🟢⚡🔵🔥🏋️🏃🥊💪🥗🧠🛡️💡•*\-\s\d.)]+/, "")
+    .replace(/^[•*\-\s\d.)]+/, "")
     .trim();
 }
 
@@ -267,7 +267,7 @@ function parseCrossfitNotes(notes: string): {
         .map((l) => l.trim().replace(/^[•*\-\s]+/, ""))
         .filter(Boolean);
 
-      const inlineDesc = firstLine.replace(/^(?:[🟢•*\-\s]*)(?:calentamiento(?:\s*(?:y|&)\s*movilidad(?:\s+articular)?(?:\s+dinámica)?)?)(?:\s*\([^)]*\))?:?\s*/i, "").trim();
+      const inlineDesc = firstLine.replace(/^(?:[•*\-\s]*)(?:calentamiento(?:\s*(?:y|&)\s*movilidad(?:\s+articular)?(?:\s+dinámica)?)?)(?:\s*\([^)]*\))?:?\s*/i, "").trim();
       const items = subItems.length > 0 ? subItems : [inlineDesc || firstLine];
 
       blocks.push({
@@ -298,7 +298,7 @@ function parseCrossfitNotes(notes: string): {
         items = subItems;
       } else if (inlineAfterColon) {
         const splitInline = inlineAfterColon
-          .split(/(?<=[.;])\s+(?=[A-Z0-9•*⚠️\d])/)
+          .split(/(?<=[.;])\s+(?=[A-Z0-9•*\d])/)
           .map((s) => s.trim().replace(/^[•*\-\s]+/, ""))
           .filter(Boolean);
         items = splitInline.length > 0 ? splitInline : [inlineAfterColon];
@@ -311,7 +311,7 @@ function parseCrossfitNotes(notes: string): {
         ? firstLine.slice(0, firstLine.indexOf(":")).trim()
         : firstLine;
       let cleanTitle = titleBeforeColon
-        .replace(/^[⚡🏋️•*\-\s]+/, "")
+        .replace(/^[•*\-\s]+/, "")
         .replace(/\([^)]*\)/g, "")
         .replace(/:$/, "")
         .trim();
@@ -347,7 +347,7 @@ function parseCrossfitNotes(notes: string): {
         ? titleLine.slice(0, titleLine.indexOf(":")).trim()
         : titleLine;
       let cleanWodTitle = titleBeforeColon
-        .replace(/^[⚡•*\-\s]+/, "")
+        .replace(/^[•*\-\s]+/, "")
         .replace(/-\s*(?:Por Tiempo|\d+\s*Rondas|\d+:\d{2}).*$/i, "")
         .replace(/\([^)]*\)/g, "")
         .replace(/:$/, "")
@@ -364,7 +364,7 @@ function parseCrossfitNotes(notes: string): {
       if (rawWodContentLines.length === 0 && titleLine.includes(":")) {
         const inlineWod = titleLine.slice(titleLine.indexOf(":") + 1).trim();
         rawWodContentLines = inlineWod
-          .split(/(?<=[.;])\s+(?=[A-Z0-9•*⚠️\d])|(?=⚠️)/)
+          .split(/(?<=[.;])\s+(?=[A-Z0-9•*\d])|(?=)/)
           .map((s) => s.trim().replace(/^[•*\-\s]+/, ""))
           .filter(Boolean);
       }
@@ -381,11 +381,11 @@ function parseCrossfitNotes(notes: string): {
           continue;
         }
 
-        if (/^⚠️|adaptaci[oó]n|fisioterapeuta|aviso|atenci[oó]n/i.test(cleanLine)) {
+        if (/^|adaptaci[oó]n|fisioterapeuta|aviso|atenci[oó]n/i.test(cleanLine)) {
           steps.push({
             kind: "note",
             name: cleanLine,
-            physioNote: cleanLine.replace(/^⚠️\s*/, ""),
+            physioNote: cleanLine.replace(/^\s*/, ""),
           });
           continue;
         }
@@ -480,7 +480,7 @@ function parseCrossfitNotes(notes: string): {
         .map((l) => l.trim().replace(/^[•*\-\s]+/, ""))
         .filter(Boolean);
 
-      const inlineDesc = firstLine.replace(/^(?:[🔵•*\-\s]*)(?:vuelta\s*a\s*la\s*calma|cooldown|enfriamiento|estiramientos?|descarga)(?:\s*\([^)]*\))?:?\s*/i, "").trim();
+      const inlineDesc = firstLine.replace(/^(?:[•*\-\s]*)(?:vuelta\s*a\s*la\s*calma|cooldown|enfriamiento|estiramientos?|descarga)(?:\s*\([^)]*\))?:?\s*/i, "").trim();
       const items = subItems.length > 0 ? subItems : [inlineDesc || firstLine];
 
       blocks.push({
@@ -494,7 +494,7 @@ function parseCrossfitNotes(notes: string): {
 
     // 7. Enfoque Psicológico & Pacing
     if (/^enfoque\s*psicol[oó]gico|^pacing|^tip\s*mental/i.test(normalizedSec)) {
-      mentalPacing = cleanSec.replace(/^(?:[🧠•*\-\s]*)(?:enfoque\s*psicol[oó]gico(?:\s*&\s*(?:pacing|tip\s*mental))?|pacing|tip\s*mental):\s*/i, "").trim();
+      mentalPacing = cleanSec.replace(/^(?:[•*\-\s]*)(?:enfoque\s*psicol[oó]gico(?:\s*&\s*(?:pacing|tip\s*mental))?|pacing|tip\s*mental):\s*/i, "").trim();
       continue;
     }
 
@@ -505,7 +505,7 @@ function parseCrossfitNotes(notes: string): {
       const subLines = nutLines.slice(1).map((l) => l.trim().replace(/^[•*\-\s]+/, "")).filter(Boolean);
 
       if (subLines.length === 0) {
-        const inlineText = firstLine.replace(/^(?:[🥗•*\-\s]*)(?:estrategia\s+)?nutrici[oó]n(?:\s*\([^)]*\))?:\s*/i, "").trim();
+        const inlineText = firstLine.replace(/^(?:[•*\-\s]*)(?:estrategia\s+)?nutrici[oó]n(?:\s*\([^)]*\))?:\s*/i, "").trim();
         if (inlineText) {
           nutritionTimeline.push({ label: "Pauta Nutricional", text: inlineText, isPost: true });
         }
@@ -549,7 +549,7 @@ function parseCrossfitNotes(notes: string): {
     if (subLines.length === 0) continue;
     if (subLines.length === 1 && header && subLines[0].toLowerCase() === header.toLowerCase()) continue;
 
-    let dynamicTitle = subLines[0].replace(/^[🟢⚡🔵🔥🏋️🏃🥊•*\-\s]+/, "").trim();
+    let dynamicTitle = subLines[0].replace(/^[•*\-\s]+/, "").trim();
     const secLower = cleanSec.toLowerCase();
     if (/^fuerza/i.test(dynamicTitle)) dynamicTitle = "Bloque 1 — Fuerza";
     else if (/^wod|metcon|chipper/i.test(dynamicTitle)) dynamicTitle = "Bloque 2 — WOD / Metcon";
@@ -670,7 +670,7 @@ export function WorkoutStructuredNotes({
         if (b.items && b.items.length > 0) {
           plainText += b.items.map((it) => `• ${it}`).join("\n") + "\n\n";
         } else if (b.steps && b.steps.length > 0) {
-          plainText += b.steps.map((st) => st.kind === "exercise" ? `• ${st.reps || ""} ${st.name}${st.details ? ` (${st.details})` : ""}${st.physioNote ? ` → ⚠️ ${st.physioNote}` : ""}` : `→ ${st.name}`).join("\n") + "\n\n";
+          plainText += b.steps.map((st) => st.kind === "exercise" ? `• ${st.reps || ""} ${st.name}${st.details ? ` (${st.details})` : ""}${st.physioNote ? ` → ${st.physioNote}` : ""}` : `→ ${st.name}`).join("\n") + "\n\n";
         }
       }
     } else {
@@ -729,237 +729,169 @@ export function WorkoutStructuredNotes({
   );
 
   if (isCrossfit && cfData && (cfData.blocks.length > 0 || cfData.schedule)) {
+    const phaseLabel = (b: (typeof cfData.blocks)[number]) => {
+      if (b.type === "warmup") return "Calentamiento";
+      if (b.type === "strength") return "Fuerza";
+      if (b.type === "wod") return "Metcon";
+      if (b.type === "cooldown") return "Vuelta a la Calma";
+      return b.title || "Bloque";
+    };
+
+    const scoreTypePill = (b: (typeof cfData.blocks)[number]) => {
+      const txt = `${b.badge || ""} ${b.scoreNote || ""} ${b.title || ""}`.toLowerCase();
+      if (b.type === "warmup" || b.type === "cooldown" || /min\b|minutos/i.test(txt)) return "Minutos";
+      if (/amrap|rondas|rounds/i.test(txt)) return "Rondas";
+      if (/for\s*time|tiempo/i.test(txt)) return "Tiempo";
+      if (b.type === "strength" || /kg|peso|weight|rm\b|rpe/i.test(txt)) return "Peso";
+      return b.badge || "Completar";
+    };
+
+    const sequenceSummary = cfData.blocks.map(phaseLabel).join(" → ");
+    const coachNoteText =
+      cfData.focusToday?.pacingAdvice ||
+      cfData.focusToday?.stimulus ||
+      cfData.blocks.find((b) => b.scoreNote)?.scoreNote ||
+      null;
+
     return (
-      <div className={`w-full flex flex-col gap-5 text-sm ${className}`}>
-        {/* Cabecera limpia estilo pizarra WodLab */}
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Dumbbell size={16} className="text-red-600 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-xs font-mono font-bold text-zinc-900 uppercase tracking-wider truncate">
-                {cfData.header || "CrossFit Box & WOD Freedom"}
-              </div>
-              <div className="text-xs text-zinc-500">Fuerza + Acondicionamiento Metabólico</div>
+      <div className={`w-full flex flex-col gap-4 text-sm ${className}`}>
+        {/* Cabecera limpia estilo WodLab / Aim7 */}
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="min-w-0">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400">
+              ENTRENAMIENTO
             </div>
+            <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 uppercase mt-0.5 leading-snug">
+              {cfData.header || "CrossFit Box WOD"}
+            </h3>
+            {sequenceSummary && (
+              <div className="text-xs font-medium text-zinc-500 mt-0.5">
+                {sequenceSummary}
+              </div>
+            )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {cfData.schedule && (
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700 font-mono text-xs font-medium">
                 <Clock size={12} className="text-zinc-500" />
                 <span>{cfData.schedule}</span>
               </div>
             )}
-            {copyButton}
+            {!hideSummaryHeader && copyButton}
           </div>
         </div>
 
-        {/* Qué Se Trabaja Hoy: píldoras reales + 1 frase concisa de Fisio/Entrenador */}
-        {!compactHoy && cfData.focusToday && (
-          <div className="border-t border-zinc-200 pt-3.5 space-y-2">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-              <Target size={13} className="text-red-600" />
-              <span>Qué se trabaja hoy</span>
-            </div>
-
-            {cfData.focusToday.muscles.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {cfData.focusToday.muscles.map((muscle, mIdx) => (
-                  <span
-                    key={mIdx}
-                    className="px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium"
-                  >
-                    {muscle}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {(cfData.focusToday.pacingAdvice || cfData.focusToday.stimulus) && (
-              <p className="text-xs text-zinc-600 leading-relaxed line-clamp-2">
-                <strong className="text-zinc-900">Fisio &amp; Coach:</strong>{" "}
-                {cfData.focusToday.pacingAdvice || cfData.focusToday.stimulus}
-              </p>
-            )}
+        {/* Qué Se Trabaja Hoy: píldoras limpias de grupos musculares */}
+        {!compactHoy && cfData.focusToday && cfData.focusToday.muscles.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {cfData.focusToday.muscles.map((muscle, mIdx) => (
+              <span
+                key={mIdx}
+                className="px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium"
+              >
+                {muscle}
+              </span>
+            ))}
           </div>
         )}
 
-        {/* Bloques Estructurados (Pizarra limpia con divisores 1px) */}
-        <div className="divide-y divide-zinc-200 border-t border-zinc-200">
+        {/* Línea de tiempo vertical encadenada (A, B, C...) */}
+        <div className="pt-2">
           {cfData.blocks.map((b, idx) => {
-            if (b.type === "warmup") {
-              return (
-                <div key={idx} className="py-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-900">
-                      <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-                      <span>{b.title}</span>
-                    </div>
-                    {b.badge && (
-                      <span className="text-xs font-mono font-medium text-zinc-500">
-                        {b.badge}
-                      </span>
-                    )}
-                  </div>
-                  <ul className="space-y-1.5 pl-3.5">
-                    {b.items?.map((it, itIdx) => (
-                      <li key={itIdx} className="text-sm text-zinc-700 leading-relaxed list-disc marker:text-zinc-400">
-                        {renderFormattedText(it)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            }
-
-            if (b.type === "cooldown") {
-              return (
-                <div key={idx} className="py-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-900">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                      <span>{b.title}</span>
-                    </div>
-                    {b.badge && (
-                      <span className="text-xs font-mono font-medium text-zinc-500">
-                        {b.badge}
-                      </span>
-                    )}
-                  </div>
-                  <ul className="space-y-1.5 pl-3.5">
-                    {b.items?.map((it, itIdx) => (
-                      <li key={itIdx} className="text-sm text-zinc-700 leading-relaxed list-disc marker:text-emerald-500">
-                        {renderFormattedText(it)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            }
-
-            if (b.type === "strength") {
-              return (
-                <div key={idx} className="py-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-900">
-                      <span className="w-2 h-2 rounded-full bg-zinc-900 shrink-0" />
-                      <span>{b.title}</span>
-                    </div>
-                    {b.badge && (
-                      <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700">
-                        {b.badge}
-                      </span>
-                    )}
-                  </div>
-                  <div className="divide-y divide-zinc-100">
-                    {b.items?.map((it, itIdx) => (
-                      <div key={itIdx} className="py-2 text-sm text-zinc-800 leading-relaxed flex items-baseline gap-2.5">
-                        <span className="font-mono text-xs font-bold text-zinc-400 shrink-0 tabular-nums">
-                          {String(itIdx + 1).padStart(2, "0")}
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          {renderFormattedText(it)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            }
-
-            if (b.type === "wod") {
-              const exerciseSteps = b.steps?.filter((s) => s.kind === "exercise") ?? [];
-              const noteSteps = b.steps?.filter((s) => s.kind === "note") ?? [];
-
-              return (
-                <div key={idx} className="py-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-red-600">
-                      <span className="w-2 h-2 rounded-full bg-red-600 shrink-0" />
-                      <span>{b.title}</span>
-                    </div>
-                    {b.badge && (
-                      <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700">
-                        {b.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  {exerciseSteps.length > 0 && (
-                    <div className="divide-y divide-zinc-100">
-                      {exerciseSteps.map((ex, exIdx) => (
-                        <div key={exIdx} className="py-2.5 flex flex-col gap-1">
-                          <div className="flex items-baseline gap-2.5 flex-wrap">
-                            <span className="font-mono text-xs font-bold text-zinc-400 shrink-0 tabular-nums">
-                              {String(exIdx + 1).padStart(2, "0")}
-                            </span>
-                            {ex.reps && (
-                              <span className="text-sm font-mono font-bold text-red-600 tabular-nums shrink-0">
-                                {ex.reps}
-                              </span>
-                            )}
-                            <span className="text-sm font-semibold text-zinc-900 leading-snug">
-                              {renderFormattedText(ex.name)}
-                            </span>
-                          </div>
-
-                          {ex.details && (
-                            <div className="text-xs text-zinc-600 pl-6 leading-relaxed">
-                              {renderFormattedText(ex.details)}
-                            </div>
-                          )}
-
-                          {ex.physioNote && (
-                            <div className="ml-6 text-xs text-amber-800 flex items-start gap-1.5 leading-snug mt-0.5">
-                              <ShieldCheck size={13} className="text-amber-600 shrink-0 mt-0.5" />
-                              <span>{ex.physioNote}</span>
-                            </div>
-                          )}
-
-                          {ex.pacingNote && (
-                            <div className="ml-6 text-xs text-zinc-500 italic leading-snug">
-                              {ex.pacingNote}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {noteSteps.length > 0 && (
-                    <div className="space-y-1.5 pt-1">
-                      {noteSteps.map((ns, nIdx) => (
-                        <div
-                          key={nIdx}
-                          className="text-xs text-amber-900 flex items-start gap-1.5 leading-relaxed bg-amber-50/60 px-3 py-2 rounded-xl"
-                        >
-                          <ShieldCheck size={14} className="text-amber-600 shrink-0 mt-0.5" />
-                          <div className="flex-1">{renderFormattedText(ns.name)}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {b.scoreNote && (
-                    <div className="flex items-center gap-2 text-xs font-semibold text-zinc-800 pt-1">
-                      <Award size={14} className="text-red-600 shrink-0" />
-                      <span>{b.scoreNote}</span>
-                    </div>
-                  )}
-                </div>
-              );
-            }
+            const letter = String.fromCharCode(65 + idx);
+            const isLast = idx === cfData.blocks.length - 1;
+            const exerciseSteps = b.steps?.filter((s) => s.kind === "exercise") ?? [];
+            const noteSteps = b.steps?.filter((s) => s.kind === "note") ?? [];
+            const formatHeadline =
+              b.badge ||
+              (b.type === "strength" && b.items?.[0] && b.items[0].length < 40 ? b.items[0] : null);
 
             return (
-              <div key={idx} className="py-4 text-sm space-y-1">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-900">{b.title}</div>
-                {b.items?.map((it, itIdx) => (
-                  <div key={itIdx} className="text-zinc-600 leading-relaxed">• {it}</div>
-                ))}
+              <div key={idx} className="flex gap-3.5">
+                {/* Nodo circular + línea conectora */}
+                <div className="flex flex-col items-center shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 font-bold text-xs flex items-center justify-center z-10">
+                    {letter}
+                  </div>
+                  {!isLast && (
+                    <div className="w-[1.5px] flex-1 bg-zinc-200 my-1" />
+                  )}
+                </div>
+
+                {/* Contenido del bloque */}
+                <div className={`flex-1 min-w-0 ${isLast ? "pb-1" : "pb-5"}`}>
+                  <div className="flex items-center justify-between gap-2 flex-wrap min-h-[28px]">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+                      {phaseLabel(b)}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold">
+                      {scoreTypePill(b)}
+                    </span>
+                  </div>
+
+                  {formatHeadline && (
+                    <div className="text-sm sm:text-base font-bold text-zinc-900 mt-1">
+                      {formatHeadline}
+                    </div>
+                  )}
+
+                  {b.type === "wod" && exerciseSteps.length > 0 ? (
+                    <div className="mt-2 space-y-1.5">
+                      {exerciseSteps.map((ex, exIdx) => (
+                        <div key={exIdx} className="text-sm text-zinc-800 leading-snug">
+                          {ex.reps && (
+                            <span className="font-bold text-zinc-900 mr-1.5 tabular-nums">
+                              {ex.reps}
+                            </span>
+                          )}
+                          <span>{renderFormattedText(ex.name)}</span>
+                          {ex.details && (
+                            <span className="text-xs text-zinc-500 ml-1.5">
+                              · {renderFormattedText(ex.details)}
+                            </span>
+                          )}
+                          {ex.physioNote && (
+                            <div className="text-xs text-zinc-600 mt-0.5 pl-2 border-l-2 border-zinc-300">
+                              {ex.physioNote}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                      {noteSteps.map((ns, nIdx) => (
+                        <div key={nIdx} className="text-xs text-zinc-600 pt-1">
+                          {renderFormattedText(ns.name)}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="mt-2 space-y-1.5">
+                      {b.items
+                        ?.filter((it, itIdx) => !(formatHeadline === it && itIdx === 0))
+                        .map((it, itIdx) => (
+                          <div key={itIdx} className="text-sm text-zinc-800 leading-snug">
+                            {renderFormattedText(it)}
+                          </div>
+                        ))}
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}
         </div>
+
+        {/* Caja inferior NOTA DEL COACH */}
+        {coachNoteText && (
+          <div className="bg-zinc-100/80 rounded-xl p-3.5 space-y-1">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500">
+              NOTA DEL COACH
+            </div>
+            <p className="text-xs text-zinc-700 leading-relaxed">
+              {coachNoteText}
+            </p>
+          </div>
+        )}
 
         {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
         {compactHoy && (cfData.focusToday || cfData.mentalPacing || cfData.nutritionTimeline.length > 0) ? (
@@ -1066,7 +998,7 @@ export function WorkoutStructuredNotes({
   // 2. RENDERIZADO VISUAL ESTILO GARMIN / TRAININGPEAKS PARA RUNNING, NATACIÓN Y DESCANSO
   const stripRedundantPhasePrefix = (line: string) =>
     line
-      .replace(/^(?:🟢|⚡|🔵)?\s*(?:calentamiento|parte\s*principal(?:\s*\([^)]*\))?|bloque\s*principal|vuelta\s*a\s*la\s*calma)(?:\s*\([^)]*\))?\s*[:\-–]\s*/i, "")
+      .replace(/^(?:||)?\s*(?:calentamiento|parte\s*principal(?:\s*\([^)]*\))?|bloque\s*principal|vuelta\s*a\s*la\s*calma)(?:\s*\([^)]*\))?\s*[:\-–]\s*/i, "")
       .trim();
 
   const extractWeight = (badge?: string | null, fallback = 0) => {
@@ -1414,7 +1346,7 @@ function extractBlockMetaAndBody(
   line: string,
   labelRegex: RegExp
 ): { meta: string; body: string } {
-  const noEmoji = line.replace(/^[🟢⚡🔵🟡🟣🔴🏊🏃🏋️🧘•*\-\s]+/u, "").trim();
+  const noEmoji = line.replace(/^[•*\-\s]+/u, "").trim();
   const match = noEmoji.match(labelRegex);
   if (!match) {
     return { meta: "", body: noEmoji.replace(/^[:)\-–\s]+/, "").trim() };
@@ -1491,23 +1423,23 @@ function parseWorkoutNotes(notes: string, discipline: string) {
   }
 
   let mentalTip = "";
-  const mentalMatch = text.match(/-\s*(?:[🧠💡]\s*)?Enfoque Psicológico[^:\n]*:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
+  const mentalMatch = text.match(/-\s*(?:[]\s*)?Enfoque Psicológico[^:\n]*:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
   if (mentalMatch) {
-    mentalTip = mentalMatch[0].replace(/^-\s*(?:[🧠💡]\s*)?Enfoque Psicológico[^:]*:\s*/i, "").trim();
+    mentalTip = mentalMatch[0].replace(/^-\s*(?:[]\s*)?Enfoque Psicológico[^:]*:\s*/i, "").trim();
     text = text.replace(mentalMatch[0], "").trim();
   }
 
   let nutrition = "";
-  const nutMatch = text.match(/-\s*(?:[🥗🍎🍌🍽️🍲]\s*)?(?:Estrategia\s+)?Nutrición(?:\s*\([^)]*\))?:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
+  const nutMatch = text.match(/-\s*(?:[]\s*)?(?:Estrategia\s+)?Nutrición(?:\s*\([^)]*\))?:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
   if (nutMatch) {
-    nutrition = nutMatch[0].replace(/^-\s*(?:[🥗🍎🍌🍽️🍲]\s*)?(?:Estrategia\s+)?Nutrición(?:\s*\([^)]*\))?:\s*/i, "").trim();
+    nutrition = nutMatch[0].replace(/^-\s*(?:[]\s*)?(?:Estrategia\s+)?Nutrición(?:\s*\([^)]*\))?:\s*/i, "").trim();
     text = text.replace(nutMatch[0], "").trim();
   }
 
   let hydration = "";
-  const hydMatch = text.match(/-\s*(?:[💧🥤]\s*)?(?:Nutrición\/)?Hidratación:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
+  const hydMatch = text.match(/-\s*(?:[]\s*)?(?:Nutrición\/)?Hidratación:[^\n]*(?:\n(?:\s*[•*\-]| {2,})[^\n]*)*/i);
   if (hydMatch) {
-    hydration = hydMatch[0].replace(/^-\s*(?:[💧🥤]\s*)?(?:Nutrición\/)?Hidratación:\s*/i, "").trim();
+    hydration = hydMatch[0].replace(/^-\s*(?:[]\s*)?(?:Nutrición\/)?Hidratación:\s*/i, "").trim();
     text = text.replace(hydMatch[0], "").trim();
   }
 
@@ -1544,7 +1476,7 @@ function parseWorkoutNotes(notes: string, discipline: string) {
 
   for (const rawLine of lines) {
     const clean = rawLine.replace(/^[-•*]\s*/, "").trim();
-    const noEmoji = clean.replace(/^[🟢⚡🔵🟡🟣🔴🏊🏃🏋️🧘\s]+/u, "").trim();
+    const noEmoji = clean.replace(/^[\s]+/u, "").trim();
 
     if (/calentamiento/i.test(noEmoji) && !/vuelta a la calma/i.test(noEmoji)) {
       currentSection = "warmup";

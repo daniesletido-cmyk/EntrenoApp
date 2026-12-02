@@ -50,6 +50,8 @@ export default function ConfiguracionPage() {
     scopes: string | null;
     tokenExpiresAt: string | null;
     autoPushEnabled: boolean;
+    lastSuuntoSyncAt?: string | null;
+    lastSleepSyncAt?: string | null;
   } | null>(null);
   const [suuntoAutoPush, setSuuntoAutoPush] = useState(false);
   const [togglingAutoPush, setTogglingAutoPush] = useState(false);
@@ -921,6 +923,28 @@ export default function ConfiguracionPage() {
                       <strong>Conectado (scopes: {suuntoStatus.scopes || "workout"})</strong>
                     </span>
                   )}
+                  <span>
+                    Última sinc. Suunto:{" "}
+                    <strong>
+                      {suuntoStatus.lastSuuntoSyncAt
+                        ? new Date(suuntoStatus.lastSuuntoSyncAt).toLocaleString("es-ES", {
+                            dateStyle: "short",
+                            timeStyle: "short",
+                          })
+                        : "Sin registros"}
+                    </strong>
+                  </span>
+                  <span>
+                    Última sinc. Sueño:{" "}
+                    <strong>
+                      {suuntoStatus.lastSleepSyncAt
+                        ? new Date(suuntoStatus.lastSleepSyncAt).toLocaleString("es-ES", {
+                            dateStyle: "short",
+                            timeStyle: "short",
+                          })
+                        : "Sin registros"}
+                    </strong>
+                  </span>
                 </div>
               )}
             </div>

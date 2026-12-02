@@ -202,9 +202,9 @@ export function MorningCheckWidget({
           </div>
           <div className="grid grid-cols-3 gap-1.5">
             {[
-              { id: "sediento", label: "Sediento / Seco", icon: "💧" },
-              { id: "normal", label: "Normal", icon: "🥤" },
-              { id: "optimo", label: "Óptimo", icon: "🌊" },
+              { id: "sediento", label: "Sediento / Seco", icon: "" },
+              { id: "normal", label: "Normal", icon: "" },
+              { id: "optimo", label: "Óptimo", icon: "" },
             ].map((item) => {
               const isSelected = hydration === item.id;
               return (
@@ -235,9 +235,9 @@ export function MorningCheckWidget({
           </div>
           <div className="grid grid-cols-3 gap-1.5">
             {[
-              { id: "baja", label: "Baja / Pesadez", icon: "🔋" },
-              { id: "media", label: "Media / Neutra", icon: "⚡" },
-              { id: "alta", label: "Alta / Vital", icon: "🔥" },
+              { id: "baja", label: "Baja / Pesadez", icon: "" },
+              { id: "media", label: "Media / Neutra", icon: "" },
+              { id: "alta", label: "Alta / Vital", icon: "" },
             ].map((item) => {
               const isSelected = energy === item.id;
               return (

@@ -152,7 +152,7 @@ Tengo acceso directo a tus datos biométricos de esta semana: tus entrenamientos
               id: `paywall-${Date.now()}`,
               role: "assistant",
               content:
-                "🔒 **El Entrenador Personal IA requiere suscripción a EntrenoApp Premium.**\n\nDesbloquea el análisis adaptativo de tus cargas y el asesoramiento fisiológico 24/7 con 7 días de prueba gratuita en la pestaña **[Planes & Pro](/precios)**.",
+                "**El Entrenador Personal IA requiere suscripción a EntrenoApp Premium.**\n\nDesbloquea el análisis adaptativo de tus cargas y el asesoramiento fisiológico 24/7 con 7 días de prueba gratuita en la pestaña **[Planes & Pro](/precios)**.",
               timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             },
           ]);

@@ -1527,11 +1527,11 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
                             <div className="text-[10px] text-zinc-500 font-medium">Sensación Suunto</div>
                             <div className="text-sm font-bold text-indigo-700 mt-0.5">
-                              {session?.feeling === 5 ? "🔥 5/5 · Excelente"
-                                : session?.feeling === 4 ? "🙂 4/5 · Bien"
-                                : session?.feeling === 3 ? "😐 3/5 · Normal"
-                                : session?.feeling === 2 ? "😕 2/5 · Fatigado"
-                                : session?.feeling === 1 ? "😫 1/5 · Muy mal"
+                              {session?.feeling === 5 ? "5/5 · Excelente"
+                                : session?.feeling === 4 ? "4/5 · Bien"
+                                : session?.feeling === 3 ? "3/5 · Normal"
+                                : session?.feeling === 2 ? "2/5 · Fatigado"
+                                : session?.feeling === 1 ? "1/5 · Muy mal"
                                 : fit?.suuntoMetrics?.feeling ? `${fit.suuntoMetrics.feeling}/5 (Reloj)`
                                 : "Sin registrar"}
                             </div>
@@ -1583,11 +1583,11 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           </label>
                           <div className="grid grid-cols-5 gap-1.5">
                             {[
-                              { val: 1, label: "Muy mal", emoji: "😫" },
-                              { val: 2, label: "Fatigado", emoji: "😕" },
-                              { val: 3, label: "Normal", emoji: "😐" },
-                              { val: 4, label: "Bien", emoji: "🙂" },
-                              { val: 5, label: "Excelente", emoji: "🔥" },
+                              { val: 1, label: "Muy mal", emoji: "" },
+                              { val: 2, label: "Fatigado", emoji: "" },
+                              { val: 3, label: "Normal", emoji: "" },
+                              { val: 4, label: "Bien", emoji: "" },
+                              { val: 5, label: "Excelente", emoji: "" },
                             ].map((item) => (
                               <button
                                 key={item.val}
@@ -1787,7 +1787,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                               {opt1330 && (
                                 <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-foreground">
                                   <strong className="text-emerald-400 block mb-0.5 font-bold">
-                                    🟢 Si entrenas a las 13:30h (Tomar 11:45h – 12:00h):
+                                    Si entrenas a las 13:30h (Tomar 11:45h – 12:00h):
                                   </strong>
                                   <span className="text-muted">{opt1330.replace(/^•?\s*Si entrenas a las 13:30h\s*\(.*?\):\s*/i, "")}</span>
                                 </div>
@@ -1795,7 +1795,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                               {optTarde && (
                                 <div className="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20 text-foreground">
                                   <strong className="text-sky-400 block mb-0.5 font-bold">
-                                    🔵 Si entrenas por la tarde (comes a las 13:30h):
+                                    Si entrenas por la tarde (comes a las 13:30h):
                                   </strong>
                                   <span className="text-muted">{optTarde.replace(/^•?\s*Si entrenas por la tarde\s*\(.*?\):\s*/i, "").replace(/^•?\s*Media mañana\s*\(.*?\):\s*/i, "")}</span>
                                 </div>

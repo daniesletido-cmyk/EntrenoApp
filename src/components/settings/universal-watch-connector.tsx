@@ -466,7 +466,7 @@ export function UniversalWatchConnector() {
               }}
             >
               <div className="font-bold text-[var(--color-text)]">
-                🍏 En iPhone (Atajos de iOS + Apple Salud):
+                En iPhone (Atajos de iOS + Apple Salud):
               </div>
               <ol className="list-decimal pl-4 flex flex-col gap-1.5">
                 <li>Abre la aplicación <strong>Atajos (Shortcuts)</strong> en tu iPhone.</li>
@@ -484,7 +484,7 @@ export function UniversalWatchConnector() {
               </ol>
 
               <div className="font-bold text-[var(--color-text)] pt-2">
-                🤖 En Android (Google Health Connect / Tasker):
+                En Android (Google Health Connect / Tasker):
               </div>
               <p>
                 Envía una petición POST JSON a tu webhook con los campos <code>{`{ "weight_kg": 72.5, "date": "YYYY-MM-DD" }`}</code> y se reflejará al instante en tus gráficas de progreso.

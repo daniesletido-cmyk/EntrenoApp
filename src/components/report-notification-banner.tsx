@@ -89,7 +89,7 @@ export function ReportNotificationBanner() {
                     <span className="text-xs text-purple-200/60 font-medium">Balance disponible</span>
                   </div>
                   <h4 className="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
-                    📊 Tu informe semanal está listo
+                    Tu informe semanal está listo
                   </h4>
                   <p className="text-xs text-purple-200/80 line-clamp-2 mt-0.5">
                     Balance de carga semanal, métricas de sueño Zepp y conclusiones del entrenador preparadas.
@@ -137,7 +137,7 @@ export function ReportNotificationBanner() {
                     <span className="text-xs text-emerald-200/60 font-medium">Análisis listo</span>
                   </div>
                   <h4 className="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
-                    🎯 Tu informe del entreno de hoy está listo
+                    Tu informe del entreno de hoy está listo
                   </h4>
                   <p className="text-xs text-emerald-200/80 line-clamp-2 mt-0.5">
                     Conclusiones fisiológicas del entrenador, zonas de pulso y adaptaciones generadas.

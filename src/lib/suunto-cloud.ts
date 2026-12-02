@@ -22,6 +22,8 @@ export interface SuuntoConnectionStatus {
   scopes: string | null;
   tokenExpiresAt: string | null;
   autoPushEnabled: boolean;
+  lastSuuntoSyncAt?: string | null;
+  lastSleepSyncAt?: string | null;
 }
 
 export interface SuuntoPushResult {
@@ -195,6 +197,32 @@ export async function getSuuntoConnectionStatus(): Promise<SuuntoConnectionStatu
     } catch {}
   }
 
+  let lastSuuntoSyncAt: string | null = getSetting("last_intervals_sync_at") || null;
+  try {
+    const db = (await import("@/lib/db")).getDb();
+    const row = db
+      .prepare<{ synced_at: string }>(
+        "SELECT synced_at FROM session_suunto_sync WHERE status = 'synced' ORDER BY synced_at DESC LIMIT 1"
+      )
+      .get();
+    if (row?.synced_at && (!lastSuuntoSyncAt || row.synced_at > lastSuuntoSyncAt)) {
+      lastSuuntoSyncAt = row.synced_at;
+    }
+  } catch {}
+
+  let lastSleepSyncAt: string | null = getSetting("last_sleep_sync_at") || null;
+  if (!lastSleepSyncAt) {
+    try {
+      const db = (await import("@/lib/db")).getDb();
+      const row = db
+        .prepare<{ updated_at: string }>(
+          "SELECT updated_at FROM sleep_logs ORDER BY updated_at DESC LIMIT 1"
+        )
+        .get();
+      if (row?.updated_at) lastSleepSyncAt = row.updated_at;
+    } catch {}
+  }
+
   return {
     directOAuthConfigured,
     directOAuthConnected,
@@ -204,6 +232,8 @@ export async function getSuuntoConnectionStatus(): Promise<SuuntoConnectionStatu
     scopes,
     tokenExpiresAt,
     autoPushEnabled,
+    lastSuuntoSyncAt,
+    lastSleepSyncAt,
   };
 }
 

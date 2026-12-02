@@ -18,8 +18,7 @@ export default function GlobalError({
       <body style={{ margin: 0, padding: "20px", background: "#09090b", color: "#f4f4f5", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
         <div style={{ background: "#18181b", border: "1px solid #27272a", borderRadius: "24px", padding: "28px", maxWidth: "380px", textAlign: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>
           <div style={{ width: "48px", height: "48px", borderRadius: "16px", background: "rgba(220, 38, 38, 0.15)", color: "#dc2626", margin: "0 auto 16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px" }}>
-            ⚠️
-          </div>
+                      </div>
           <h1 style={{ fontSize: "18px", margin: "0 0 8px", color: "#f4f4f5", fontWeight: 800 }}>
             EntrenoApp
           </h1>

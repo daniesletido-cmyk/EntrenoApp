@@ -216,21 +216,21 @@ export function RaceStrategyModal({
   const nutritionTimeline = useMemo(() => {
     if (distancePreset === "42k") {
       return [
-        { km: "Km 10", item: "Gel 1", detail: "Isotónico 30g CHO", icon: "⚡", tag: "Energía" },
-        { km: "Km 20", item: "Gel 2 + Sales", detail: "30g CHO + Cápsula electrolitos", icon: "🧂", tag: "Sales" },
-        { km: "Km 28", item: "Gel 3", detail: "Energía sostenida + Agua", icon: "⚡", tag: "Energía" },
+        { km: "Km 10", item: "Gel 1", detail: "Isotónico 30g CHO", icon: "", tag: "Energía" },
+        { km: "Km 20", item: "Gel 2 + Sales", detail: "30g CHO + Cápsula electrolitos", icon: "", tag: "Sales" },
+        { km: "Km 28", item: "Gel 3", detail: "Energía sostenida + Agua", icon: "", tag: "Energía" },
         { km: "Km 35", item: "Gel 4 (Cafeína)", detail: "Pico de foco y adrenalina final", icon: "☕", tag: "Pico Final" },
       ];
     }
     if (distancePreset === "21k") {
       return [
-        { km: "Km 7", item: "Gel 1", detail: "Isotónico 30g CHO + Agua", icon: "⚡", tag: "Energía" },
-        { km: "Km 14", item: "Gel 2 + Sales", detail: "Con cafeína + Electrolitos", icon: "🚀", tag: "Pico Final" },
+        { km: "Km 7", item: "Gel 1", detail: "Isotónico 30g CHO + Agua", icon: "", tag: "Energía" },
+        { km: "Km 14", item: "Gel 2 + Sales", detail: "Con cafeína + Electrolitos", icon: "", tag: "Pico Final" },
       ];
     }
     return [
-      { km: "Pre-Salida", item: "Gel Isotónico", detail: "15 min antes de salir + 200 ml agua", icon: "⚡", tag: "Activación" },
-      { km: "Km 5", item: "Agua fresca", detail: "Sorbos pequeños en avituallamiento", icon: "💧", tag: "Hidratación" },
+      { km: "Pre-Salida", item: "Gel Isotónico", detail: "15 min antes de salir + 200 ml agua", icon: "", tag: "Activación" },
+      { km: "Km 5", item: "Agua fresca", detail: "Sorbos pequeños en avituallamiento", icon: "", tag: "Hidratación" },
     ];
   }, [distancePreset]);
 
@@ -488,7 +488,7 @@ export function RaceStrategyModal({
 
             {/* Nota de hidratación y regla médica */}
             <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-snug pt-1">
-              💧 Bebe 150-200 ml de agua en cada puesto. <strong>Alergia estricta:</strong> cero frutos secos (nueces, avellanas, almendras).
+              Bebe 150-200 ml de agua en cada puesto. <strong>Alergia estricta:</strong> cero frutos secos (nueces, avellanas, almendras).
             </p>
           </div>
 

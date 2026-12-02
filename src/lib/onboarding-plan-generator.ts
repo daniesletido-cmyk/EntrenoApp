@@ -45,9 +45,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
     durationMin: Math.round(run1TotalKm * 5.5),
     distanceKm: run1TotalKm,
     notes: `RUNNING · Rodaje Base Aeróbico (${run1MainKm.toFixed(1)} km Clave · ${run1TotalKm.toFixed(1)} km Total · RPE 4-5):
-- 🟢 Calentamiento (1.0 km · ~6 min · Ritmo > 5:30 min/km · R0 suave): Trote suave + activación dinámica de tobillos y caderas.
-- ⚡ Parte Principal (${run1MainKm.toFixed(1)} km íntegros · Ritmo: ${r1} (Zona R1 Base Aeróbica)): Rodaje constante y cómodo a respiración nasal/conversacional + 4 rectas progresivas de 80m.
-- 🔵 Vuelta a la Calma (1.0 km · ~6 min · Trote muy suave y caminata): Vuelta progresiva a la calma + estiramientos completos.
+- Calentamiento (1.0 km · ~6 min · Ritmo > 5:30 min/km · R0 suave): Trote suave + activación dinámica de tobillos y caderas.
+- Parte Principal (${run1MainKm.toFixed(1)} km íntegros · Ritmo: ${r1} (Zona R1 Base Aeróbica)): Rodaje constante y cómodo a respiración nasal/conversacional + 4 rectas progresivas de 80m.
+- Vuelta a la Calma (1.0 km · ~6 min · Trote muy suave y caminata): Vuelta progresiva a la calma + estiramientos completos.
 - Nutrición: Buena hidratación previa. Snack ligero de carbohidratos 45 min antes.`,
     isLongRun: false,
   });
@@ -61,10 +61,10 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 60,
       distanceKm: null,
       notes: `CROSSFIT · Fuerza & Potencia Metabólica:
-- 🟢 Calentamiento & Movilidad (12 min): Movilidad articular de cadera, tobillos y muñecas + activación escapular.
-- ⚡ Bloque 1 — Fuerza: Sentadilla trasera (Back Squat) 5x5 subiendo carga a RPE 7-8.
-- ⚡ Bloque 2 — Metcon (For Time 14 min): 3 rondas de 15 Wall Balls (9/6 kg), 12 Burpees over the box y 9 Toes to Bar.
-- 🔵 Vuelta a la Calma (8 min): Descompresión lumbar y estiramientos dirigidos de cuádriceps y cadena posterior.`,
+- Calentamiento & Movilidad (12 min): Movilidad articular de cadera, tobillos y muñecas + activación escapular.
+- Bloque 1 — Fuerza: Sentadilla trasera (Back Squat) 5x5 subiendo carga a RPE 7-8.
+- Bloque 2 — Metcon (For Time 14 min): 3 rondas de 15 Wall Balls (9/6 kg), 12 Burpees over the box y 9 Toes to Bar.
+- Vuelta a la Calma (8 min): Descompresión lumbar y estiramientos dirigidos de cuádriceps y cadena posterior.`,
     });
   } else if (hasGym) {
     days.push({
@@ -74,9 +74,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 55,
       distanceKm: null,
       notes: `GIMNASIO · Acondicionamiento Neuromuscular:
-- 🟢 Calentamiento (10 min): Movilidad dinámica y activación de glúteo medio con miniband.
-- ⚡ Bloque Principal: Sentadilla búlgara 4x8/pierna, Peso muerto rumano 4x10, Hip Thrust 4x12, Press banca con mancuernas 3x10 y Planchas RKC 3x40s.
-- 🔵 Vuelta a la Calma (10 min): Estiramientos miofasciales.`,
+- Calentamiento (10 min): Movilidad dinámica y activación de glúteo medio con miniband.
+- Bloque Principal: Sentadilla búlgara 4x8/pierna, Peso muerto rumano 4x10, Hip Thrust 4x12, Press banca con mancuernas 3x10 y Planchas RKC 3x40s.
+- Vuelta a la Calma (10 min): Estiramientos miofasciales.`,
     });
   } else {
     days.push({
@@ -99,9 +99,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
     durationMin: Math.round(run2TotalKm * 5.2),
     distanceKm: run2TotalKm,
     notes: `RUNNING · Trabajo de Umbral & Ritmo (${run2MainKm.toFixed(1)} km Clave · ${run2TotalKm.toFixed(1)} km Total · RPE 6-7):
-- 🟢 Calentamiento (1.5 km · ~8 min · Ritmo > 5:30 min/km · R0 suave): Movilidad dinámica y técnica de carrera (skipping, talones, zancadas).
-- ⚡ Parte Principal (${run2MainKm.toFixed(1)} km Clave): 4x1.000m a Ritmo de Umbral (${r3}) con 90" de recuperación activa al trote suave.
-- 🔵 Vuelta a la Calma (1.0 km · Trote regenerativo > 6:00 min/km): Soltura muscular y descompresión.`,
+- Calentamiento (1.5 km · ~8 min · Ritmo > 5:30 min/km · R0 suave): Movilidad dinámica y técnica de carrera (skipping, talones, zancadas).
+- Parte Principal (${run2MainKm.toFixed(1)} km Clave): 4x1.000m a Ritmo de Umbral (${r3}) con 90" de recuperación activa al trote suave.
+- Vuelta a la Calma (1.0 km · Trote regenerativo > 6:00 min/km): Soltura muscular y descompresión.`,
     isLongRun: false,
   });
 
@@ -114,10 +114,10 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 60,
       distanceKm: null,
       notes: `CROSSFIT · Empuje & Potencia:
-- 🟢 Calentamiento & Activación escapular (12 min).
-- ⚡ Bloque 1 — Fuerza: Push Press 4x6 a carga media progresiva.
-- ⚡ Bloque 2 — WOD AMRAP 12 min: 10 Dumbbell Snatches, 15 Kettlebell Swings, 20 Sit-ups.
-- 🔵 Vuelta a la Calma (8 min): Movilidad torácica y estiramientos.`,
+- Calentamiento & Activación escapular (12 min).
+- Bloque 1 — Fuerza: Push Press 4x6 a carga media progresiva.
+- Bloque 2 — WOD AMRAP 12 min: 10 Dumbbell Snatches, 15 Kettlebell Swings, 20 Sit-ups.
+- Vuelta a la Calma (8 min): Movilidad torácica y estiramientos.`,
     });
   } else if (hasSwim) {
     days.push({
@@ -127,9 +127,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 45,
       distanceKm: 1.5,
       notes: `NATACIÓN · Regeneración & Técnica Acuática:
-- 🟢 Calentamiento (300m): 200m crol suave + 100m espalda doble brazo.
-- ⚡ Bloque Principal (1.000m): 4x100m crol con pull-buoy (foco recobro alto, desc. 20") + 6x50m progresivos (desc. 15") + 300m crol continuo ritmo crucero.
-- 🔵 Vuelta a la Calma (200m): Nado regenerativo muy suave y estiramientos en bordillo.`,
+- Calentamiento (300m): 200m crol suave + 100m espalda doble brazo.
+- Bloque Principal (1.000m): 4x100m crol con pull-buoy (foco recobro alto, desc. 20") + 6x50m progresivos (desc. 15") + 300m crol continuo ritmo crucero.
+- Vuelta a la Calma (200m): Nado regenerativo muy suave y estiramientos en bordillo.`,
     });
   } else {
     days.push({
@@ -153,9 +153,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 40,
       distanceKm: runFriTotalKm,
       notes: `RUNNING · Regenerativo pre-tirada (${runFriMainKm} km Clave · ${runFriTotalKm.toFixed(1)} km Total):
-- 🟢 Calentamiento (1.0 km trote R0 suave).
-- ⚡ Parte Principal (5.0 km cómodos a ritmo ${r1}).
-- 🔵 Vuelta a la Calma (1.0 km trote muy suave + estiramientos).`,
+- Calentamiento (1.0 km trote R0 suave).
+- Parte Principal (5.0 km cómodos a ritmo ${r1}).
+- Vuelta a la Calma (1.0 km trote muy suave + estiramientos).`,
       isLongRun: false,
     });
   } else {
@@ -178,9 +178,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
       durationMin: 40,
       distanceKm: 1.2,
       notes: `NATACIÓN · Descarga sin impacto:
-- 🟢 200m crol cómodo.
-- ⚡ 6x100m con aletas y tabla (patada continua y soltura de tobillos).
-- 🔵 200m suave y descompresión.`,
+- 200m crol cómodo.
+- 6x100m con aletas y tabla (patada continua y soltura de tobillos).
+- 200m suave y descompresión.`,
     });
   } else {
     days.push({
@@ -203,9 +203,9 @@ export function generateInitialCustomWeek(params: OnboardingPlanParams): WeeklyP
     durationMin: Math.round(longRunTotalKm * 5.4),
     distanceKm: longRunTotalKm,
     notes: `RUNNING · Sesión Clave de Resistencia (${longRunMainKm.toFixed(1)} km Clave · ${longRunTotalKm.toFixed(1)} km Total · RPE 5):
-- 🟢 Calentamiento (1.5 km · ~9 min · Ritmo > 5:30 min/km · R0 suave): Activación gradual de articulaciones.
-- ⚡ Parte Principal (${longRunMainKm.toFixed(1)} km íntegros · Ritmo: ${r1} con los últimos 2 km progresando a ${r2}): Ritmo constante, respiración controlada y cadencia fluida (~175-180 ppm).
-- 🔵 Vuelta a la Calma (1.0 km · Trote regenerativo y caminata): Enfriamiento gradual y estiramientos profundos de isquiotibiales, gemelos y psoas.
+- Calentamiento (1.5 km · ~9 min · Ritmo > 5:30 min/km · R0 suave): Activación gradual de articulaciones.
+- Parte Principal (${longRunMainKm.toFixed(1)} km íntegros · Ritmo: ${r1} con los últimos 2 km progresando a ${r2}): Ritmo constante, respiración controlada y cadencia fluida (~175-180 ppm).
+- Vuelta a la Calma (1.0 km · Trote regenerativo y caminata): Enfriamiento gradual y estiramientos profundos de isquiotibiales, gemelos y psoas.
 - Pauta Nutricional: Tomar 1 gel energético en el km 7-8 con 150ml de agua. Hidratación regular cada 20 min.`,
     isLongRun: true,
   });

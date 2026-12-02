@@ -241,7 +241,7 @@ export function WorkoutShareCardModal({ isOpen, onClose, workout }: WorkoutShare
 
           {/* Ayuda táctil para Safari iPhone */}
           <p className="text-[11px] text-zinc-600 text-center pt-1 leading-tight">
-            💡 En iPhone (Safari) también puedes <strong className="text-zinc-800">mantener pulsada la imagen</strong> y pulsar <em>"Guardar en Fotos"</em>.
+            En iPhone (Safari) también puedes <strong className="text-zinc-800">mantener pulsada la imagen</strong> y pulsar <em>"Guardar en Fotos"</em>.
           </p>
         </div>
       </div>

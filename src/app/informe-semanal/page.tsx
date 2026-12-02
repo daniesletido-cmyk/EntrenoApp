@@ -411,7 +411,7 @@ export default function InformeSemanalPage() {
                         {day.coachConclusion.analysis}
                       </p>
                       <div className="pt-1 text-[11px] sm:text-xs text-emerald-900 font-medium flex items-start gap-1.5">
-                        <span className="text-emerald-800 font-bold">💡 Clave:</span>
+                        <span className="text-emerald-800 font-bold">Clave:</span>
                         <span>{day.coachConclusion.takeaway}</span>
                       </div>
                     </div>
