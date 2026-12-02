@@ -141,7 +141,7 @@ export function PaceZonesCard() {
             <Gauge size={22} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <h2 className="text-base font-bold text-text">Zonas de Ritmo de Carrera (min/km)</h2>
               <span className="badge badge-success text-[10px]">Suunto 9 Peak Pro Ready</span>
             </div>
@@ -151,7 +151,7 @@ export function PaceZonesCard() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <Button
             variant="secondary"
             onClick={handleRecalculate}
@@ -196,7 +196,7 @@ export function PaceZonesCard() {
           <label className="text-xs font-semibold text-text block mb-1">
             VAM (Velocidad Aeróbica Máxima)
           </label>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Input
               value={vamInput}
               onChange={(e) => setVamInput(e.target.value)}
@@ -214,7 +214,7 @@ export function PaceZonesCard() {
           <label className="text-xs font-semibold text-text block mb-1">
             Tolerancia de Ritmo Suunto (Alertas Reloj)
           </label>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Input
               type="number"
               min="2"
@@ -254,7 +254,7 @@ export function PaceZonesCard() {
                   }}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                       <span
                         className="px-2 py-0.5 rounded text-xs font-bold uppercase"
                         style={{ background: color.bg, color: color.text }}
