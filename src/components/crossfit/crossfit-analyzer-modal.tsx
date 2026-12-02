@@ -123,7 +123,7 @@ export function CrossfitAnalyzerModal({
   if (!inline && !isOpen) return null;
 
   const content = (
-      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden" : "w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"}>
+      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col overflow-hidden" : "w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"}>
         {/* Cabecera */}
         <div className="px-4 sm:px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/50 dark:bg-zinc-900/50 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -133,7 +133,7 @@ export function CrossfitAnalyzerModal({
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-2">
                 <span>Escáner Semanal CrossFit</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/70 text-red-700 border border-red-200 dark:border-red-800/80">
                   Visión IA
                 </span>
               </h3>
@@ -204,7 +204,7 @@ export function CrossfitAnalyzerModal({
                 <h4 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
                   Analizando programación semanal con el Equipo Técnico...
                 </h4>
-                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
                   Traduciendo ejercicios a kg, analizando interferencia con las series de carrera y calculando los mejores días a las 19:00h.
                 </p>
               </div>
@@ -233,7 +233,7 @@ export function CrossfitAnalyzerModal({
                 {/* Análisis específico de Martes y Jueves */}
                 <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-xs space-y-1">
                   <div className="font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                    <Clock size={13} className="text-zinc-500" />
+                    <Clock size={13} className="text-zinc-500 dark:text-zinc-400" />
                     <span>Análisis específico Martes & Jueves (19:00h):</span>
                   </div>
                   <p className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
@@ -257,7 +257,7 @@ export function CrossfitAnalyzerModal({
                     <Calendar size={13} className="text-red-600" />
                     <span>Selecciona los días a los que irás al box:</span>
                   </span>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
                     {selectedDays.length} {selectedDays.length === 1 ? "día elegido" : "días elegidos"}
                   </span>
                 </div>
@@ -311,7 +311,7 @@ export function CrossfitAnalyzerModal({
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                               day.fatigueRisk === "alta"
                                 ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300"
-                                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200"
+                                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800"
                             }`}
                           >
                             Impacto piernas: {day.fatigueRisk}
@@ -351,7 +351,7 @@ export function CrossfitAnalyzerModal({
                       )}
 
                       {day.coachComment && (
-                        <p className="text-[11px] text-zinc-500 italic">
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 italic">
                           Nota técnica: {day.coachComment}
                         </p>
                       )}

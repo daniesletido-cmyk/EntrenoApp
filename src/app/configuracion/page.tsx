@@ -445,14 +445,14 @@ export default function ConfiguracionPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Gauge size={18} className="text-red-600 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Zonas de Ritmo (min/km)</div>
-                <div className="text-xs text-zinc-500 truncate">VAM 3:59 min/km · Prescripción Suunto por ritmo</div>
+                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50">Zonas de Ritmo (min/km)</div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">VAM 3:59 min/km · Prescripción Suunto por ritmo</div>
               </div>
             </div>
-            {openSection === "zonas" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+            {openSection === "zonas" ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" />}
           </button>
           {openSection === "zonas" && (
-            <div className="pt-4 mt-3 border-t border-zinc-200">
+            <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800">
               <ErrorBoundary fallbackTitle="Zonas de Ritmo Suunto">
                 <PaceZonesCard />
               </ErrorBoundary>
@@ -470,23 +470,23 @@ export default function ConfiguracionPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Watch size={18} className="text-red-600 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Dispositivos Conectados (Suunto · Zepp · Xiaomi S200)</div>
-                <div className="text-xs text-zinc-500 truncate">
+                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50">Dispositivos Conectados (Suunto · Zepp · Xiaomi S200)</div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
                   {hasIntervalsKey ? "Suunto conectado" : "Configurar Suunto"} · Amazfit Zepp · Báscula S200
                 </div>
               </div>
             </div>
-            {openSection === "conexiones" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+            {openSection === "conexiones" ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" />}
           </button>
           {openSection === "conexiones" && (
-            <div className="pt-4 mt-3 border-t border-zinc-200 space-y-4">
+            <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
               <Link
                 href="/perfil"
-                className="p-3.5 rounded-2xl flex items-center justify-between gap-3 no-underline harbiz-press w-full min-w-0 bg-zinc-50 border border-zinc-200"
+                className="p-3.5 rounded-2xl flex items-center justify-between gap-3 no-underline harbiz-press w-full min-w-0 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800"
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-zinc-900">Conector Universal &amp; Mi Perfil</div>
-                  <div className="text-[11px] text-zinc-500 truncate">Strava, Intervals.icu, Archivos .FIT</div>
+                  <div className="text-xs font-bold text-zinc-900 dark:text-zinc-50">Conector Universal &amp; Mi Perfil</div>
+                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Strava, Intervals.icu, Archivos .FIT</div>
                 </div>
                 <ArrowRight size={16} className="text-red-600 shrink-0" />
               </Link>
@@ -506,14 +506,14 @@ export default function ConfiguracionPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Footprints size={18} className="text-red-600 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Zapatillas</div>
-                <div className="text-xs text-zinc-500 truncate">Control de kilometraje y desgaste</div>
+                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50">Zapatillas</div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">Control de kilometraje y desgaste</div>
               </div>
             </div>
-            {openSection === "zapatillas" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+            {openSection === "zapatillas" ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" />}
           </button>
           {openSection === "zapatillas" && (
-            <div className="pt-4 mt-3 border-t border-zinc-200">
+            <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800">
               <ErrorBoundary fallbackTitle="Equipamiento & Zapatillas">
                 <ShoesManagerCard />
               </ErrorBoundary>
@@ -529,16 +529,16 @@ export default function ConfiguracionPage() {
             className="w-full flex items-center justify-between min-h-[44px] text-left cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <Sparkles size={18} className="text-zinc-700 shrink-0" />
+              <Sparkles size={18} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-zinc-900">Perfil y Objetivo</div>
-                <div className="text-xs text-zinc-500 truncate">Objetivo Maratón, nutrición, Entrenador IA y copias</div>
+                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50">Perfil y Objetivo</div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">Objetivo Maratón, nutrición, Entrenador IA y copias</div>
               </div>
             </div>
-            {openSection === "sistema" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+            {openSection === "sistema" ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400 shrink-0" />}
           </button>
           {openSection === "sistema" && (
-            <div className="pt-4 mt-3 border-t border-zinc-200 flex flex-col gap-3 w-full min-w-0">
+            <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col gap-3 w-full min-w-0">
         {/* Acceso directo destacado a Conector Universal de Relojes y Perfil */}
         <Link
           href="/perfil"
@@ -592,8 +592,8 @@ export default function ConfiguracionPage() {
         <div className="surface p-3.5 sm:p-4 min-w-0 w-full">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 font-semibold text-sm text-zinc-900">
-                <Sun size={16} className="shrink-0 text-zinc-700" />
+              <div className="flex items-center gap-2 font-semibold text-sm text-zinc-900 dark:text-zinc-50">
+                <Sun size={16} className="shrink-0 text-zinc-700 dark:text-zinc-300" />
                 <span className="truncate">Apariencia y Tema</span>
               </div>
               <p className="text-xs text-muted mt-0.5 truncate">
@@ -1041,7 +1041,7 @@ export default function ConfiguracionPage() {
           >
             <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
               <div className="text-xs font-semibold flex items-center gap-1.5">
-                <Cloud size={13} className="text-zinc-600 shrink-0" />
+                <Cloud size={13} className="text-zinc-600 dark:text-zinc-400 shrink-0" />
                 <span>Persistencia en Supabase (PostgreSQL)</span>
               </div>
               <Button variant="ghost" onClick={copySupabaseSchema}>

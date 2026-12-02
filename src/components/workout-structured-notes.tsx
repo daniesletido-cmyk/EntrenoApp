@@ -711,13 +711,13 @@ export function WorkoutStructuredNotes({
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-900 bg-zinc-100/80 hover:bg-zinc-200/70 px-2.5 py-1 rounded-lg transition shrink-0 cursor-pointer"
+      className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200/70 px-2.5 py-1 rounded-lg transition shrink-0 cursor-pointer"
       title="Copiar entrenamiento completo"
     >
       {copied ? (
         <>
           <Check size={13} className="text-emerald-600" />
-          <span className="text-emerald-700 font-medium">Copiado ✓</span>
+          <span className="text-emerald-700 dark:text-emerald-300 font-medium">Copiado ✓</span>
         </>
       ) : (
         <>
@@ -761,11 +761,11 @@ export function WorkoutStructuredNotes({
             <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400">
               ENTRENAMIENTO
             </div>
-            <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 uppercase mt-0.5 leading-snug">
+            <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 uppercase mt-0.5 leading-snug">
               {cfData.header || "CrossFit Box WOD"}
             </h3>
             {sequenceSummary && (
-              <div className="text-xs font-medium text-zinc-500 mt-0.5">
+              <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">
                 {sequenceSummary}
               </div>
             )}
@@ -773,8 +773,8 @@ export function WorkoutStructuredNotes({
 
           <div className="flex items-center gap-2 shrink-0">
             {cfData.schedule && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700 font-mono text-xs font-medium">
-                <Clock size={12} className="text-zinc-500" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-xs font-medium">
+                <Clock size={12} className="text-zinc-500 dark:text-zinc-400" />
                 <span>{cfData.schedule}</span>
               </div>
             )}
@@ -788,7 +788,7 @@ export function WorkoutStructuredNotes({
             {cfData.focusToday.muscles.map((muscle, mIdx) => (
               <span
                 key={mIdx}
-                className="px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium"
+                className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-medium"
               >
                 {muscle}
               </span>
@@ -811,7 +811,7 @@ export function WorkoutStructuredNotes({
               <div key={idx} className="flex gap-3.5">
                 {/* Nodo circular + línea conectora */}
                 <div className="flex flex-col items-center shrink-0">
-                  <div className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 font-bold text-xs flex items-center justify-center z-10">
+                  <div className="w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center z-10">
                     {letter}
                   </div>
                   {!isLast && (
@@ -822,16 +822,16 @@ export function WorkoutStructuredNotes({
                 {/* Contenido del bloque */}
                 <div className={`flex-1 min-w-0 ${isLast ? "pb-1" : "pb-5"}`}>
                   <div className="flex items-center justify-between gap-2 flex-wrap min-h-[28px]">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                       {phaseLabel(b)}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-[11px] font-semibold">
                       {scoreTypePill(b)}
                     </span>
                   </div>
 
                   {formatHeadline && (
-                    <div className="text-sm sm:text-base font-bold text-zinc-900 mt-1">
+                    <div className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-50 mt-1">
                       {formatHeadline}
                     </div>
                   )}
@@ -839,27 +839,27 @@ export function WorkoutStructuredNotes({
                   {b.type === "wod" && exerciseSteps.length > 0 ? (
                     <div className="mt-2 space-y-1.5">
                       {exerciseSteps.map((ex, exIdx) => (
-                        <div key={exIdx} className="text-sm text-zinc-800 leading-snug">
+                        <div key={exIdx} className="text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
                           {ex.reps && (
-                            <span className="font-bold text-zinc-900 mr-1.5 tabular-nums">
+                            <span className="font-bold text-zinc-900 dark:text-zinc-50 mr-1.5 tabular-nums">
                               {ex.reps}
                             </span>
                           )}
                           <span>{renderFormattedText(ex.name)}</span>
                           {ex.details && (
-                            <span className="text-xs text-zinc-500 ml-1.5">
+                            <span className="text-xs text-zinc-500 dark:text-zinc-400 ml-1.5">
                               · {renderFormattedText(ex.details)}
                             </span>
                           )}
                           {ex.physioNote && (
-                            <div className="text-xs text-zinc-600 mt-0.5 pl-2 border-l-2 border-zinc-300">
+                            <div className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 pl-2 border-l-2 border-zinc-300">
                               {ex.physioNote}
                             </div>
                           )}
                         </div>
                       ))}
                       {noteSteps.map((ns, nIdx) => (
-                        <div key={nIdx} className="text-xs text-zinc-600 pt-1">
+                        <div key={nIdx} className="text-xs text-zinc-600 dark:text-zinc-400 pt-1">
                           {renderFormattedText(ns.name)}
                         </div>
                       ))}
@@ -869,7 +869,7 @@ export function WorkoutStructuredNotes({
                       {b.items
                         ?.filter((it, itIdx) => !(formatHeadline === it && itIdx === 0))
                         .map((it, itIdx) => (
-                          <div key={itIdx} className="text-sm text-zinc-800 leading-snug">
+                          <div key={itIdx} className="text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
                             {renderFormattedText(it)}
                           </div>
                         ))}
@@ -883,11 +883,11 @@ export function WorkoutStructuredNotes({
 
         {/* Caja inferior NOTA DEL COACH */}
         {coachNoteText && (
-          <div className="bg-zinc-100/80 rounded-xl p-3.5 space-y-1">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500">
+          <div className="bg-zinc-100/80 dark:bg-zinc-800/80 rounded-xl p-3.5 space-y-1">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               NOTA DEL COACH
             </div>
-            <p className="text-xs text-zinc-700 leading-relaxed">
+            <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
               {coachNoteText}
             </p>
           </div>
@@ -895,26 +895,26 @@ export function WorkoutStructuredNotes({
 
         {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
         {compactHoy && (cfData.focusToday || cfData.mentalPacing || cfData.nutritionTimeline.length > 0) ? (
-          <div className="border-t border-zinc-200 pt-3">
+          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3">
             <button
               type="button"
               onClick={() => setShowExtraAccordion(!showExtraAccordion)}
-              className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2">
                 <ShieldCheck size={14} className="text-red-600 shrink-0" />
                 <span>Pauta Fisio &amp; Nutrición</span>
               </span>
-              {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
+              {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={15} className="text-zinc-500 dark:text-zinc-400" />}
             </button>
             {showExtraAccordion && (
-              <div className="pt-3 space-y-3 text-xs text-zinc-700">
+              <div className="pt-3 space-y-3 text-xs text-zinc-700 dark:text-zinc-300">
                 {cfData.focusToday && (
                   <div className="space-y-1.5">
                     {cfData.focusToday.muscles.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {cfData.focusToday.muscles.map((muscle, mIdx) => (
-                          <span key={mIdx} className="px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium">
+                          <span key={mIdx} className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium">
                             {muscle}
                           </span>
                         ))}
@@ -922,26 +922,26 @@ export function WorkoutStructuredNotes({
                     )}
                     {cfData.focusToday.pacingAdvice && (
                       <p className="leading-relaxed text-zinc-700">
-                        <strong className="text-zinc-900">Fisio & Pacing:</strong> {cfData.focusToday.pacingAdvice}
+                        <strong className="text-zinc-900 dark:text-zinc-50">Fisio & Pacing:</strong> {cfData.focusToday.pacingAdvice}
                       </p>
                     )}
                   </div>
                 )}
                 {cfData.nutritionTimeline.length > 0 && (
-                  <div className="space-y-1.5 border-t border-zinc-100 pt-2.5">
-                    <div className="font-bold text-zinc-900">Nutrición & Hidratación</div>
+                  <div className="space-y-1.5 border-t border-zinc-100 dark:border-zinc-800 pt-2.5">
+                    <div className="font-bold text-zinc-900 dark:text-zinc-50">Nutrición & Hidratación</div>
                     {cfData.nutritionTimeline.map((item, idx) => (
                       <div key={idx} className="leading-relaxed">
-                        {item.time && <span className="font-mono font-semibold text-zinc-900 mr-1.5">{item.time}</span>}
-                        <span className="font-semibold text-zinc-800">{item.label}: </span>
+                        {item.time && <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-50 mr-1.5">{item.time}</span>}
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">{item.label}: </span>
                         <span>{item.text}</span>
                       </div>
                     ))}
                   </div>
                 )}
                 {cfData.mentalPacing && (
-                  <p className="leading-relaxed border-t border-zinc-100 pt-2.5">
-                    <strong className="text-zinc-900">Pacing & Mental:</strong> {cfData.mentalPacing}
+                  <p className="leading-relaxed border-t border-zinc-100 dark:border-zinc-800 pt-2.5">
+                    <strong className="text-zinc-900 dark:text-zinc-50">Pacing & Mental:</strong> {cfData.mentalPacing}
                   </p>
                 )}
               </div>
@@ -951,37 +951,37 @@ export function WorkoutStructuredNotes({
           <>
             {/* Enfoque Psicológico & Pacing */}
             {cfData.mentalPacing && (
-              <div className="border-t border-zinc-200 pt-3.5 flex items-start gap-2.5">
-                <Brain size={15} className="text-zinc-500 shrink-0 mt-0.5" />
+              <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3.5 flex items-start gap-2.5">
+                <Brain size={15} className="text-zinc-500 dark:text-zinc-400 shrink-0 mt-0.5" />
                 <p className="text-xs leading-relaxed text-zinc-600">
-                  <strong className="text-zinc-900">Pacing & Mental:</strong> {cfData.mentalPacing}
+                  <strong className="text-zinc-900 dark:text-zinc-50">Pacing & Mental:</strong> {cfData.mentalPacing}
                 </p>
               </div>
             )}
 
             {/* Nutrición / Hidratación */}
             {cfData.nutritionTimeline.length > 0 && (
-              <div className="border-t border-zinc-200 pt-3.5">
+              <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3.5">
                 <button
                   type="button"
                   onClick={() => setShowNutrition(!showNutrition)}
-                  className="w-full flex items-center justify-between text-xs text-zinc-900 font-bold hover:text-zinc-700 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between text-xs text-zinc-900 dark:text-zinc-50 font-bold hover:text-zinc-700 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
-                    <UtensilsCrossed size={14} className="text-zinc-600" />
+                    <UtensilsCrossed size={14} className="text-zinc-600 dark:text-zinc-400" />
                     <span>Nutrición & Hidratación</span>
                   </div>
-                  {showNutrition ? <ChevronUp size={14} className="text-zinc-500" /> : <ChevronDown size={14} className="text-zinc-500" />}
+                  {showNutrition ? <ChevronUp size={14} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={14} className="text-zinc-500 dark:text-zinc-400" />}
                 </button>
 
                 {showNutrition && (
                   <div className="pt-2.5 space-y-1.5">
                     {cfData.nutritionTimeline.map((item, idx) => (
-                      <div key={idx} className="text-xs leading-relaxed text-zinc-600">
+                      <div key={idx} className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                         {item.time && (
-                          <span className="font-mono font-semibold text-zinc-900 mr-1.5">{item.time}</span>
+                          <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-50 mr-1.5">{item.time}</span>
                         )}
-                        <span className="font-semibold text-zinc-800">{item.label}: </span>
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">{item.label}: </span>
                         <span>{item.text}</span>
                       </div>
                     ))}
@@ -1028,7 +1028,7 @@ export function WorkoutStructuredNotes({
       {/* Cabecera (oculta en modal para no duplicar KPIs) */}
       {!hideSummaryHeader && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2 font-mono font-bold text-[11px] uppercase tracking-wider text-zinc-700">
+          <div className="flex items-center gap-2 font-mono font-bold text-[11px] uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
             {isSwim ? (
               <Waves size={14} style={{ color: themeColor }} />
             ) : isRest ? (
@@ -1040,7 +1040,7 @@ export function WorkoutStructuredNotes({
           </div>
           <div className="flex items-center gap-2">
             {metrics.totalBadge && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 font-mono text-xs font-semibold text-zinc-900">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-50">
                 <span className="text-zinc-500 font-sans font-medium text-[11px]">Total:</span>
                 <span>{metrics.totalBadge}</span>
               </div>
@@ -1053,7 +1053,7 @@ export function WorkoutStructuredNotes({
       {/* Barra gráfica de distribución proporcional (Garmin / TrainingPeaks) */}
       {!isRest && totalWeight > 0 && (hasWarmup || hasCooldown) && (
         <div className="space-y-1.5">
-          <div className="h-2.5 w-full rounded-full overflow-hidden flex gap-0.5 bg-zinc-100">
+          <div className="h-2.5 w-full rounded-full overflow-hidden flex gap-0.5 bg-zinc-100 dark:bg-zinc-800">
             {wPct > 0 && (
               <div
                 className="h-full bg-sky-500 transition-all"
@@ -1076,7 +1076,7 @@ export function WorkoutStructuredNotes({
               />
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-zinc-600">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
             {wPct > 0 && (
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-sky-500" />
@@ -1084,7 +1084,7 @@ export function WorkoutStructuredNotes({
               </span>
             )}
             {mPct > 0 && (
-              <span className="inline-flex items-center gap-1.5 text-zinc-900 font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-50 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-red-600" />
                 <span>{mPct}% Parte Principal</span>
               </span>
@@ -1103,26 +1103,26 @@ export function WorkoutStructuredNotes({
       <div className="space-y-3">
         {/* 1. CALENTAMIENTO */}
         {parsed.warmupLines.length > 0 && (
-          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-3.5 space-y-2">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 border-l-4 border-l-sky-500 bg-white dark:bg-zinc-900 p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
                 Calentamiento
               </span>
               {metrics.warmup.badgeLabel && (
-                <span className="font-mono text-sm font-extrabold text-zinc-900">
+                <span className="font-mono text-sm font-extrabold text-zinc-900 dark:text-zinc-50">
                   {metrics.warmup.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.warmup.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-sky-50 text-sky-900 border border-sky-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+              <div className="inline-flex items-center gap-1.5 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
                 <Gauge size={13} className="shrink-0 text-sky-600" />
                 <span className="leading-snug">{metrics.warmup.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1 text-zinc-700 text-xs sm:text-sm leading-relaxed">
+            <div className="space-y-1 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed">
               {parsed.warmupLines
                 .map(stripRedundantPhasePrefix)
                 .filter(Boolean)
@@ -1139,7 +1139,7 @@ export function WorkoutStructuredNotes({
 
         {/* 2. PARTE PRINCIPAL / MOVILIDAD / BLOQUE CLAVE */}
         {parsed.mainLines.length > 0 && (
-          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-red-600 bg-white p-3.5 space-y-2">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 border-l-4 border-l-red-600 bg-white dark:bg-zinc-900 p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs font-bold uppercase tracking-wider text-red-600">
                 {isRest
@@ -1149,20 +1149,20 @@ export function WorkoutStructuredNotes({
                   : "Parte Principal"}
               </span>
               {metrics.main.badgeLabel && (
-                <span className="font-mono text-sm font-extrabold text-zinc-900">
+                <span className="font-mono text-sm font-extrabold text-zinc-900 dark:text-zinc-50">
                   {metrics.main.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.main.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-red-50 text-red-900 border border-red-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+              <div className="inline-flex items-center gap-1.5 bg-red-50 dark:bg-red-950/70 text-red-900 dark:text-red-200 border border-red-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
                 <Gauge size={13} className="shrink-0 text-red-600" />
                 <span className="leading-snug">{metrics.main.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1 text-zinc-800 text-xs sm:text-sm leading-relaxed">
+            <div className="space-y-1 text-zinc-800 dark:text-zinc-200 text-xs sm:text-sm leading-relaxed">
               {parsed.mainLines
                 .map(stripRedundantPhasePrefix)
                 .filter(Boolean)
@@ -1179,26 +1179,26 @@ export function WorkoutStructuredNotes({
 
         {/* 3. VUELTA A LA CALMA */}
         {parsed.cooldownLines.length > 0 && (
-          <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-3.5 space-y-2">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 border-l-4 border-l-emerald-500 bg-white dark:bg-zinc-900 p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 Vuelta a la Calma
               </span>
               {metrics.cooldown.badgeLabel && (
-                <span className="font-mono text-sm font-extrabold text-zinc-900">
+                <span className="font-mono text-sm font-extrabold text-zinc-900 dark:text-zinc-50">
                   {metrics.cooldown.badgeLabel}
                 </span>
               )}
             </div>
 
             {metrics.cooldown.pace && (
-              <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-900 border border-emerald-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
+              <div className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-900 border border-emerald-200/70 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg max-w-full">
                 <Gauge size={13} className="shrink-0 text-emerald-600" />
                 <span className="leading-snug">{metrics.cooldown.pace}</span>
               </div>
             )}
 
-            <div className="space-y-1 text-zinc-700 text-xs sm:text-sm leading-relaxed">
+            <div className="space-y-1 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed">
               {parsed.cooldownLines
                 .map(stripRedundantPhasePrefix)
                 .filter(Boolean)
@@ -1216,39 +1216,39 @@ export function WorkoutStructuredNotes({
 
       {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
       {!hideExtras && compactHoy && (parsed.strategy || parsed.hydration || parsed.nutrition || parsed.mentalTip) ? (
-        <div className="border-t border-zinc-200 pt-3">
+        <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3">
           <button
             type="button"
             onClick={() => setShowExtraAccordion(!showExtraAccordion)}
-            className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <ShieldCheck size={14} className="text-red-600 shrink-0" />
               <span>Pauta Fisio &amp; Nutrición</span>
             </span>
-            {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
+            {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={15} className="text-zinc-500 dark:text-zinc-400" />}
           </button>
           {showExtraAccordion && (
-            <div className="pt-3 space-y-2.5 text-xs text-zinc-700 leading-relaxed">
+            <div className="pt-3 space-y-2.5 text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
               {parsed.strategy && (
                 <div>
-                  <strong className="text-zinc-900">Clave de Fisio / Técnica:</strong> {parsed.strategy}
+                  <strong className="text-zinc-900 dark:text-zinc-50">Clave de Fisio / Técnica:</strong> {parsed.strategy}
                 </div>
               )}
               {parsed.hydration && (
                 <div>
-                  <strong className="text-zinc-900">Hidratación:</strong> {parsed.hydration}
+                  <strong className="text-zinc-900 dark:text-zinc-50">Hidratación:</strong> {parsed.hydration}
                 </div>
               )}
               {parsed.nutrition && (
-                <div className="whitespace-pre-line border-t border-zinc-100 pt-2">
-                  <strong className="text-zinc-900 block mb-1">Nutrición:</strong>
+                <div className="whitespace-pre-line border-t border-zinc-100 dark:border-zinc-800 pt-2">
+                  <strong className="text-zinc-900 dark:text-zinc-50 block mb-1">Nutrición:</strong>
                   {parsed.nutrition}
                 </div>
               )}
               {parsed.mentalTip && (
-                <div className="whitespace-pre-line border-t border-zinc-100 pt-2">
-                  <strong className="text-zinc-900 block mb-1">Enfoque Mental:</strong>
+                <div className="whitespace-pre-line border-t border-zinc-100 dark:border-zinc-800 pt-2">
+                  <strong className="text-zinc-900 dark:text-zinc-50 block mb-1">Enfoque Mental:</strong>
                   {parsed.mentalTip}
                 </div>
               )}
@@ -1259,38 +1259,38 @@ export function WorkoutStructuredNotes({
         <>
           {/* Clave estratégica */}
           {parsed.strategy && (
-            <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
-              <strong className="text-zinc-900 font-semibold">Clave estratégica:</strong> {parsed.strategy}
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3 text-zinc-700 text-xs leading-relaxed">
+              <strong className="text-zinc-900 dark:text-zinc-50 font-semibold">Clave estratégica:</strong> {parsed.strategy}
             </div>
           )}
 
           {/* Hidratación */}
           {parsed.hydration && (
-            <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
-              <strong className="text-zinc-900 font-semibold">Hidratación:</strong> {parsed.hydration}
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3 text-zinc-700 text-xs leading-relaxed">
+              <strong className="text-zinc-900 dark:text-zinc-50 font-semibold">Hidratación:</strong> {parsed.hydration}
             </div>
           )}
 
           {/* Nutrición */}
           {parsed.nutrition && (
-            <div className="border-t border-zinc-200 pt-3">
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-3">
               <button
                 type="button"
                 onClick={() => setShowNutrition(!showNutrition)}
-                className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between text-xs text-zinc-900 dark:text-zinc-50 hover:text-zinc-700 font-bold transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-1.5">
-                  <Apple size={14} className="text-zinc-700 shrink-0" />
+                  <Apple size={14} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
                   <span>Nutrición & Estrategia Energética</span>
                 </div>
                 {showNutrition ? (
-                  <ChevronUp size={14} className="text-zinc-500" />
+                  <ChevronUp size={14} className="text-zinc-500 dark:text-zinc-400" />
                 ) : (
-                  <ChevronDown size={14} className="text-zinc-500" />
+                  <ChevronDown size={14} className="text-zinc-500 dark:text-zinc-400" />
                 )}
               </button>
               {showNutrition && (
-                <div className="pt-2.5 text-zinc-600 text-xs leading-relaxed whitespace-pre-line">
+                <div className="pt-2.5 text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed whitespace-pre-line">
                   {parsed.nutrition}
                 </div>
               )}
@@ -1299,24 +1299,24 @@ export function WorkoutStructuredNotes({
 
           {/* Enfoque Mental */}
           {parsed.mentalTip && (
-            <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3.5">
+            <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3.5">
               <button
                 type="button"
                 onClick={() => setShowMental(!showMental)}
-                className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors"
+                className="w-full flex items-center justify-between text-xs text-zinc-900 dark:text-zinc-50 hover:text-zinc-700 font-bold transition-colors"
               >
                 <div className="flex items-center gap-1.5">
-                  <Brain size={14} className="text-zinc-700 shrink-0" />
+                  <Brain size={14} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
                   <span>Enfoque Psicológico & Tip Mental</span>
                 </div>
                 {showMental ? (
-                  <ChevronUp size={14} className="text-zinc-500" />
+                  <ChevronUp size={14} className="text-zinc-500 dark:text-zinc-400" />
                 ) : (
-                  <ChevronDown size={14} className="text-zinc-500" />
+                  <ChevronDown size={14} className="text-zinc-500 dark:text-zinc-400" />
                 )}
               </button>
               {showMental && (
-                <div className="pt-2.5 mt-2.5 border-t border-zinc-200 text-zinc-600 text-xs font-medium leading-relaxed whitespace-pre-line">
+                <div className="pt-2.5 mt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-medium leading-relaxed whitespace-pre-line">
                   {parsed.mentalTip}
                 </div>
               )}
@@ -1327,7 +1327,7 @@ export function WorkoutStructuredNotes({
 
       {/* Metadatos extra */}
       {parsed.extraTrailing.length > 0 && (
-        <div className="text-[11px] text-zinc-500 flex flex-col gap-1 pt-2 border-t border-zinc-200">
+        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex flex-col gap-1 pt-2 border-t border-zinc-200 dark:border-zinc-800">
           {parsed.extraTrailing.map((t, idx) => (
             <div key={idx} className="leading-snug whitespace-pre-line">
               {t}

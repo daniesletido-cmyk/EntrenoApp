@@ -395,7 +395,7 @@ export default function ProgresoPage() {
           respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
         />
         {readinessToday?.stats?.lastSyncDate && (
-          <div className="text-[11px] font-mono text-zinc-500 px-1">
+          <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
             Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
             {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
             {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
@@ -404,14 +404,14 @@ export default function ProgresoPage() {
 
         <div className="surface p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 text-zinc-700">
+            <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0 text-zinc-700 dark:text-zinc-300">
               <Scale size={18} />
             </div>
             <div className="min-w-0">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Último Peso (Xiaomi S200)
               </div>
-              <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900">
+              <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
                 {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
               </div>
             </div>
@@ -422,17 +422,17 @@ export default function ProgresoPage() {
               <span
                 className={`inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
                   weightTrendKg <= 0
-                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                    : "bg-amber-50 text-amber-800 border-amber-200"
+                    ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
+                    : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80"
                 }`}
               >
                 {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg / sem
               </span>
             ) : (
-              <span className="text-xs text-zinc-500">{latestMeasurement?.date || "Sin registro"}</span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">{latestMeasurement?.date || "Sin registro"}</span>
             )}
             {latestMeasurement?.body_fat_pct != null && (
-              <div className="text-[11px] text-zinc-500 font-mono mt-0.5">
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
                 {latestMeasurement.body_fat_pct.toFixed(1)}% grasa
               </div>
             )}
@@ -441,7 +441,7 @@ export default function ProgresoPage() {
       </section>
       {/* BLOQUE 2: EVOLUCIÓN, CARGA MUSCULAR Y MACROCICLO */}
       <section className="space-y-4">
-        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">
+        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 px-1">
           2. Evolución y Carga Semanal
         </div>
         <WeeklyMuscleMap />
@@ -454,14 +454,14 @@ export default function ProgresoPage() {
         <button
           type="button"
           onClick={() => setShowDetailedHistory(!showDetailedHistory)}
-          className="w-full flex items-center justify-between min-h-[44px] text-xs font-bold text-zinc-900 hover:text-zinc-700 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between min-h-[44px] text-xs font-bold text-zinc-900 dark:text-zinc-50 hover:text-zinc-700 transition-colors cursor-pointer"
         >
           <span>Ver análisis detallado, gráficos históricos y registro de peso</span>
-          {showDetailedHistory ? <ChevronUp size={16} className="text-zinc-500" /> : <ChevronDown size={16} className="text-zinc-500" />}
+          {showDetailedHistory ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400" />}
         </button>
 
         {showDetailedHistory && (
-          <div className="pt-4 mt-3 border-t border-zinc-200 space-y-4">
+          <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
             <WeeklyClosingCard />
 
       {/* KPI Cards de resumen rápido */}

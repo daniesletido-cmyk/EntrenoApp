@@ -289,7 +289,7 @@ export function RaceStrategyModal({
   if (!inline && !isOpen) return null;
 
   const content = (
-      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden text-zinc-900" : "w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100"}>
+      <div className={inline ? "w-full bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-50" : "w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100"}>
         {/* Cabecera limpia */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -300,7 +300,7 @@ export function RaceStrategyModal({
               <h2 className="font-bold text-sm sm:text-base leading-tight">
                 Estrategia de Competición
               </h2>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 Pacing simplificado y avituallamiento milimétrico
               </p>
             </div>
@@ -411,13 +411,13 @@ export function RaceStrategyModal({
             {/* Dos mitades claras: Control vs Progresión */}
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className={`p-2.5 rounded-xl border ${blocks.firstHalf.tone}`}>
-                <div className="text-[10px] font-extrabold uppercase tracking-wide text-zinc-500 mb-0.5">
+                <div className="text-[10px] font-extrabold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-0.5">
                   {blocks.firstHalf.label}
                 </div>
                 <div className="font-mono font-bold text-sm text-zinc-900 dark:text-zinc-100">
                   {blocks.firstHalf.pace}
                 </div>
-                <p className="text-[11px] text-zinc-500 mt-1 leading-tight">
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 leading-tight">
                   {blocks.firstHalf.notes}
                 </p>
               </div>
@@ -429,7 +429,7 @@ export function RaceStrategyModal({
                 <div className="font-mono font-bold text-sm text-red-600 dark:text-red-400">
                   {blocks.secondHalf.pace}
                 </div>
-                <p className="text-[11px] text-zinc-500 mt-1 leading-tight">
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 leading-tight">
                   {blocks.secondHalf.notes}
                 </p>
               </div>

@@ -192,7 +192,7 @@ export function WeeklyMuscleMap() {
       let status: MuscleLoadEntry["status"] = "none";
       let statusLabel = "Sin carga esta semana";
       let fillColor = "#E4E4E7";
-      let badgeClass = "bg-zinc-100 text-zinc-700 border-zinc-200";
+      let badgeClass = "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800";
 
       if (item.stimuliCount === 0 || score <= 0) {
         status = "none";
@@ -200,17 +200,17 @@ export function WeeklyMuscleMap() {
         status = "high";
         statusLabel = "Alta carga · Prioridad Descarga";
         fillColor = "#DC2626";
-        badgeClass = "bg-red-50 text-red-800 border-red-200";
+        badgeClass = "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80";
       } else if (score > 2.0 || item.stimuliCount >= 3) {
         status = "moderate";
         statusLabel = "Fatiga media · Vigilar";
         fillColor = "#F59E0B";
-        badgeClass = "bg-amber-50 text-amber-800 border-amber-200";
+        badgeClass = "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80";
       } else {
         status = "optimal";
         statusLabel = "Óptimo · Carga asimilable";
         fillColor = "#22C55E";
-        badgeClass = "bg-emerald-50 text-emerald-800 border-emerald-200";
+        badgeClass = "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80";
       }
 
       result[id] = {
@@ -237,11 +237,17 @@ export function WeeklyMuscleMap() {
   const renderMuscleAttrs = (id: MuscleId) => {
     const entry = muscleMap[id];
     const isSelected = selectedMuscle === id;
+    const isNone = entry.status === "none";
     return {
-      fill: entry.fillColor,
-      stroke: isSelected ? "#18181B" : "#71717A",
+      fill: isNone ? undefined : entry.fillColor,
       strokeWidth: isSelected ? 2.2 : 1.1,
-      className: "cursor-pointer transition-all duration-150 hover:opacity-90",
+      className: `cursor-pointer transition-all duration-150 hover:opacity-90 ${
+        isNone ? "fill-zinc-200 dark:fill-zinc-800" : ""
+      } ${
+        isSelected
+          ? "stroke-zinc-900 dark:stroke-zinc-100"
+          : "stroke-zinc-500 dark:stroke-zinc-600"
+      }`,
       onMouseEnter: () => setSelectedMuscle(id),
       onClick: () => setSelectedMuscle(id),
     };
@@ -249,26 +255,26 @@ export function WeeklyMuscleMap() {
 
   if (loading) {
     return (
-      <div className="bg-white border border-zinc-200 rounded-2xl p-5 animate-pulse space-y-3">
-        <div className="h-5 bg-zinc-100 rounded w-1/3" />
+      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 animate-pulse space-y-3">
+        <div className="h-5 bg-zinc-100 dark:bg-zinc-800 rounded w-1/3" />
         <div className="h-56 bg-zinc-100 rounded-xl" />
       </div>
     );
   }
 
   return (
-    <section className="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-6 space-y-5">
+    <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 space-y-5">
       {/* Cabecera */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/70 text-red-600 flex items-center justify-center shrink-0">
             <Activity size={20} />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900 leading-snug">
+            <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
               Mapa Muscular Semanal
             </h2>
-            <p className="text-xs text-zinc-500 mt-0.5">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
               Carga acumulada de lunes a domingo (toca o pasa el cursor por cada zona)
             </p>
           </div>
@@ -276,19 +282,19 @@ export function WeeklyMuscleMap() {
 
         {/* Semáforo leyenda */}
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 border border-zinc-400" />
             Sin carga
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
             Óptimo
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
             Fatiga media
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/80">
             <span className="w-2.5 h-2.5 rounded-full bg-red-600" />
             Alta carga
           </span>
@@ -298,16 +304,16 @@ export function WeeklyMuscleMap() {
       {/* Siluetas Anatómicas SVG (Frontal y Dorsal) + Inspector Lateral */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Figuras SVG */}
-        <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5 bg-zinc-50/70 border border-zinc-200/80 rounded-2xl p-3 sm:p-5">
+        <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5 bg-zinc-50/70 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-3 sm:p-5">
           {/* VISTA FRONTAL */}
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
               Frontal
             </span>
             <svg viewBox="0 0 200 420" className="w-full max-w-[175px] h-auto select-none">
               {/* Cabeza y cuello */}
-              <circle cx="100" cy="30" r="18" fill="#E4E4E7" stroke="#71717A" strokeWidth="1.2" />
-              <rect x="90" y="48" width="20" height="14" rx="4" fill="#E4E4E7" stroke="#71717A" strokeWidth="1.1" />
+              <circle cx="100" cy="30" r="18" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.2" />
+              <rect x="90" y="48" width="20" height="14" rx="4" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.1" />
               {/* Hombros (Deltoides) */}
               <path d="M68,66 Q50,70 46,92 L62,96 L68,78 Z" {...renderMuscleAttrs("hombros")} />
               <path d="M132,66 Q150,70 154,92 L138,96 L132,78 Z" {...renderMuscleAttrs("hombros")} />
@@ -326,7 +332,7 @@ export function WeeklyMuscleMap() {
               <line x1="76" y1="138" x2="124" y2="138" stroke="#71717A" strokeWidth="0.8" strokeOpacity="0.45" className="pointer-events-none" />
               <line x1="76" y1="160" x2="124" y2="160" stroke="#71717A" strokeWidth="0.8" strokeOpacity="0.45" className="pointer-events-none" />
               {/* Pelvis neutra */}
-              <path d="M72,188 L128,188 L122,212 L100,218 L78,212 Z" fill="#E4E4E7" stroke="#71717A" strokeWidth="1.1" />
+              <path d="M72,188 L128,188 L122,212 L100,218 L78,212 Z" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.1" />
               {/* Cuádriceps */}
               <path d="M68,212 L88,216 L86,298 L64,295 Q60,254 68,212 Z" {...renderMuscleAttrs("cuadriceps")} />
               <path d="M132,212 L112,216 L114,298 L136,295 Q140,254 132,212 Z" {...renderMuscleAttrs("cuadriceps")} />
@@ -337,19 +343,19 @@ export function WeeklyMuscleMap() {
               <path d="M66,306 L86,306 L82,386 L68,386 Z" {...renderMuscleAttrs("tibiales")} />
               <path d="M134,306 L114,306 L118,386 L132,386 Z" {...renderMuscleAttrs("tibiales")} />
               {/* Pies */}
-              <ellipse cx="75" cy="396" rx="10" ry="6" fill="#E4E4E7" stroke="#71717A" strokeWidth="1" />
-              <ellipse cx="125" cy="396" rx="10" ry="6" fill="#E4E4E7" stroke="#71717A" strokeWidth="1" />
+              <ellipse cx="75" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
+              <ellipse cx="125" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
             </svg>
           </div>
 
           {/* VISTA DORSAL */}
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
               Dorsal
             </span>
             <svg viewBox="0 0 200 420" className="w-full max-w-[175px] h-auto select-none">
               {/* Cabeza y cuello */}
-              <circle cx="100" cy="30" r="18" fill="#E4E4E7" stroke="#71717A" strokeWidth="1.2" />
+              <circle cx="100" cy="30" r="18" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.2" />
               {/* Trapecio y Espalda Alta */}
               <path d="M86,50 L114,50 L138,76 L100,104 L62,76 Z" {...renderMuscleAttrs("trapecio")} />
               {/* Dorsal Ancho */}
@@ -373,21 +379,21 @@ export function WeeklyMuscleMap() {
               <path d="M66,306 L90,306 L84,382 L68,382 Q60,340 66,306 Z" {...renderMuscleAttrs("gemelos")} />
               <path d="M134,306 L110,306 L116,382 L132,382 Q140,340 134,306 Z" {...renderMuscleAttrs("gemelos")} />
               {/* Pies */}
-              <ellipse cx="75" cy="396" rx="10" ry="6" fill="#E4E4E7" stroke="#71717A" strokeWidth="1" />
-              <ellipse cx="125" cy="396" rx="10" ry="6" fill="#E4E4E7" stroke="#71717A" strokeWidth="1" />
+              <ellipse cx="75" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
+              <ellipse cx="125" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
             </svg>
           </div>
         </div>
 
         {/* Panel Inspector + Selector rápido móvil */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
+          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Vista {activeEntry.meta.view}
                 </span>
-                <h3 className="text-base font-bold text-zinc-900">
+                <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50">
                   {activeEntry.meta.name}
                 </h3>
               </div>
@@ -397,7 +403,7 @@ export function WeeklyMuscleMap() {
             </div>
 
             {activeEntry.status === "high" && (
-              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2">
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-xs text-red-800 dark:text-red-300 flex items-start gap-2">
                 <AlertTriangle size={15} className="text-red-600 shrink-0 mt-0.5" />
                 <span>
                   <strong>Alerta Fisio:</strong> Sobrecarga acumulada ({activeEntry.stimuliCount} estímulos esta semana). Prioriza descarga, rodillo/estiramientos o reduce impacto en esta zona.
@@ -407,14 +413,14 @@ export function WeeklyMuscleMap() {
 
             {activeEntry.sessions.length > 0 ? (
               <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                   Entrenos que lo cargan esta semana ({activeEntry.sessions.length})
                 </div>
-                <div className="divide-y divide-zinc-200/80 border border-zinc-200 rounded-xl bg-white overflow-hidden">
+                <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 overflow-hidden">
                   {activeEntry.sessions.map((s) => (
                     <div key={`${activeEntry.meta.id}-${s.id}`} className="px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-zinc-800 truncate">{s.title}</span>
-                      <span className="text-[11px] font-mono text-zinc-500 shrink-0">
+                      <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate">{s.title}</span>
+                      <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0">
                         {s.date.slice(5)} · {s.status === "realizada" ? "Hecho" : "Plan"}
                       </span>
                     </div>
@@ -422,7 +428,7 @@ export function WeeklyMuscleMap() {
                 </div>
               </div>
             ) : (
-              <div className="text-xs text-zinc-500 flex items-center gap-1.5">
+              <div className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                 <Info size={14} />
                 <span>Sin carga directa registrada esta semana en este grupo muscular.</span>
               </div>
@@ -431,7 +437,7 @@ export function WeeklyMuscleMap() {
 
           {/* Alerta global si hay zonas rojas */}
           {highLoadMuscles.length > 0 && (
-            <div className="p-3.5 rounded-xl bg-red-50/70 border border-red-200 text-xs text-red-900 flex items-start gap-2">
+            <div className="p-3.5 rounded-xl bg-red-50/70 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-xs text-red-900 dark:text-red-200 flex items-start gap-2">
               <AlertTriangle size={15} className="text-red-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="block">Prioridad Descarga esta semana:</strong>
@@ -442,7 +448,7 @@ export function WeeklyMuscleMap() {
 
           {/* Píldoras táctiles rápidas para 390px */}
           <div className="space-y-1.5">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               Selección rápida por músculo
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -457,7 +463,7 @@ export function WeeklyMuscleMap() {
                     className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                       isSel
                         ? "border-zinc-900 bg-zinc-900 text-white"
-                        : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
                     }`}
                   >
                     <span

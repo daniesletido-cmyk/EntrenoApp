@@ -437,7 +437,7 @@ export default function PlanSemanalPage() {
             <button
               className={`btn text-xs inline-flex items-center justify-center gap-1.5 flex-shrink-0 transition-all ${
                 suuntoPushStage === "done"
-                  ? "bg-emerald-50 text-emerald-800 border-emerald-300 font-semibold"
+                  ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 font-semibold"
                   : "btn-secondary"
               }`}
               onClick={pushWeekToSuunto}
@@ -484,13 +484,13 @@ export default function PlanSemanalPage() {
       />
 
       {suuntoWeekError && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center justify-between gap-2">
+        <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-xs text-red-700 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertCircle size={15} className="shrink-0 text-red-600" />
             <span>{suuntoWeekError}</span>
           </div>
           {suuntoNeedsAuth && (
-            <Link href="/configuracion" className="underline font-bold text-red-800 shrink-0">
+            <Link href="/configuracion" className="underline font-bold text-red-800 dark:text-red-300 shrink-0">
               Configurar en Ajustes →
             </Link>
           )}
@@ -498,14 +498,14 @@ export default function PlanSemanalPage() {
       )}
 
       {/* 3 Pestañas limpias del Plan: Semana | Escáner CrossFit | Competición */}
-      <div className="grid grid-cols-3 gap-1.5 p-1 bg-zinc-100 rounded-xl border border-zinc-200 mb-6 w-full">
+      <div className="grid grid-cols-3 gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 mb-6 w-full">
         <button
           type="button"
           onClick={() => setActiveTab("semana")}
           className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
             activeTab === "semana"
-              ? "bg-white text-zinc-900 border border-zinc-200"
-              : "text-zinc-600 hover:text-zinc-900"
+              ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
           }`}
         >
           Semana
@@ -515,8 +515,8 @@ export default function PlanSemanalPage() {
           onClick={() => setActiveTab("crossfit")}
           className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
             activeTab === "crossfit"
-              ? "bg-white text-zinc-900 border border-zinc-200"
-              : "text-zinc-600 hover:text-zinc-900"
+              ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
           }`}
         >
           CrossFit (Foto)
@@ -526,8 +526,8 @@ export default function PlanSemanalPage() {
           onClick={() => setActiveTab("competicion")}
           className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
             activeTab === "competicion"
-              ? "bg-white text-zinc-900 border border-zinc-200"
-              : "text-zinc-600 hover:text-zinc-900"
+              ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
+              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
           }`}
         >
           Competición
@@ -566,7 +566,7 @@ export default function PlanSemanalPage() {
               type="button"
               className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-all cursor-pointer ${
                 suuntoPushStage === "done"
-                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
                   : "bg-red-600 hover:bg-red-700 text-white"
               }`}
               onClick={pushWeekToSuunto}
@@ -591,7 +591,7 @@ export default function PlanSemanalPage() {
           </div>
 
           {/* Lista limpia de 7 filas (Día + Icono + Título + Duración/Km) */}
-          <div className="surface divide-y divide-zinc-200 overflow-hidden mb-4">
+          <div className="surface divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden mb-4">
             {days.map((date, idx) => {
               const daySessions = sessions.filter((s) => s.date === date);
               const mainSession = daySessions.find((s) => s.discipline !== "descanso") ?? daySessions[0];
@@ -622,7 +622,7 @@ export default function PlanSemanalPage() {
                       <div className={`text-[10px] font-mono uppercase font-bold ${isDayToday ? "text-red-600" : "text-zinc-400"}`}>
                         {dayShort}
                       </div>
-                      <div className={`text-sm font-extrabold font-mono tabular-nums ${isDayToday ? "text-red-600" : "text-zinc-900"}`}>
+                      <div className={`text-sm font-extrabold font-mono tabular-nums ${isDayToday ? "text-red-600" : "text-zinc-900 dark:text-zinc-50"}`}>
                         {dayNum}
                       </div>
                     </div>
@@ -638,10 +638,10 @@ export default function PlanSemanalPage() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-zinc-900 truncate">
+                      <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50 truncate">
                         {mainSession?.planned_code || dMeta.label}
                       </div>
-                      <div className="text-xs text-zinc-500 truncate">
+                      <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
                         {isDone ? "Completado" : dMeta.label}
                       </div>
                     </div>
@@ -649,7 +649,7 @@ export default function PlanSemanalPage() {
 
                   <div className="flex items-center gap-2 shrink-0 text-right">
                     {mainSession && (mainSession.distance_km != null || mainSession.duration_min != null) && (
-                      <span className="text-xs font-mono font-bold text-zinc-700 tabular-nums">
+                      <span className="text-xs font-mono font-bold text-zinc-700 dark:text-zinc-300 tabular-nums">
                         {mainSession.distance_km != null
                           ? `${mainSession.distance_km} km`
                           : `${mainSession.duration_min} min`}
@@ -818,7 +818,7 @@ export default function PlanSemanalPage() {
                   <span
                     className={`absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 rounded-full text-[8.5px] font-extrabold uppercase tracking-wider whitespace-nowrap z-10 pointer-events-none shadow-xs ${
                       isSelected
-                        ? "bg-white text-brand border border-white/60"
+                        ? "bg-white dark:bg-zinc-900 text-brand border border-white/60"
                         : "bg-brand text-white border border-brand/20 shadow-brand/20"
                     }`}
                     style={{ lineHeight: "11px", paddingBottom: "1px" }}
@@ -837,7 +837,7 @@ export default function PlanSemanalPage() {
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         isSelected
-                          ? "bg-white"
+                          ? "bg-white dark:bg-zinc-900"
                           : hasCompleted
                           ? "bg-emerald-500"
                           : "bg-brand"

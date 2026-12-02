@@ -81,23 +81,23 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
                 26/04/2027
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 mt-1 leading-snug">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mt-1 leading-snug">
               {targetRace.name}
             </h2>
-            <p className="text-xs text-zinc-600 mt-0.5">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
               42.195 km · Perfil ondulado Madrid · Objetivo: {projection.targetGoalTime} ({projection.targetGoalPace})
             </p>
           </div>
         </div>
 
         {/* Contador de tiempo */}
-        <div className="flex items-center sm:flex-col sm:items-end justify-between bg-zinc-50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-200 sm:border-0">
+        <div className="flex items-center sm:flex-col sm:items-end justify-between bg-zinc-50 dark:bg-zinc-800/70 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-200 dark:border-zinc-800 sm:border-0">
           <div className="text-left sm:text-right">
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-zinc-900 leading-none">
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 leading-none">
               {targetRace.weeksRemaining}{" "}
-              <span className="text-xs sm:text-sm font-semibold text-zinc-600 uppercase tracking-wider">sem</span>
+              <span className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">sem</span>
             </div>
-            <div className="text-[11px] text-zinc-600 font-mono tabular-nums mt-1">
+            <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-mono tabular-nums mt-1">
               {targetRace.daysRemaining} días restantes
             </div>
           </div>
@@ -109,12 +109,12 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
 
       {/* 2. Visualizador del Macrociclo (Fases de Periodización) */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 uppercase tracking-wider">
+        <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">
           <div className="flex items-center gap-1.5">
             <Calendar size={14} className="text-red-600" />
             <span>Periodización del Macrociclo (28 Semanas)</span>
           </div>
-          <span className="font-mono text-zinc-800">
+          <span className="font-mono text-zinc-800 dark:text-zinc-200">
             Semana {macrocycle.currentWeekNumber} / {macrocycle.totalWeeks}
           </span>
         </div>
@@ -130,10 +130,10 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
                 key={phase.key}
                 className={`p-3 rounded-xl transition-all duration-150 flex flex-col justify-between min-h-[78px] ${
                   isActive
-                    ? "bg-red-50/70 border border-red-300 shadow-sm"
+                    ? "bg-red-50/70 dark:bg-red-950/70 border border-red-300 shadow-sm"
                     : isCompleted
                     ? "bg-emerald-50/60 border border-emerald-200"
-                    : "bg-zinc-50 border border-zinc-200"
+                    : "bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -143,7 +143,7 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
                         ? "text-red-700"
                         : isCompleted
                         ? "text-emerald-700"
-                        : "text-zinc-500"
+                        : "text-zinc-500 dark:text-zinc-400"
                     }`}
                   >
                     {isCompleted ? "Completada" : isActive ? "Fase Activa" : `Semanas -${phase.weeksRemainingRange[0]}`}
@@ -159,12 +159,12 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
                   />
                 </div>
                 <div className="mt-1.5">
-                  <div className="text-xs sm:text-base font-bold text-zinc-900 leading-tight">
+                  <div className="text-xs sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-tight">
                     {phase.shortName}
                   </div>
                   <div
                     className={`text-[10px] sm:text-xs font-medium font-mono mt-0.5 truncate ${
-                      isActive ? "text-red-700" : isCompleted ? "text-emerald-700" : "text-zinc-600"
+                      isActive ? "text-red-700" : isCompleted ? "text-emerald-700" : "text-zinc-600 dark:text-zinc-400"
                     }`}
                   >
                     {phase.dateRangeLabel.split(" ")[0]}
@@ -176,17 +176,17 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
         </div>
 
         {/* Descripción de la fase actual */}
-        <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-700 leading-relaxed shadow-sm">
-          <span className="font-bold text-zinc-900 text-sm block mb-1">
+        <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-700 leading-relaxed shadow-sm">
+          <span className="font-bold text-zinc-900 dark:text-zinc-50 text-sm block mb-1">
             Fase {currentPhase.order}: {currentPhase.name}
           </span>
-          <p className="text-zinc-700 text-xs leading-relaxed">
+          <p className="text-zinc-700 dark:text-zinc-300 text-xs leading-relaxed">
             {currentPhase.description}
           </p>
-          <div className="flex items-center gap-3 mt-3 pt-2.5 border-t border-zinc-200 text-[11px] text-zinc-600 flex-wrap">
-            <span>Volumen objetivo: <strong className="text-zinc-900 font-bold">{currentPhase.targetVolumeKm}</strong></span>
+          <div className="flex items-center gap-3 mt-3 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-600 flex-wrap">
+            <span>Volumen objetivo: <strong className="text-zinc-900 dark:text-zinc-50 font-bold">{currentPhase.targetVolumeKm}</strong></span>
             <span>•</span>
-            <span>Tirada larga: <strong className="text-zinc-900 font-bold">{currentPhase.targetLongRunKm}</strong></span>
+            <span>Tirada larga: <strong className="text-zinc-900 dark:text-zinc-50 font-bold">{currentPhase.targetLongRunKm}</strong></span>
           </div>
         </div>
       </div>

@@ -227,35 +227,35 @@ export function SessionFeedbackCard({
   }, [session, isCompleted, isRest]);
 
   return (
-    <div className="mt-2 pt-4 border-t border-zinc-200 space-y-3.5 w-full min-w-0">
+    <div className="mt-2 pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3.5 w-full min-w-0">
       {/* Cabecera limpia y directa */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 w-full min-w-0">
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center flex-shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/70 flex items-center justify-center flex-shrink-0">
             <Sparkles size={15} className="text-red-600" />
           </div>
           <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-xs font-bold text-zinc-900 tracking-tight uppercase">
+            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50 tracking-tight uppercase">
               FEEDBACK DEL ENTRENADOR
             </span>
             <span
               className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                 coachFeedback.status === "completed"
                   ? coachFeedback.overallTone === "optimal"
-                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                    ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
                     : coachFeedback.overallTone === "overreached"
-                    ? "bg-red-50 text-red-800 border border-red-200"
+                    ? "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/80"
                     : coachFeedback.overallTone === "underloaded" || coachFeedback.overallTone === "mixed"
-                    ? "bg-amber-50 text-amber-800 border border-amber-200"
-                    : "bg-zinc-100 text-zinc-700"
-                  : "bg-zinc-100 text-zinc-700"
+                    ? "bg-amber-50 text-amber-800 border border-amber-200 dark:border-amber-800/80"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                  : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
               }`}
             >
               {coachFeedback.status === "completed" ? coachFeedback.overallBadge : feedbackData.statusLabel}
             </span>
             {feedbackData.suunto?.deviceModel && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200 flex items-center gap-1 font-semibold">
-                <Watch size={11} className="text-zinc-500" />
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 flex items-center gap-1 font-semibold">
+                <Watch size={11} className="text-zinc-500 dark:text-zinc-400" />
                 <span>{feedbackData.suunto.deviceModel}</span>
               </span>
             )}
@@ -266,7 +266,7 @@ export function SessionFeedbackCard({
           <button
             type="button"
             onClick={() => onOpenDetail(session.id)}
-            className="text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100/80 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 flex-shrink-0 self-start sm:self-auto cursor-pointer"
+            className="text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 dark:bg-red-950/70 hover:bg-red-100/80 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 flex-shrink-0 self-start sm:self-auto cursor-pointer"
             title="Ver analítica exhaustiva, curvas de pulso y zonas"
           >
             <span>Ver telemetría →</span>
@@ -278,48 +278,48 @@ export function SessionFeedbackCard({
       {feedbackData.suunto && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 py-1 w-full min-w-0">
           {feedbackData.suunto.pte != null && (
-            <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 min-w-0">
-              <div className="text-[10px] font-semibold text-zinc-500 flex items-center gap-1">
+            <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 min-w-0">
+              <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                 <Zap size={11} className="text-red-600 flex-shrink-0" />
                 <span className="truncate">PTE</span>
               </div>
-              <div className="text-sm font-bold text-zinc-900 font-mono mt-0.5">
+              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50 font-mono mt-0.5">
                 {feedbackData.suunto.pte.toFixed(1)} <span className="text-[10px] text-zinc-400 font-normal">/ 5.0</span>
               </div>
             </div>
           )}
 
           {feedbackData.suunto.epoc != null && (
-            <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 min-w-0">
-              <div className="text-[10px] font-semibold text-zinc-500 flex items-center gap-1">
+            <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 min-w-0">
+              <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                 <Flame size={11} className="text-amber-500 flex-shrink-0" />
                 <span className="truncate">EPOC Pico</span>
               </div>
-              <div className="text-sm font-bold text-zinc-900 font-mono mt-0.5">
+              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50 font-mono mt-0.5">
                 {feedbackData.suunto.epoc} <span className="text-[10px] text-zinc-400 font-normal">ml/kg</span>
               </div>
             </div>
           )}
 
           {feedbackData.suunto.recoveryTimeFormatted && (
-            <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 min-w-0">
-              <div className="text-[10px] font-semibold text-zinc-500 flex items-center gap-1">
+            <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 min-w-0">
+              <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                 <Timer size={11} className="text-blue-500 flex-shrink-0" />
                 <span className="truncate">Recuperación</span>
               </div>
-              <div className="text-sm font-bold text-zinc-900 font-mono mt-0.5 truncate">
+              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50 font-mono mt-0.5 truncate">
                 {feedbackData.suunto.recoveryTimeFormatted}
               </div>
             </div>
           )}
 
           {session.rpe != null && (
-            <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 min-w-0">
-              <div className="text-[10px] font-semibold text-zinc-500 flex items-center gap-1">
+            <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 min-w-0">
+              <div className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
                 <Activity size={11} className="text-purple-500 flex-shrink-0" />
                 <span className="truncate">Esfuerzo RPE</span>
               </div>
-              <div className="text-sm font-bold text-zinc-900 font-mono mt-0.5">
+              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-50 font-mono mt-0.5">
                 {session.rpe} <span className="text-[10px] text-zinc-400 font-normal">/ 10</span>
               </div>
             </div>
@@ -330,12 +330,12 @@ export function SessionFeedbackCard({
       {/* Feedback del Entrenador basado en datos reales (cuando la sesión está completada o tiene telemetría) */}
       {coachFeedback.status === "completed" ? (
         <div className="space-y-2.5 w-full min-w-0">
-          <div className="bg-zinc-50 border border-zinc-200/80 rounded-xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900">
+          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl p-3.5 space-y-1">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-50">
               <UserCheck size={14} className="text-red-600 flex-shrink-0" />
               <span>{coachFeedback.overallTitle}</span>
             </div>
-            <p className="text-xs text-zinc-700 leading-relaxed break-words">
+            <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
               {coachFeedback.summaryNarrative}
             </p>
           </div>
@@ -346,12 +346,12 @@ export function SessionFeedbackCard({
               className={`rounded-xl p-3.5 space-y-1.5 min-w-0 border ${
                 coachFeedback.overdidAnalysis.triggered
                   ? coachFeedback.overdidAnalysis.severity === "high"
-                    ? "bg-red-50/70 border-red-200"
+                    ? "bg-red-50/70 dark:bg-red-950/70 border-red-200 dark:border-red-800/80"
                     : "bg-amber-50/70 border-amber-200"
-                  : "bg-zinc-50 border-zinc-200/80"
+                  : "bg-zinc-50 dark:bg-zinc-800/70 border-zinc-200/80 dark:border-zinc-800/80"
               }`}
             >
-              <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-zinc-900">
+              <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-50">
                 <div className="flex items-center gap-1.5 min-w-0">
                   {coachFeedback.overdidAnalysis.triggered ? (
                     <AlertTriangle
@@ -363,9 +363,9 @@ export function SessionFeedbackCard({
                   )}
                   <span className="truncate">{coachFeedback.overdidAnalysis.title}</span>
                 </div>
-                <span className="text-[10px] font-medium text-zinc-500 shrink-0">¿Te has pasado?</span>
+                <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 shrink-0">¿Te has pasado?</span>
               </div>
-              <p className="text-xs text-zinc-700 leading-relaxed break-words">
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
                 {coachFeedback.overdidAnalysis.detail}
               </p>
             </div>
@@ -375,10 +375,10 @@ export function SessionFeedbackCard({
               className={`rounded-xl p-3.5 space-y-1.5 min-w-0 border ${
                 coachFeedback.pushMoreAnalysis.triggered
                   ? "bg-amber-50/70 border-amber-200"
-                  : "bg-zinc-50 border-zinc-200/80"
+                  : "bg-zinc-50 dark:bg-zinc-800/70 border-zinc-200/80 dark:border-zinc-800/80"
               }`}
             >
-              <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-zinc-900">
+              <div className="flex items-center justify-between gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-50">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <Zap
                     size={13}
@@ -386,18 +386,18 @@ export function SessionFeedbackCard({
                   />
                   <span className="truncate">{coachFeedback.pushMoreAnalysis.title}</span>
                 </div>
-                <span className="text-[10px] font-medium text-zinc-500 shrink-0">¿Apretar más?</span>
+                <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 shrink-0">¿Apretar más?</span>
               </div>
-              <p className="text-xs text-zinc-700 leading-relaxed break-words">
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
                 {coachFeedback.pushMoreAnalysis.detail}
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-2 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200/70 text-[11px] text-zinc-700">
+          <div className="flex items-start gap-2 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/70 text-[11px] text-zinc-700 dark:text-zinc-300">
             <Shield size={13} className="text-red-600 shrink-0 mt-0.5" />
             <span>
-              <strong className="text-zinc-900">Próximo paso:</strong> {coachFeedback.nextStepTip}
+              <strong className="text-zinc-900 dark:text-zinc-50">Próximo paso:</strong> {coachFeedback.nextStepTip}
             </span>
           </div>
         </div>
@@ -405,25 +405,25 @@ export function SessionFeedbackCard({
         /* 2 Subtarjetas Limpias para sesión pendiente */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 w-full min-w-0">
           {/* 1. Objetivo de la Sesión (Preparador Físico) */}
-          <div className="bg-zinc-50 border border-zinc-200/80 rounded-xl p-3.5 space-y-1.5 min-w-0">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900">
+          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl p-3.5 space-y-1.5 min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-50">
               <Heart size={13} className="text-red-600 flex-shrink-0" />
               <span>Objetivo de la Sesión</span>
-              <span className="text-[10px] font-medium text-zinc-500 ml-auto">Preparador Físico</span>
+              <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 ml-auto">Preparador Físico</span>
             </div>
-            <p className="text-xs text-zinc-600 leading-relaxed break-words">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed break-words">
               {feedbackData.objective}
             </p>
           </div>
 
           {/* 2. Pauta de Ejecución y Cuidado (Fisioterapeuta + Nutricionista) */}
-          <div className="bg-zinc-50 border border-zinc-200/80 rounded-xl p-3.5 space-y-1.5 min-w-0">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900">
+          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 rounded-xl p-3.5 space-y-1.5 min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-50">
               <Shield size={13} className="text-emerald-600 flex-shrink-0" />
               <span>Pauta de Ejecución y Cuidado</span>
-              <span className="text-[10px] font-medium text-zinc-500 ml-auto">Fisio + Nutrición</span>
+              <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 ml-auto">Fisio + Nutrición</span>
             </div>
-            <p className="text-xs text-zinc-600 leading-relaxed break-words">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed break-words">
               {feedbackData.executionCare}
             </p>
           </div>

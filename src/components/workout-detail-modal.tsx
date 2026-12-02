@@ -418,14 +418,14 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
         }}
       >
         {/* Cabecera modal responsiva (PC 1 línea + botones h-9; Móvil título ancho completo + fila deslizable) */}
-        <div className="relative px-4 py-3.5 sm:px-5 sm:py-4 border-b border-zinc-200 bg-white flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0">
+        <div className="relative px-4 py-3.5 sm:px-5 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0 w-full md:w-auto pr-9 md:pr-0">
-            <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/70 text-red-600 flex items-center justify-center shrink-0">
               <IconComp size={20} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-bold text-base sm:text-xl text-zinc-900 leading-snug md:truncate">
+                <h2 className="font-bold text-base sm:text-xl text-zinc-900 dark:text-zinc-50 leading-snug md:truncate">
                   {session?.planned_code || (session?.discipline ? DISCIPLINE_LABEL[session.discipline] : "Entrenamiento")}
                 </h2>
                 <span
@@ -438,7 +438,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                   {statusInfo.label}
                 </span>
               </div>
-              <div className="text-xs text-zinc-500 flex items-center gap-1.5 mt-0.5">
+              <div className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 mt-0.5">
                 <Calendar size={12} className="shrink-0" />
                 <span className="truncate">
                   {session?.date
@@ -457,7 +457,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
 
           <button
             type="button"
-            className="md:hidden absolute top-3.5 right-3.5 h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+            className="md:hidden absolute top-3.5 right-3.5 h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900"
             aria-label="Cerrar"
             onClick={onClose}
           >
@@ -468,7 +468,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             {session && (
               <button
                 type="button"
-                className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-700 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 onClick={async () => {
                   await copyWorkoutToClipboard(session);
                   setCopiedSession(true);
@@ -495,7 +495,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
               <a
                 href={`/api/sessions/${session.id}/gpx`}
                 download
-                className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 no-underline"
+                className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-700 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 no-underline"
                 title="Descargar ruta GPX con avisos para Suunto"
               >
                 <Navigation size={13} className="text-emerald-600" />
@@ -504,7 +504,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             )}
             <button
               type="button"
-              className="h-9 px-3 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="h-9 px-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-700 dark:text-zinc-300 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               disabled={uploadingFit}
               onClick={() => modalFileInputRef.current?.click()}
               title="Cargar archivo .FIT para esta sesión"
@@ -515,7 +515,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             {onEdit && session && (
               <button
                 type="button"
-                className="h-9 px-3 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-semibold inline-flex items-center shrink-0 cursor-pointer"
+                className="h-9 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-semibold inline-flex items-center shrink-0 cursor-pointer"
                 onClick={() => {
                   onClose();
                   onEdit(session.id);
@@ -526,7 +526,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             )}
             <button
               type="button"
-              className="hidden md:inline-flex h-9 w-9 rounded-lg items-center justify-center text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 shrink-0 cursor-pointer"
+              className="hidden md:inline-flex h-9 w-9 rounded-lg items-center justify-center text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 shrink-0 cursor-pointer"
               aria-label="Cerrar"
               onClick={onClose}
             >
@@ -536,13 +536,13 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
         </div>
 
         {/* Barra de pestañas (4 pestañas limpias, sin recortes ni scrollbars visibles) */}
-        <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 sm:px-5 py-2.5 border-b border-zinc-200 bg-white shrink-0">
+        <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 sm:px-5 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0">
           <button
             type="button"
             className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "general"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("general")}
           >
@@ -554,7 +554,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "zones"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("zones")}
           >
@@ -566,7 +566,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "laps"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("laps")}
           >
@@ -578,7 +578,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
             className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               activeTab === "readiness"
                 ? "bg-red-600 text-white shadow-xs"
-                : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
+                : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
             }`}
             onClick={() => setActiveTab("readiness")}
           >
@@ -630,52 +630,52 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                       <div
                         className={`grid ${
                           hideDistance ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"
-                        } rounded-2xl border border-zinc-200 bg-zinc-50/70 overflow-hidden divide-x divide-zinc-200`}
+                        } rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/60 overflow-hidden divide-x divide-zinc-200 dark:divide-zinc-800`}
                       >
                         {!hideDistance && (
                           <div className="p-3.5">
-                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Distancia</div>
-                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Distancia</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                               {`${session.distance_km} km`}
                             </div>
                           </div>
                         )}
 
                         <div className="p-3.5">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Duración</div>
-                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Duración</div>
+                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                             {formatDurationDetailed(session.duration_min)}
                           </div>
                         </div>
 
                         {!hideDistance && (isRunning || isWalking) ? (
                           <div className="p-3.5">
-                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo Medio</div>
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Ritmo Medio</div>
                             <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
                               {formatPace(load?.avgPaceMinKm ?? fit?.avgPaceMinKm)}
                             </div>
                           </div>
                         ) : !hideDistance && isSwimming ? (
                           <div className="p-3.5">
-                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Ritmo /100m</div>
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Ritmo /100m</div>
                             <div className="text-base font-extrabold font-mono tabular-nums text-red-600 mt-0.5">
                               {deep?.swimmingMetrics?.pacePer100mFormatted || "—"}
                             </div>
                           </div>
                         ) : (
                           <div className="p-3.5">
-                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Esfuerzo</div>
-                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Esfuerzo</div>
+                            <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                               RPE {session.rpe ?? "7-8"}
                             </div>
                           </div>
                         )}
 
                         <div className="p-3.5">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                             {fit?.avgHeartRate ? "FC Media" : "Carga"}
                           </div>
-                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 mt-0.5">
+                          <div className="text-base font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                             {fit?.avgHeartRate ? `${fit.avgHeartRate} lpm` : `${load?.fosterLoad ?? 0} pts`}
                           </div>
                         </div>
@@ -686,7 +686,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                   {/* Estructura visual del Entrenamiento + Notas rápidas Fisio/Nutrición en 2 columnas en PC */}
                   {session.notes && (
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                      <div className="lg:col-span-8 p-4 rounded-2xl bg-white border border-zinc-200 min-w-0">
+                      <div className="lg:col-span-8 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 min-w-0">
                         <WorkoutStructuredNotes
                           notes={session.notes}
                           discipline={session.discipline}
@@ -706,19 +706,19 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           const strategyMatch = txt.match(/(?:clave|estrategia|fisio|t[eé]cnica)[^:\n]*:\s*([^\n]+)/i);
                           const hasFeedback = structuredFeedback?.verdict || structuredFeedback?.intensityCheck;
                           return (
-                            <div className="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200 space-y-3">
-                              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+                            <div className="p-4 rounded-2xl bg-zinc-50/80 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+                              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                                 <Brain size={13} className="text-red-600" />
                                 <span>Fisio, Nutrición &amp; Coach</span>
                               </div>
 
                               {hasFeedback && (
-                                <div className="p-3 rounded-xl bg-white border border-zinc-200 text-xs space-y-1">
-                                  <div className="font-bold text-zinc-900">
+                                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs space-y-1">
+                                  <div className="font-bold text-zinc-900 dark:text-zinc-50">
                                     {structuredFeedback?.verdict || "Feedback de la sesión"}
                                   </div>
                                   {structuredFeedback?.intensityCheck && (
-                                    <p className="text-zinc-600 leading-relaxed line-clamp-3">
+                                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
                                       {structuredFeedback.intensityCheck}
                                     </p>
                                   )}
@@ -727,33 +727,33 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
 
                               {strategyMatch && (
                                 <div className="text-xs text-zinc-700 leading-relaxed">
-                                  <strong className="text-zinc-900 block mb-0.5">Clave técnica:</strong>
+                                  <strong className="text-zinc-900 dark:text-zinc-50 block mb-0.5">Clave técnica:</strong>
                                   <span>{strategyMatch[1].trim()}</span>
                                 </div>
                               )}
 
                               {hydrationMatch && (
-                                <div className="text-xs text-zinc-700 leading-relaxed border-t border-zinc-200 pt-2.5 flex items-start gap-2">
+                                <div className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed border-t border-zinc-200 dark:border-zinc-800 pt-2.5 flex items-start gap-2">
                                   <Droplets size={14} className="text-sky-600 shrink-0 mt-0.5" />
                                   <div>
-                                    <strong className="text-zinc-900 block mb-0.5">Hidratación:</strong>
+                                    <strong className="text-zinc-900 dark:text-zinc-50 block mb-0.5">Hidratación:</strong>
                                     <span>{hydrationMatch[1].trim()}</span>
                                   </div>
                                 </div>
                               )}
 
                               {nutritionMatch && (
-                                <div className="text-xs text-zinc-700 leading-relaxed border-t border-zinc-200 pt-2.5 flex items-start gap-2">
+                                <div className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed border-t border-zinc-200 dark:border-zinc-800 pt-2.5 flex items-start gap-2">
                                   <UtensilsCrossed size={14} className="text-emerald-600 shrink-0 mt-0.5" />
                                   <div>
-                                    <strong className="text-zinc-900 block mb-0.5">Nutrición:</strong>
+                                    <strong className="text-zinc-900 dark:text-zinc-50 block mb-0.5">Nutrición:</strong>
                                     <span>{nutritionMatch[1].trim()}</span>
                                   </div>
                                 </div>
                               )}
 
                               {!hasFeedback && !strategyMatch && !hydrationMatch && !nutritionMatch && (
-                                <div className="text-xs text-zinc-600 leading-relaxed">
+                                <div className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                                   {rpeDescription(session.rpe)}. Mantén hidratación constante y registra tus sensaciones al terminar.
                                 </div>
                               )}
@@ -1168,10 +1168,10 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     <div
                       className={`p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in shadow-xs ${
                         structuredFeedback.complianceTone === "success"
-                          ? "bg-emerald-50 border-emerald-200"
+                          ? "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800/80"
                           : structuredFeedback.complianceTone === "danger"
                           ? "bg-red-50 border-red-200"
-                          : "bg-amber-50 border-amber-200"
+                          : "bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800/80"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -1190,10 +1190,10 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           <div
                             className={`text-[11px] font-bold uppercase tracking-wider ${
                               structuredFeedback.complianceTone === "success"
-                                ? "text-emerald-800"
+                                ? "text-emerald-800 dark:text-emerald-300"
                                 : structuredFeedback.complianceTone === "danger"
                                 ? "text-red-800"
-                                : "text-amber-800"
+                                : "text-amber-800 dark:text-amber-300"
                             }`}
                           >
                             Veredicto de Cumplimiento
@@ -1204,7 +1204,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 ? "text-emerald-950 font-bold"
                                 : structuredFeedback.complianceTone === "danger"
                                 ? "text-red-950 font-bold"
-                                : "text-amber-950 font-bold"
+                                : "text-amber-950 dark:text-amber-200 font-bold"
                             }`}
                           >
                             <span>{structuredFeedback.complianceVerdict}</span>
@@ -1216,7 +1216,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           structuredFeedback.complianceTone === "success"
                             ? "text-emerald-900"
                             : structuredFeedback.complianceTone === "danger"
-                            ? "text-red-900"
+                            ? "text-red-900 dark:text-red-200"
                             : "text-amber-900"
                         }`}
                       >
@@ -1228,32 +1228,32 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
 
                   {/* Feedback del Entrenador (solo cuando hay datos reales o sesión completada) */}
                   {coachFeedback && coachFeedback.status === "completed" && (
-                    <div className="p-4 rounded-2xl bg-white border border-zinc-200 animate-in space-y-3 shadow-xs">
+                    <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 animate-in space-y-3 shadow-xs">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2">
                           <Sparkles size={15} className="text-red-600" />
-                          <span className="font-bold text-xs uppercase tracking-wider text-zinc-900">
+                          <span className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
                             Feedback del Entrenador
                           </span>
                         </div>
                         <span
                           className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                             coachFeedback.overallTone === "optimal"
-                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
                               : coachFeedback.overallTone === "overreached"
-                              ? "bg-red-50 text-red-800 border border-red-200"
+                              ? "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/80"
                               : coachFeedback.overallTone === "underloaded" || coachFeedback.overallTone === "mixed"
-                              ? "bg-amber-50 text-amber-800 border border-amber-200"
-                              : "bg-zinc-100 text-zinc-700 border border-zinc-200"
+                              ? "bg-amber-50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80"
+                              : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
                           }`}
                         >
                           {coachFeedback.overallBadge}
                         </span>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1">
-                        <div className="text-xs font-bold text-zinc-900">{coachFeedback.overallTitle}</div>
-                        <p className="text-xs text-zinc-700 leading-relaxed">{coachFeedback.summaryNarrative}</p>
+                      <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-800/80 space-y-1">
+                        <div className="text-xs font-bold text-zinc-900 dark:text-zinc-50">{coachFeedback.overallTitle}</div>
+                        <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{coachFeedback.summaryNarrative}</p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1261,36 +1261,36 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                           className={`p-3 rounded-xl border space-y-1 ${
                             coachFeedback.overdidAnalysis?.triggered
                               ? coachFeedback.overdidAnalysis.severity === "high"
-                                ? "bg-red-50/70 border-red-200"
+                                ? "bg-red-50/70 dark:bg-red-950/70 border-red-200 dark:border-red-800/80"
                                 : "bg-amber-50/70 border-amber-200"
-                              : "bg-zinc-50 border-zinc-200/80"
+                              : "bg-zinc-50 dark:bg-zinc-800/70 border-zinc-200/80 dark:border-zinc-800/80"
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-1 text-xs font-bold text-zinc-900">
+                          <div className="flex items-center justify-between gap-1 text-xs font-bold text-zinc-900 dark:text-zinc-50">
                             <span>{coachFeedback.overdidAnalysis?.title}</span>
-                            <span className="text-[10px] font-medium text-zinc-500">¿Te has pasado?</span>
+                            <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">¿Te has pasado?</span>
                           </div>
-                          <p className="text-xs text-zinc-700 leading-relaxed">{coachFeedback.overdidAnalysis?.detail}</p>
+                          <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{coachFeedback.overdidAnalysis?.detail}</p>
                         </div>
 
                         <div
                           className={`p-3 rounded-xl border space-y-1 ${
                             coachFeedback.pushMoreAnalysis?.triggered
                               ? "bg-amber-50/70 border-amber-200"
-                              : "bg-zinc-50 border-zinc-200/80"
+                              : "bg-zinc-50 dark:bg-zinc-800/70 border-zinc-200/80 dark:border-zinc-800/80"
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-1 text-xs font-bold text-zinc-900">
+                          <div className="flex items-center justify-between gap-1 text-xs font-bold text-zinc-900 dark:text-zinc-50">
                             <span>{coachFeedback.pushMoreAnalysis?.title}</span>
-                            <span className="text-[10px] font-medium text-zinc-500">¿Apretar más?</span>
+                            <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">¿Apretar más?</span>
                           </div>
-                          <p className="text-xs text-zinc-700 leading-relaxed">{coachFeedback.pushMoreAnalysis?.detail}</p>
+                          <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{coachFeedback.pushMoreAnalysis?.detail}</p>
                         </div>
                       </div>
 
                       {coachFeedback.nextStepTip && (
-                        <div className="text-[11px] text-zinc-700 bg-zinc-50 border border-zinc-200/70 rounded-xl px-3 py-2">
-                          <strong className="text-zinc-900">Próximo paso:</strong> {coachFeedback.nextStepTip}
+                        <div className="text-[11px] text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/70 rounded-xl px-3 py-2">
+                          <strong className="text-zinc-900 dark:text-zinc-50">Próximo paso:</strong> {coachFeedback.nextStepTip}
                         </div>
                       )}
                     </div>
@@ -1300,50 +1300,50 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                   {(structuredFeedback?.suuntoReport?.pte != null ||
                     structuredFeedback?.suuntoReport?.epoc != null ||
                     fit?.suuntoMetrics != null) && (
-                    <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 animate-in space-y-3 shadow-xs">
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 animate-in space-y-3 shadow-xs">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Zap size={15} className="text-emerald-600" />
-                          <span className="font-bold text-xs uppercase tracking-wider text-zinc-900">
+                          <span className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
                             Suunto Analytics & Carga Fisiológica
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-zinc-700 border border-zinc-200 shadow-2xs">
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 shadow-2xs">
                           {structuredFeedback?.suuntoReport?.deviceModel || "Suunto 9 Peak Pro"}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                          <div className="text-[10px] text-zinc-500 font-medium">Peak Training Effect</div>
-                          <div className="text-base font-extrabold text-emerald-700 font-mono mt-0.5">
+                        <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Peak Training Effect</div>
+                          <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-300 font-mono mt-0.5">
                             {structuredFeedback?.suuntoReport?.pte ?? fit?.deepAnalysis?.pte ?? "—"} / 5.0
                           </div>
-                          <div className="text-[10px] text-zinc-500 truncate">Impacto aeróbico</div>
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Impacto aeróbico</div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                          <div className="text-[10px] text-zinc-500 font-medium">EPOC Máximo</div>
+                        <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">EPOC Máximo</div>
                           <div className="text-base font-extrabold text-teal-700 font-mono mt-0.5">
                             {structuredFeedback?.suuntoReport?.epoc ?? fit?.deepAnalysis?.epoc ?? "—"} ml/kg
                           </div>
-                          <div className="text-[10px] text-zinc-500 truncate">Consumo O2 post-esfuerzo</div>
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Consumo O2 post-esfuerzo</div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                          <div className="text-[10px] text-zinc-500 font-medium">Tiempo de Recuperación</div>
-                          <div className="text-base font-extrabold text-amber-700 font-mono mt-0.5">
+                        <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Tiempo de Recuperación</div>
+                          <div className="text-base font-extrabold text-amber-700 dark:text-amber-300 font-mono mt-0.5">
                             {structuredFeedback?.suuntoReport?.recoveryTimeFormatted ?? "—"}
                           </div>
-                          <div className="text-[10px] text-zinc-500 truncate">Asimilación muscular</div>
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Asimilación muscular</div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                          <div className="text-[10px] text-zinc-500 font-medium">Calidad de Respuesta</div>
+                        <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Calidad de Respuesta</div>
                           <div className="text-base font-extrabold text-indigo-700 font-mono mt-0.5">
                             {fit?.deepAnalysis?.suuntoMetrics?.feeling ? `${fit.deepAnalysis.suuntoMetrics.feeling}/5` : "Excelente"}
                           </div>
-                          <div className="text-[10px] text-zinc-500 truncate">Sensación del reloj</div>
+                          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Sensación del reloj</div>
                         </div>
                       </div>
                     </div>
@@ -1351,30 +1351,30 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
 
                   {/* Diagnóstico Técnico en Viñetas Concisas (solo cuando está completada o con .FIT) */}
                   {(session.status === "realizada" || session.status === "parcial" || isRealFit) && structuredFeedback?.technicalBullets && structuredFeedback.technicalBullets.length > 0 && (
-                    <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 animate-in space-y-3 shadow-xs">
+                    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 animate-in space-y-3 shadow-xs">
                       <div className="flex items-center gap-2">
                         <Activity size={15} className="text-red-600" />
-                        <span className="font-bold text-xs uppercase tracking-wider text-zinc-900">
+                        <span className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
                           Diagnóstico Técnico & Fisiológico
                         </span>
                       </div>
 
                       <div className="grid gap-2.5">
                         {structuredFeedback.technicalBullets.map((bullet: any, idx: number) => (
-                          <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
+                          <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
                             <div className="mt-0.5 text-emerald-600 shrink-0">
                               {bullet.icon === "heart" ? <Heart size={16} /> : bullet.icon === "zap" ? <Zap size={16} /> : <ShieldAlert size={16} />}
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-bold text-xs text-zinc-900">{bullet.title}</span>
+                                <span className="font-bold text-xs text-zinc-900 dark:text-zinc-50">{bullet.title}</span>
                                 {bullet.badge && (
-                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 font-mono">
+                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 font-mono">
                                     {bullet.badge}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs text-zinc-600 mt-1 leading-relaxed">{bullet.text}</p>
+                              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">{bullet.text}</p>
                             </div>
                           </div>
                         ))}
@@ -1524,8 +1524,8 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                     {!isEditingSensory ? (
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                          <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                            <div className="text-[10px] text-zinc-500 font-medium">Sensación Suunto</div>
+                          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Sensación Suunto</div>
                             <div className="text-sm font-bold text-indigo-700 mt-0.5">
                               {session?.feeling === 5 ? "5/5 · Excelente"
                                 : session?.feeling === 4 ? "4/5 · Bien"
@@ -1535,36 +1535,36 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 : fit?.suuntoMetrics?.feeling ? `${fit.suuntoMetrics.feeling}/5 (Reloj)`
                                 : "Sin registrar"}
                             </div>
-                            <div className="text-[10px] text-zinc-500">Valoración subjetiva</div>
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400">Valoración subjetiva</div>
                           </div>
 
-                          <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                            <div className="text-[10px] text-zinc-500 font-medium">Esfuerzo Percibido</div>
-                            <div className="text-sm font-bold text-amber-700 mt-0.5">
+                          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Esfuerzo Percibido</div>
+                            <div className="text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">
                               {session?.rpe !== null ? `RPE ${session.rpe} / 10` : "—"}
                             </div>
-                            <div className="text-[10px] text-zinc-500 truncate">{rpeDescription(session?.rpe)}</div>
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">{rpeDescription(session?.rpe)}</div>
                           </div>
 
-                          <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs col-span-2 sm:col-span-1">
-                            <div className="text-[10px] text-zinc-500 font-medium">Disparador de Adaptación</div>
-                            <div className="text-sm font-bold text-emerald-700 mt-0.5">
+                          <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs col-span-2 sm:col-span-1">
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Disparador de Adaptación</div>
+                            <div className="text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
                               {session?.feeling && session.feeling <= 2 ? "Alerta de Fatiga"
                                 : session?.rpe && session.rpe >= 8.5 ? "Carga Extrema"
                                 : session?.user_notes && /molestia|dolor|cargad/i.test(session.user_notes) ? "Molestia Detectada"
                                 : "Asimilación Correcta"}
                             </div>
-                            <div className="text-[10px] text-zinc-500">Monitoreo continuo</div>
+                            <div className="text-[10px] text-zinc-500 dark:text-zinc-400">Monitoreo continuo</div>
                           </div>
                         </div>
 
                         {session?.user_notes ? (
-                          <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 shadow-xs">
-                            <div className="text-[11px] font-semibold text-zinc-700 flex items-center gap-1.5 mb-1.5">
+                          <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                            <div className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 mb-1.5">
                               <FileText size={13} className="text-amber-600" />
                               <span>Comentarios y Sensaciones del Atleta:</span>
                             </div>
-                            <div className="text-xs text-zinc-800 whitespace-pre-wrap leading-relaxed font-medium">
+                            <div className="text-xs text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed font-medium">
                               {session.user_notes}
                             </div>
                           </div>
@@ -1578,7 +1578,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                       /* Formulario interactivo de edición rápida */
                       <div className="space-y-3.5 pt-2 animate-in">
                         <div>
-                          <label className="text-xs font-semibold text-zinc-800 block mb-1.5">
+                          <label className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block mb-1.5">
                             ¿Cómo te has sentido? (Sensación Suunto 1-5):
                           </label>
                           <div className="grid grid-cols-5 gap-1.5">
@@ -1596,7 +1596,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 className={`p-2 rounded-xl text-center border transition-all text-xs font-semibold ${
                                   editFeeling === item.val
                                     ? "bg-indigo-50 border-indigo-500 text-indigo-900 shadow-xs font-bold"
-                                    : "bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50 hover:border-zinc-300"
+                                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300"
                                 }`}
                               >
                                 <div className="text-base leading-none mb-0.5">{item.emoji}</div>
@@ -1607,9 +1607,9 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                         </div>
 
                         <div>
-                          <label className="text-xs font-semibold text-zinc-800 block mb-1.5 flex items-center justify-between">
+                          <label className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block mb-1.5 flex items-center justify-between">
                             <span>Esfuerzo Percibido (RPE Foster 1-10):</span>
-                            <span className="text-amber-700 font-bold">{editRpe ? `${editRpe} / 10` : "Sin seleccionar"}</span>
+                            <span className="text-amber-700 dark:text-amber-300 font-bold">{editRpe ? `${editRpe} / 10` : "Sin seleccionar"}</span>
                           </label>
                           <div className="grid grid-cols-10 gap-1">
                             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
@@ -1620,7 +1620,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 className={`py-1.5 rounded-lg text-center text-xs font-bold border transition-all ${
                                   editRpe === num
                                     ? "bg-amber-500 text-white border-amber-600 shadow-xs"
-                                    : "bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50"
+                                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50"
                                 }`}
                               >
                                 {num}
@@ -1630,7 +1630,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                         </div>
 
                         <div>
-                          <label className="text-xs font-semibold text-zinc-800 block mb-1.5">
+                          <label className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block mb-1.5">
                             Notas, molestias o sensaciones musculares:
                           </label>
                           <textarea
@@ -1638,12 +1638,12 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                             onChange={(e) => setEditUserNotes(e.target.value)}
                             rows={3}
                             placeholder="Ej: Piernas sueltas, ritmo cómodo... o molestia en sóleo derecho tras el km 8."
-                            className="w-full text-xs p-2.5 rounded-xl bg-white border border-zinc-300 text-zinc-900 focus:outline-none focus:border-red-500 shadow-xs"
+                            className="w-full text-xs p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-300 text-zinc-900 dark:text-zinc-50 focus:outline-none focus:border-red-500 shadow-xs"
                           />
 
                           {/* Chips rápidos de texto */}
                           <div className="flex items-center gap-1.5 flex-wrap mt-1.5">
-                            <span className="text-[10px] text-zinc-500 font-medium">Añadir rápido:</span>
+                            <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Añadir rápido:</span>
                             {["Ritmo muy cómodo", "Piernas cargadas", "Molestia en gemelo", "Buena noche", "Cansancio general"].map((tag) => (
                               <button
                                 key={tag}
@@ -1651,7 +1651,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                                 onClick={() => {
                                   setEditUserNotes((prev) => (prev ? `${prev}. ${tag}` : tag));
                                 }}
-                                className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 border border-zinc-200 transition-colors"
+                                className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 transition-colors"
                               >
                                 + {tag}
                               </button>
@@ -2898,7 +2898,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
               )}
 
               {activeTab === "zones" && !pacingAnalysis && !isRunning && !zoneDist && !hrZoneDist && (
-                <div className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 text-center text-sm text-zinc-500">
+                <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/70 text-center text-sm text-zinc-500 dark:text-zinc-400">
                   No hay datos de zonas de frecuencia cardíaca o ritmo registrados en esta sesión.
                 </div>
               )}
@@ -3264,7 +3264,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
               )}
 
               {activeTab === "laps" && laps.length === 0 && gym.length === 0 && (
-                <div className="p-6 rounded-2xl border border-zinc-200 bg-zinc-50 text-center text-sm text-zinc-500">
+                <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/70 text-center text-sm text-zinc-500 dark:text-zinc-400">
                   No hay parciales ni vueltas registradas en esta sesión.
                 </div>
               )}

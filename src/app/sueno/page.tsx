@@ -88,24 +88,24 @@ function getRecoveryVerdict(score: number, hours: number): {
   if (score >= 82 && hours >= 7.2) {
     return {
       label: "Recuperación óptima · Listo para carga alta",
-      badgeClass: "bg-emerald-50 border-emerald-200 text-emerald-800",
+      badgeClass: "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300",
     };
   }
   if (score >= 68 && hours >= 6.5) {
     return {
       label: "Recuperación sólida · Carga moderada/alta",
-      badgeClass: "bg-zinc-100 border-zinc-200 text-zinc-800",
+      badgeClass: "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200",
     };
   }
   if (score >= 52 || hours >= 5.5) {
     return {
       label: "Descanso justo · Moderar intensidad",
-      badgeClass: "bg-amber-50 border-amber-200 text-amber-800",
+      badgeClass: "bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800/80 text-amber-800 dark:text-amber-300",
     };
   }
   return {
     label: "Déficit de descanso · Priorizar descarga",
-    badgeClass: "bg-red-50 border-red-200 text-red-700",
+    badgeClass: "bg-red-50 dark:bg-red-950/70 border-red-200 dark:border-red-800/80 text-red-700",
   };
 }
 
@@ -435,7 +435,7 @@ export default function SuenoPage() {
               type="button"
               onClick={() => handleSyncCloud(false)}
               disabled={syncingCloud}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
             >
               <RefreshCw size={14} className={syncingCloud ? "animate-spin text-red-600" : ""} />
               <span>{syncingCloud ? "Sincronizando…" : "Sincronizar"}</span>
@@ -443,7 +443,7 @@ export default function SuenoPage() {
             <button
               type="button"
               onClick={() => setIsImportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
             >
               <Upload size={14} />
               <span>+ Importar CSV Zepp</span>
@@ -453,7 +453,7 @@ export default function SuenoPage() {
       />
 
       {/* 1. SELECTOR COMPACTO DE FECHA / NOCHE + ACCESO DISCRETO ZEPP EN MÓVIL */}
-      <div className="bg-white border border-zinc-200 rounded-2xl p-2.5 sm:p-3 shadow-xs flex items-center justify-between gap-2 min-w-0">
+      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2.5 sm:p-3 shadow-xs flex items-center justify-between gap-2 min-w-0">
         <div className="flex items-center gap-1 min-w-0">
           <button
             type="button"
@@ -462,14 +462,14 @@ export default function SuenoPage() {
               setSelectedDate((d) => addDays(d, -1));
             }}
             aria-label="Noche anterior"
-            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 flex items-center justify-center text-zinc-700 shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 shrink-0 cursor-pointer"
           >
             <ChevronLeft size={16} />
           </button>
 
           <div className="px-2 min-w-0 flex items-center gap-1.5">
             <Moon size={14} className="text-red-600 shrink-0" />
-            <span className="text-xs sm:text-sm font-bold text-zinc-900 truncate">
+            <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-50 truncate">
               {formatNightLabel(selectedDate, today)}
             </span>
           </div>
@@ -482,7 +482,7 @@ export default function SuenoPage() {
             }}
             disabled={selectedDate >= today}
             aria-label="Noche siguiente"
-            className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 flex items-center justify-center text-zinc-700 shrink-0 disabled:opacity-40 cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 shrink-0 disabled:opacity-40 cursor-pointer"
           >
             <ChevronRight size={16} />
           </button>
@@ -493,7 +493,7 @@ export default function SuenoPage() {
             <button
               type="button"
               onClick={() => setSelectedDate(today)}
-              className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-700 border border-zinc-200 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 cursor-pointer"
             >
               Anoche
             </button>
@@ -503,7 +503,7 @@ export default function SuenoPage() {
             onClick={() => handleSyncCloud(false)}
             disabled={syncingCloud}
             title="Sincronizar sueño con Zepp / Servidor"
-            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-200 cursor-pointer disabled:opacity-50"
+            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw size={12} className={syncingCloud ? "animate-spin text-red-600" : ""} />
             <span className="hidden xs:inline">Sync</span>
@@ -511,7 +511,7 @@ export default function SuenoPage() {
           <button
             type="button"
             onClick={() => setIsImportOpen(true)}
-            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 cursor-pointer"
+            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 cursor-pointer"
           >
             <Upload size={12} />
             <span>+ CSV Zepp</span>
@@ -520,28 +520,28 @@ export default function SuenoPage() {
       </div>
 
       {/* PANEL DE DIAGNÓSTICO Y SINCRONIZACIÓN AUTOMÁTICA ZEPP / WEARABLE */}
-      <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs space-y-3 min-w-0">
+      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs space-y-3 min-w-0">
         <div className="flex items-center justify-between gap-2.5 flex-wrap">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-600 shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 flex items-center justify-center text-red-600 shrink-0">
               <Radio size={16} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-zinc-900">
+                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
                   Sincronización Automática de Wearable (Zepp / Amazfit)
                 </span>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                     syncStatus?.lastSyncAt
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-zinc-100 text-zinc-600 border-zinc-200"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:border-emerald-800/80"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800"
                   }`}
                 >
                   {syncStatus?.lastSyncAt ? "Enlace Activo" : "Esperando Registro"}
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-500 truncate">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                 Amazfit Helio Strap / Zepp App · Conexión directa vía Webhook y ZeppBridge
               </p>
             </div>
@@ -561,40 +561,40 @@ export default function SuenoPage() {
 
         {/* Info estado de sincronización */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3 flex flex-col gap-1 min-w-0">
-            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               Última sincronización recibida
             </span>
-            <span className="text-xs font-bold text-zinc-900 truncate">
+            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50 truncate">
               {syncStatus?.lastSyncFormatted || "Sin registros automáticos aún"}
             </span>
-            <span className="text-[11px] text-zinc-600 truncate">
+            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate">
               {syncStatus?.lastSleepDate
                 ? `Última noche: ${syncStatus.lastSleepDate} (${syncStatus.lastSleepHours ?? "—"}h · Score ${syncStatus.lastSleepScore ?? "—"}/100)`
                 : "No hay registros recientes"}
             </span>
           </div>
 
-          <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3 flex flex-col gap-1 min-w-0">
-            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
+            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               Dispositivo / Zona Horaria
             </span>
-            <span className="text-xs font-bold text-zinc-900">
+            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
               Amazfit Helio Strap · Zepp
             </span>
-            <span className="text-[11px] text-emerald-700 font-medium">
+            <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
               ✓ Normalización horaria en Europe/Madrid
             </span>
           </div>
         </div>
 
         {/* URL Webhook copiable */}
-        <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 flex items-center justify-between gap-2 min-w-0">
+        <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0 flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 shrink-0">
               Webhook:
             </span>
-            <code className="text-[11px] font-mono text-zinc-800 truncate select-all">
+            <code className="text-[11px] font-mono text-zinc-800 dark:text-zinc-200 truncate select-all">
               {typeof window !== "undefined"
                 ? `${window.location.origin}/api/sync/sleep`
                 : "https://entrenoapp-blond.vercel.app/api/sync/sleep"}
@@ -603,7 +603,7 @@ export default function SuenoPage() {
           <button
             type="button"
             onClick={copyWebhookUrl}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 shrink-0 cursor-pointer transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-zinc-100 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 shrink-0 cursor-pointer transition-colors shadow-2xs"
           >
             {copiedWebhook ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
             <span>{copiedWebhook ? "Copiada" : "Copiar URL"}</span>
@@ -613,21 +613,21 @@ export default function SuenoPage() {
 
       {/* ESTADO CARGANDO */}
       {loading && logs.length === 0 ? (
-        <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs flex items-center justify-center gap-2 text-xs text-zinc-500">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-xs flex items-center justify-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <div className="spinner" />
           <span>Cargando registros de sueño…</span>
         </div>
       ) : !nightView ? (
         /* ESTADO VACÍO LIMPIO SI NO HAY DATOS PARA LA FECHA */
-        <div className="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-xs text-center flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-500">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs text-center flex flex-col items-center gap-3">
+          <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400">
             <BedDouble size={22} />
           </div>
           <div className="space-y-1 max-w-sm">
-            <h2 className="text-sm sm:text-base font-bold text-zinc-900">
+            <h2 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-50">
               Sin registro de sueño para esta fecha
             </h2>
-            <p className="text-xs text-zinc-600 leading-relaxed">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Sincroniza ZeppBridge en tu PC o importa directamente un archivo CSV/JSON exportado desde Zepp.
             </p>
           </div>
@@ -643,7 +643,7 @@ export default function SuenoPage() {
             <button
               type="button"
               onClick={openManualModal}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-200 transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
             >
               <Plus size={14} />
               <span>Registrar manual</span>
@@ -663,7 +663,7 @@ export default function SuenoPage() {
       ) : (
         <>
           {/* 2. TARJETA PRINCIPAL: RESUMEN DE LA NOCHE Y PUNTUACIÓN */}
-          <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs flex flex-col gap-3 min-w-0">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs flex flex-col gap-3 min-w-0">
             <div className="flex items-center justify-between gap-3">
               {/* Anillo de puntuación */}
               <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
@@ -689,7 +689,7 @@ export default function SuenoPage() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xl font-extrabold text-zinc-900 leading-none tabular-nums">
+                  <span className="text-xl font-extrabold text-zinc-900 dark:text-zinc-50 leading-none tabular-nums">
                     {nightView.score}
                   </span>
                   <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400 mt-0.5">
@@ -700,14 +700,14 @@ export default function SuenoPage() {
 
               {/* Dato central + horario */}
               <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Tiempo total dormido
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight tabular-nums mt-0.5">
+                <div className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight tabular-nums mt-0.5">
                   {formatHoursHM(nightView.hours)}
                 </div>
                 {(nightView.sleepStart || nightView.sleepEnd) && (
-                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 mt-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 mt-1">
                     <Clock size={12} className="text-zinc-400 shrink-0" />
                     <span className="tabular-nums">
                       {nightView.sleepStart || "—"} → {nightView.sleepEnd || "—"}
@@ -720,7 +720,7 @@ export default function SuenoPage() {
               <button
                 type="button"
                 onClick={openManualModal}
-                className="self-start px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-700 border border-zinc-200 shrink-0 cursor-pointer"
+                className="self-start px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 shrink-0 cursor-pointer"
               >
                 Editar
               </button>
@@ -738,19 +738,19 @@ export default function SuenoPage() {
           </div>
 
           {/* 3. DESGLOSE DE FASES DEL SUEÑO */}
-          <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs flex flex-col gap-3 min-w-0">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs flex flex-col gap-3 min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-wide">
+              <h2 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-50 uppercase tracking-wide">
                 Fases del Sueño
               </h2>
-              <span className="text-[11px] font-medium text-zinc-500">
+              <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                 {nightView.hasStages ? "Reparto nocturno" : "Sin desglose detallado"}
               </span>
             </div>
 
             {nightView.hasStages ? (
               <>
-                <div className="h-3.5 w-full rounded-full overflow-hidden flex bg-zinc-100">
+                <div className="h-3.5 w-full rounded-full overflow-hidden flex bg-zinc-100 dark:bg-zinc-800">
                   {nightView.deepPct > 0 && (
                     <div
                       style={{ width: `${nightView.deepPct}%`, backgroundColor: "#DC2626" }}
@@ -806,17 +806,17 @@ export default function SuenoPage() {
                   ].map((st) => (
                     <div
                       key={st.label}
-                      className="min-w-0 p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center gap-2"
+                      className="min-w-0 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 flex items-center gap-2"
                     >
                       <span
                         className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
                         style={{ backgroundColor: st.color }}
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-semibold text-zinc-500 truncate">
+                        <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">
                           {st.label}
                         </div>
-                        <div className="text-xs font-bold text-zinc-900 tabular-nums truncate">
+                        <div className="text-xs font-bold text-zinc-900 dark:text-zinc-50 tabular-nums truncate">
                           {formatDurationHM(st.min)} · {st.pct}%
                         </div>
                       </div>
@@ -825,7 +825,7 @@ export default function SuenoPage() {
                 </div>
               </>
             ) : (
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Este registro no incluye minutos por fase (Profundo/REM/Ligero). Puedes editar la noche o importar el CSV completo de Zepp.
               </p>
             )}
@@ -833,60 +833,60 @@ export default function SuenoPage() {
 
           {/* 4. BIOMETRÍA NOCTURNA (2x2 COMPACTO 390px) */}
           <div className="grid grid-cols-2 gap-2.5 min-w-0">
-            <div className="bg-white border border-zinc-200 rounded-2xl p-3.5 shadow-xs min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                 <HeartPulse size={13} className="text-red-600 shrink-0" />
                 <span className="truncate">FC en Reposo</span>
               </div>
-              <div className="text-lg font-extrabold text-zinc-900 tabular-nums mt-1">
+              <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
                 {nightView.rhr != null ? `${nightView.rhr} lpm` : "—"}
               </div>
-              <div className="text-[11px] text-zinc-500 truncate">Mínima nocturna</div>
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Mínima nocturna</div>
             </div>
 
-            <div className="bg-white border border-zinc-200 rounded-2xl p-3.5 shadow-xs min-w-0">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <Activity size={13} className="text-zinc-700 shrink-0" />
+                <Activity size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
                 <span className="truncate">HRV / VFC</span>
               </div>
-              <div className="text-lg font-extrabold text-zinc-900 tabular-nums mt-1">
+              <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
                 {nightView.hrv != null ? `${nightView.hrv} ms` : "—"}
               </div>
-              <div className="text-[11px] text-zinc-500 truncate">Sistema nervioso</div>
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Sistema nervioso</div>
             </div>
 
-            <div className="bg-white border border-zinc-200 rounded-2xl p-3.5 shadow-xs min-w-0">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <TrendingUp size={13} className="text-zinc-700 shrink-0" />
+                <TrendingUp size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
                 <span className="truncate">Regularidad</span>
               </div>
-              <div className="text-lg font-extrabold text-zinc-900 tabular-nums mt-1 truncate">
+              <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1 truncate">
                 {weeklyStats.consistencyDeltaMin != null
                   ? formatSignedMinutes(weeklyStats.consistencyDeltaMin)
                   : "—"}
               </div>
-              <div className="text-[11px] text-zinc-500 truncate">
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                 vs media 7d ({weeklyStats.avgHours ? formatHoursHM(weeklyStats.avgHours) : "—"})
               </div>
             </div>
 
-            <div className="bg-white border border-zinc-200 rounded-2xl p-3.5 shadow-xs min-w-0">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <Moon size={13} className="text-zinc-700 shrink-0" />
+                <Moon size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
                 <span className="truncate">Deuda de Sueño</span>
               </div>
               <div
                 className={`text-lg font-extrabold tabular-nums mt-1 truncate ${
                   weeklyStats.debtMinutes != null && weeklyStats.debtMinutes < -60
                     ? "text-red-600"
-                    : "text-zinc-900"
+                    : "text-zinc-900 dark:text-zinc-50"
                 }`}
               >
                 {weeklyStats.debtMinutes != null
                   ? formatSignedMinutes(weeklyStats.debtMinutes)
                   : "—"}
               </div>
-              <div className="text-[11px] text-zinc-500 truncate">Saldo 7d (obj. 8h)</div>
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Saldo 7d (obj. 8h)</div>
             </div>
           </div>
 
@@ -901,18 +901,18 @@ export default function SuenoPage() {
       )}
 
       {/* 5. TENDENCIA SEMANAL (ÚLTIMOS 7 DÍAS) */}
-      <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs min-w-0">
+      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs min-w-0">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div>
-            <h2 className="text-xs sm:text-sm font-bold text-zinc-900 uppercase tracking-wide">
+            <h2 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-50 uppercase tracking-wide">
               Tendencia Semanal (7 días)
             </h2>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
               Horas dormidas · Línea roja en objetivo 8h
             </p>
           </div>
           {weeklyStats.avgHours != null && (
-            <span className="px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 tabular-nums shrink-0">
+            <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200 tabular-nums shrink-0">
               Media: {formatHoursHM(weeklyStats.avgHours)}
             </span>
           )}
@@ -968,7 +968,7 @@ export default function SuenoPage() {
       </div>
 
       {/* 6. PIE DISCRETO DE IMPORTACIÓN / REGISTRO */}
-      <div className="flex items-center justify-between gap-2 px-1 text-xs text-zinc-500">
+      <div className="flex items-center justify-between gap-2 px-1 text-xs text-zinc-500 dark:text-zinc-400">
         <button
           type="button"
           onClick={openManualModal}
@@ -1001,7 +1001,7 @@ export default function SuenoPage() {
           <form onSubmit={handleSaveManual} className="space-y-3 pt-1">
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Fecha</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Fecha</label>
                 <Input
                   type="date"
                   value={formData.date}
@@ -1010,7 +1010,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Horas</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Horas</label>
                 <Input
                   type="number"
                   step="0.1"
@@ -1025,7 +1025,7 @@ export default function SuenoPage() {
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Acostado</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Acostado</label>
                 <Input
                   type="time"
                   value={formData.sleep_start}
@@ -1033,7 +1033,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Despertar</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Despertar</label>
                 <Input
                   type="time"
                   value={formData.sleep_end}
@@ -1044,7 +1044,7 @@ export default function SuenoPage() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Profundo (m)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Profundo (m)</label>
                 <Input
                   type="number"
                   min="0"
@@ -1053,7 +1053,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">REM (m)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">REM (m)</label>
                 <Input
                   type="number"
                   min="0"
@@ -1062,7 +1062,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Ligero (m)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Ligero (m)</label>
                 <Input
                   type="number"
                   min="0"
@@ -1071,7 +1071,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Despierto (m)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Despierto (m)</label>
                 <Input
                   type="number"
                   min="0"
@@ -1083,7 +1083,7 @@ export default function SuenoPage() {
 
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">Score</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Score</label>
                 <Input
                   type="number"
                   min="0"
@@ -1093,7 +1093,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">RHR (lpm)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">RHR (lpm)</label>
                 <Input
                   type="number"
                   value={formData.resting_hr}
@@ -1101,7 +1101,7 @@ export default function SuenoPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-zinc-600 uppercase">HRV (ms)</label>
+                <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 uppercase">HRV (ms)</label>
                 <Input
                   type="number"
                   value={formData.hrv_rmssd}
@@ -1110,7 +1110,7 @@ export default function SuenoPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-zinc-200">
+            <div className="flex justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
               <Button type="button" variant="ghost" onClick={() => setIsManualOpen(false)}>
                 Cancelar
               </Button>

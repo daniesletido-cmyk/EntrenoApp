@@ -202,7 +202,7 @@ export function SuuntoPushButton({
         <div className="inline-flex items-center gap-1.5">
           {isSynced && !isAdaptation ? (
             <>
-              <span className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1.5">
+              <span className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 inline-flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                 <span>En Suunto</span>
               </span>
@@ -212,7 +212,7 @@ export function SuuntoPushButton({
                 disabled={loading}
                 title="Reenviar entrenamiento al reloj Suunto"
                 aria-label="Reenviar a Suunto"
-                className="h-9 w-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
+                className="h-9 w-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-600 dark:text-zinc-400 inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
               >
                 {loading ? <Loader2 size={14} className="animate-spin" /> : <RotateCw size={14} />}
               </button>
@@ -319,7 +319,7 @@ export function SuuntoPushButton({
         </div>
 
         {(successMsg || isSynced) && !errorMsg && (
-          <div className="text-xs font-semibold flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+          <div className="text-xs font-semibold flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300">
             <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
             <span>{successMsg || "Enviado a Suunto · Listo en tu reloj"}</span>
           </div>
@@ -327,14 +327,14 @@ export function SuuntoPushButton({
 
         {errorMsg && (
           <div
-            className="text-xs rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-red-50 border border-red-200 text-red-700"
+            className="text-xs rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-red-700"
           >
             <div className="flex items-center gap-1.5">
               <AlertCircle size={14} className="shrink-0 text-red-600" />
               <span>{errorMsg}</span>
             </div>
             {needsReauth && (
-              <Link href="/configuracion" className="underline font-bold shrink-0 text-red-800">
+              <Link href="/configuracion" className="underline font-bold shrink-0 text-red-800 dark:text-red-300">
                 Configurar en Ajustes →
               </Link>
             )}
@@ -352,7 +352,7 @@ export function SuuntoPushButton({
           onClick={handlePush}
           disabled={loading}
           className={`btn btn-sm rounded-xl font-semibold harbiz-press transition-all ${
-            isSynced ? "btn-secondary text-emerald-700 border-emerald-300 bg-emerald-50" : "btn-suunto"
+            isSynced ? "btn-secondary text-emerald-700 dark:text-emerald-300 border-emerald-300 bg-emerald-50 dark:bg-emerald-950/70" : "btn-suunto"
           }`}
           style={{ minHeight: 44 }}
         >
@@ -402,7 +402,7 @@ export function SuuntoPushButton({
       </div>
 
       {(successMsg || isSynced) && !errorMsg && (
-        <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
+        <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
           <CheckCircle2 size={13} className="text-emerald-600" />
           <span>{successMsg || "Enviado a Suunto · Listo en tu reloj"}</span>
         </span>
@@ -410,14 +410,14 @@ export function SuuntoPushButton({
 
       {errorMsg && (
         <div
-          className="text-xs rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-red-50 border border-red-200 text-red-700"
+          className="text-xs rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-red-700"
         >
           <div className="flex items-center gap-1.5">
             <AlertCircle size={14} className="shrink-0 text-red-600" />
             <span>{errorMsg}</span>
           </div>
           {needsReauth && (
-            <Link href="/configuracion" className="underline font-bold shrink-0 text-red-800">
+            <Link href="/configuracion" className="underline font-bold shrink-0 text-red-800 dark:text-red-300">
               Configurar en Ajustes →
             </Link>
           )}

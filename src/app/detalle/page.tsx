@@ -726,14 +726,14 @@ function DetalleContent() {
 
             {/* Pestañas de Navegación del Detalle */}
             <div
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-2 border-t border-zinc-200 mt-4 bg-transparent"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-2 border-t border-zinc-200 dark:border-zinc-800 mt-4 bg-transparent"
             >
               <button
                 type="button"
                 className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === "general"
                     ? "bg-red-600 text-white shadow-xs"
-                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                 }`}
                 onClick={() => setActiveTab("general")}
               >
@@ -746,7 +746,7 @@ function DetalleContent() {
                   className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "pacing"
                       ? "bg-red-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                   }`}
                   onClick={() => setActiveTab("pacing")}
                 >
@@ -760,7 +760,7 @@ function DetalleContent() {
                   className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "zones"
                       ? "bg-red-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                   }`}
                   onClick={() => setActiveTab("zones")}
                 >
@@ -774,7 +774,7 @@ function DetalleContent() {
                   className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "charts"
                       ? "bg-red-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                   }`}
                   onClick={() => setActiveTab("charts")}
                 >
@@ -788,7 +788,7 @@ function DetalleContent() {
                   className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "laps"
                       ? "bg-red-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                   }`}
                   onClick={() => setActiveTab("laps")}
                 >
@@ -802,7 +802,7 @@ function DetalleContent() {
                   className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "gym"
                       ? "bg-red-600 text-white shadow-xs"
-                      : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                   }`}
                   onClick={() => setActiveTab("gym")}
                 >
@@ -815,7 +815,7 @@ function DetalleContent() {
                 className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === "readiness"
                     ? "bg-red-600 text-white shadow-xs"
-                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
+                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900 border border-zinc-200/60"
                 }`}
                 onClick={() => setActiveTab("readiness")}
               >
@@ -1123,10 +1123,10 @@ function DetalleContent() {
                 <div
                   className={`p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in shadow-xs ${
                     structuredFeedback.complianceTone === "success"
-                      ? "bg-emerald-50 border-emerald-200"
+                      ? "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800/80"
                       : structuredFeedback.complianceTone === "danger"
                       ? "bg-red-50 border-red-200"
-                      : "bg-amber-50 border-amber-200"
+                      : "bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800/80"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -1145,10 +1145,10 @@ function DetalleContent() {
                       <div
                         className={`text-[11px] font-bold uppercase tracking-wider ${
                           structuredFeedback.complianceTone === "success"
-                            ? "text-emerald-800"
+                            ? "text-emerald-800 dark:text-emerald-300"
                             : structuredFeedback.complianceTone === "danger"
                             ? "text-red-800"
-                            : "text-amber-800"
+                            : "text-amber-800 dark:text-amber-300"
                         }`}
                       >
                         Veredicto de Cumplimiento
@@ -1159,7 +1159,7 @@ function DetalleContent() {
                             ? "text-emerald-950 font-bold"
                             : structuredFeedback.complianceTone === "danger"
                             ? "text-red-950 font-bold"
-                            : "text-amber-950 font-bold"
+                            : "text-amber-950 dark:text-amber-200 font-bold"
                         }`}
                       >
                         <span>{structuredFeedback.complianceVerdict}</span>
@@ -1171,7 +1171,7 @@ function DetalleContent() {
                       structuredFeedback.complianceTone === "success"
                         ? "text-emerald-900"
                         : structuredFeedback.complianceTone === "danger"
-                        ? "text-red-900"
+                        ? "text-red-900 dark:text-red-200"
                         : "text-amber-900"
                     }`}
                   >
@@ -1185,50 +1185,50 @@ function DetalleContent() {
               {(structuredFeedback?.suuntoReport?.pte != null ||
                 structuredFeedback?.suuntoReport?.epoc != null ||
                 fit?.suuntoMetrics != null) && (
-                <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 animate-in space-y-3 shadow-xs">
+                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 animate-in space-y-3 shadow-xs">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Zap size={15} className="text-emerald-600" />
-                      <span className="font-bold text-xs uppercase tracking-wider text-zinc-900">
+                      <span className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
                         Suunto Analytics & Carga Fisiológica
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-zinc-700 border border-zinc-200 shadow-2xs">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 shadow-2xs">
                       {structuredFeedback?.suuntoReport?.deviceModel || "Suunto 9 Peak Pro"}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                      <div className="text-[10px] text-zinc-500 font-medium">Peak Training Effect</div>
-                      <div className="text-base font-extrabold text-emerald-700 font-mono mt-0.5">
+                    <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Peak Training Effect</div>
+                      <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-300 font-mono mt-0.5">
                         {structuredFeedback?.suuntoReport?.pte ?? fit?.deepAnalysis?.pte ?? "—"} / 5.0
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">Impacto aeróbico</div>
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Impacto aeróbico</div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                      <div className="text-[10px] text-zinc-500 font-medium">EPOC Máximo</div>
+                    <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">EPOC Máximo</div>
                       <div className="text-base font-extrabold text-teal-700 font-mono mt-0.5">
                         {structuredFeedback?.suuntoReport?.epoc ?? fit?.deepAnalysis?.epoc ?? "—"} ml/kg
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">Consumo O2 post-esfuerzo</div>
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Consumo O2 post-esfuerzo</div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                      <div className="text-[10px] text-zinc-500 font-medium">Tiempo de Recuperación</div>
-                      <div className="text-base font-extrabold text-amber-700 font-mono mt-0.5">
+                    <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Tiempo de Recuperación</div>
+                      <div className="text-base font-extrabold text-amber-700 dark:text-amber-300 font-mono mt-0.5">
                         {structuredFeedback?.suuntoReport?.recoveryTimeFormatted ?? "—"}
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">Asimilación muscular</div>
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Asimilación muscular</div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
-                      <div className="text-[10px] text-zinc-500 font-medium">Calidad de Respuesta</div>
+                    <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Calidad de Respuesta</div>
                       <div className="text-base font-extrabold text-indigo-700 font-mono mt-0.5">
                         {fit?.deepAnalysis?.suuntoMetrics?.feeling ? `${fit.deepAnalysis.suuntoMetrics.feeling}/5` : "Excelente"}
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">Sensación del reloj</div>
+                      <div className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">Sensación del reloj</div>
                     </div>
                   </div>
                 </div>
@@ -1236,30 +1236,30 @@ function DetalleContent() {
 
               {/* Diagnóstico Técnico en Viñetas Concisas */}
               {structuredFeedback?.technicalBullets && structuredFeedback.technicalBullets.length > 0 && (
-                <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 animate-in space-y-3 shadow-xs">
+                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 animate-in space-y-3 shadow-xs">
                   <div className="flex items-center gap-2">
                     <Activity size={15} className="text-red-600" />
-                    <span className="font-bold text-xs uppercase tracking-wider text-zinc-900">
+                    <span className="font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-zinc-50">
                       Diagnóstico Técnico & Fisiológico
                     </span>
                   </div>
 
                   <div className="grid gap-2.5">
                     {structuredFeedback.technicalBullets.map((bullet: any, idx: number) => (
-                      <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-zinc-200 shadow-xs">
+                      <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
                         <div className="mt-0.5 text-emerald-600 shrink-0">
                           {bullet.icon === "heart" ? <Heart size={16} /> : bullet.icon === "zap" ? <Zap size={16} /> : <ShieldAlert size={16} />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-bold text-xs text-zinc-900">{bullet.title}</span>
+                            <span className="font-bold text-xs text-zinc-900 dark:text-zinc-50">{bullet.title}</span>
                             {bullet.badge && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 font-mono">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 font-mono">
                                 {bullet.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-zinc-600 mt-1 leading-relaxed">{bullet.text}</p>
+                          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">{bullet.text}</p>
                         </div>
                       </div>
                     ))}
