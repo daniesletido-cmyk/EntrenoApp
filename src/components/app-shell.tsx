@@ -9,6 +9,7 @@ import {
   CalendarRange,
   TrendingUp,
   SlidersHorizontal,
+  Moon,
   RefreshCw,
   PanelLeftClose,
   PanelLeftOpen,
@@ -49,7 +50,13 @@ const MAIN_NAV: NavItemDef[] = [
     label: "Estado",
     mobileLabel: "Estado",
     icon: TrendingUp,
-    aliases: ["/", "/sueno", "/informe-semanal", "/objetivos"],
+    aliases: ["/", "/informe-semanal", "/objetivos"],
+  },
+  {
+    href: "/sueno",
+    label: "Sueño",
+    mobileLabel: "Sueño",
+    icon: Moon,
   },
   {
     href: "/configuracion",

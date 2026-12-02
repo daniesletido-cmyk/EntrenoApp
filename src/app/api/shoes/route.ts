@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listShoes, getPrimaryShoe, createShoe } from "@/lib/repo/shoes";
-import { flushDbPersistence } from "@/lib/db";
+import { flushDbPersistence, refreshDbFromBlobIfNewer } from "@/lib/db";
 
-export async function GET() {
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
   try {
-    const shoes = listShoes();
+    await refreshDbFromBlobIfNewer();
+    const includeRetired = req.nextUrl.searchParams.get("include_retired") === "1";
+    const shoes = listShoes(includeRetired);
     const primaryShoe = getPrimaryShoe();
     return NextResponse.json({
       success: true,
@@ -22,6 +26,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    await refreshDbFromBlobIfNewer();
     const body = await req.json();
     const { name, brand, model, initial_km, max_km, is_primary, notes } = body;
 

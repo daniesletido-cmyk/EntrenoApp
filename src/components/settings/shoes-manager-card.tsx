@@ -48,6 +48,7 @@ export function ShoesManagerCard() {
   const [initialKm, setInitialKm] = useState("0");
   const [maxKm, setMaxKm] = useState("700");
   const [isPrimary, setIsPrimary] = useState(false);
+  const [isActive, setIsActive] = useState(true);
   const [notes, setNotes] = useState("");
 
   const [confirmDelete, setConfirmDelete] = useState<{
@@ -59,7 +60,7 @@ export function ShoesManagerCard() {
   const loadShoes = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/shoes");
+      const res = await fetch("/api/shoes?include_retired=1", { cache: "no-store" });
       const data = await res.json().catch(() => ({ success: false }));
       if (data.success && Array.isArray(data.shoes)) {
         setShoes(data.shoes);
@@ -83,6 +84,7 @@ export function ShoesManagerCard() {
     setInitialKm("0");
     setMaxKm("700");
     setIsPrimary(shoes.length === 0);
+    setIsActive(true);
     setNotes("");
     setModalOpen(true);
   };
@@ -95,6 +97,7 @@ export function ShoesManagerCard() {
     setInitialKm(String(shoe.initial_km));
     setMaxKm(String(shoe.max_km));
     setIsPrimary(shoe.is_primary === 1);
+    setIsActive(shoe.is_active !== 0);
     setNotes(shoe.notes || "");
     setModalOpen(true);
   };
@@ -118,6 +121,7 @@ export function ShoesManagerCard() {
         initial_km: parseFloat(initialKm) || 0,
         max_km: parseFloat(maxKm) || 700,
         is_primary: isPrimary,
+        is_active: isActive,
         notes: notes.trim() || null,
       };
 
@@ -250,19 +254,22 @@ export function ShoesManagerCard() {
       ) : (
         <div className="grid gap-3 min-w-0">
           {(Array.isArray(shoes) ? shoes : []).map((shoe) => {
-            const wearPct = Number(shoe?.wear_percentage ?? shoe?.wear_pct ?? 0);
-            const totalKm = Number(shoe?.total_km ?? 0);
-            const maxKm = Number(shoe?.max_km ?? 700);
-            const initialKmVal = Number(shoe?.initial_km ?? 0);
-            const isAlert = wearPct >= 90;
-            const isExceeded = totalKm >= maxKm;
+            const wearPct = Number(shoe?.wear_percentage ?? shoe?.wear_pct ?? 0) || 0;
+            const totalKm = Number(shoe?.total_km ?? 0) || 0;
+            const maxKm = Number(shoe?.max_km ?? 700) || 700;
+            const initialKmVal = Number(shoe?.initial_km ?? 0) || 0;
+            const isNearLimit = wearPct > 80 && wearPct < 100;
+            const isExceeded = wearPct >= 100 || totalKm >= maxKm;
+            const isRetired = shoe.is_active === 0;
             const progressClamped = Math.min(Math.max(wearPct, 0), 100);
 
             return (
               <div
                 key={shoe.id}
                 className={`p-3.5 rounded-xl border transition-all ${
-                  shoe.is_primary === 1
+                  isRetired
+                    ? "border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 opacity-75"
+                    : shoe.is_primary === 1
                     ? "border-red-300 dark:border-red-900/60 bg-red-50/20 dark:bg-red-950/10 shadow-sm"
                     : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
                 }`}
@@ -274,13 +281,18 @@ export function ShoesManagerCard() {
                       <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 truncate">
                         {shoe.name}
                       </span>
-                      {shoe.is_primary === 1 && (
+                      {isRetired && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                          Retirada
+                        </span>
+                      )}
+                      {!isRetired && shoe.is_primary === 1 && (
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-600 text-white shadow-xs">
                           <Star size={10} className="fill-white" />
                           Principal
                         </span>
                       )}
-                      {isAlert && (
+                      {(isExceeded || isNearLimit) && (
                         <span
                           className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                             isExceeded
@@ -353,22 +365,26 @@ export function ShoesManagerCard() {
                   </span>
                   <span
                     className={`font-bold ${
-                      isAlert
+                      isExceeded
                         ? "text-red-600 dark:text-red-400"
+                        : isNearLimit
+                        ? "text-amber-600 dark:text-amber-400"
                         : "text-zinc-700 dark:text-zinc-300"
                     }`}
                   >
-                    {wearPct.toFixed(0)}% desgastadas
+                    {wearPct.toFixed(0)}%
                   </span>
                 </div>
 
-                {/* Progress Bar (Red / Gray) */}
+                {/* Progress Bar */}
                 <div className="w-full h-2.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden relative">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
-                      isAlert
-                        ? "bg-red-600 shadow-sm shadow-red-500/50"
-                        : "bg-red-500"
+                      isExceeded
+                        ? "bg-red-600"
+                        : isNearLimit
+                        ? "bg-amber-500"
+                        : "bg-emerald-500"
                     }`}
                     style={{ width: `${progressClamped}%` }}
                   />
@@ -499,6 +515,38 @@ export function ShoesManagerCard() {
                   Establecer como par principal para nuevas carreras
                 </span>
               </label>
+
+              {editingShoe && (
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                    Estado del calzado
+                  </span>
+                  <div className="inline-flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setIsActive(true)}
+                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-white dark:bg-zinc-900 text-emerald-700 dark:text-emerald-300 shadow-2xs"
+                          : "text-zinc-500"
+                      }`}
+                    >
+                      Activa
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsActive(false)}
+                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                        !isActive
+                          ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs"
+                          : "text-zinc-500"
+                      }`}
+                    >
+                      Retirada
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
                 <Button

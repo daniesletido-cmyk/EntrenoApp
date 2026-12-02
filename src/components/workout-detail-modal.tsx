@@ -170,6 +170,12 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           ...prev,
           session: { ...(prev?.session || {}), shoe_id: newShoeId },
         }));
+        const refreshed = await fetch(`/api/sessions/${sessionId}`, { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null);
+        if (refreshed?.session) {
+          setData(refreshed);
+        }
       }
     } catch (err) {
       console.error("Error al actualizar zapatilla de la sesión:", err);
@@ -760,6 +766,42 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
                             </div>
                           );
                         })()}
+
+                        {/* Selector de Zapatilla utilizada en sesiones de Carrera */}
+                        {isRunning && (
+                          <div className="p-4 rounded-2xl bg-zinc-50/80 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                                <Footprints size={13} className="text-red-600" />
+                                <span>Zapatilla utilizada</span>
+                              </span>
+                              {data?.assignedShoe && (
+                                <span className="text-[11px] font-mono font-semibold text-zinc-600 dark:text-zinc-300">
+                                  {Number(data.assignedShoe.total_km ?? 0).toFixed(1)} / {data.assignedShoe.max_km ?? 700} km
+                                </span>
+                              )}
+                            </div>
+                            <select
+                              value={session.shoe_id ?? data?.assignedShoe?.id ?? ""}
+                              disabled={changingShoe || !Array.isArray(data?.shoes) || data.shoes.length === 0}
+                              onChange={(e) => {
+                                const val = e.target.value ? Number(e.target.value) : null;
+                                handleChangeShoe(val);
+                              }}
+                              className="w-full h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-red-500"
+                            >
+                              {!Array.isArray(data?.shoes) || data.shoes.length === 0 ? (
+                                <option value="">Sin zapatillas en Ajustes</option>
+                              ) : (
+                                data.shoes.map((sh: any) => (
+                                  <option key={sh.id} value={sh.id}>
+                                    {sh.name} ({Number(sh.total_km ?? 0).toFixed(1)} km)
+                                  </option>
+                                ))
+                              )}
+                            </select>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}

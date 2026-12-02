@@ -5,13 +5,14 @@ import {
   setPrimaryShoe,
   deleteShoe,
 } from "@/lib/repo/shoes";
-import { flushDbPersistence } from "@/lib/db";
+import { flushDbPersistence, refreshDbFromBlobIfNewer } from "@/lib/db";
 
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    await refreshDbFromBlobIfNewer();
     const { id } = await params;
     const shoeId = parseInt(id, 10);
     if (isNaN(shoeId)) {
@@ -44,6 +45,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    await refreshDbFromBlobIfNewer();
     const { id } = await params;
     const shoeId = parseInt(id, 10);
     if (isNaN(shoeId)) {
@@ -55,7 +57,7 @@ export async function PATCH(
 
     const body = await req.json();
 
-    if (body.action === "set_primary" || body.is_primary === true) {
+    if (body.action === "set_primary") {
       const updated = setPrimaryShoe(shoeId);
       if (!updated) {
         return NextResponse.json(
@@ -101,6 +103,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    await refreshDbFromBlobIfNewer();
     const { id } = await params;
     const shoeId = parseInt(id, 10);
     if (isNaN(shoeId)) {

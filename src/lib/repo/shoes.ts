@@ -74,32 +74,34 @@ export function calculateShoeMileage(shoe: {
       `SELECT COALESCE(SUM(distance_km), 0) as km
        FROM sessions
        WHERE discipline = 'carrera'
-         AND (status = 'realizada' OR fit_data IS NOT NULL)
+         AND (status IN ('realizada', 'parcial') OR fit_data IS NOT NULL)
          AND (shoe_id = ? OR (shoe_id IS NULL AND ? = 1))`
     )
     .get(shoe.id, shoe.is_primary ? 1 : 0);
 
-  const assignedKm = row?.km ?? 0;
-  const total_km = Math.round((shoe.initial_km + assignedKm) * 10) / 10;
-  const max_km = shoe.max_km || 700;
+  const assignedKm = Number(row?.km ?? 0) || 0;
+  const initialKm = Number(shoe.initial_km ?? 0) || 0;
+  const total_km = Math.round((initialKm + assignedKm) * 10) / 10;
+  const max_km = Number(shoe.max_km ?? 700) || 700;
   const wear_pct = Math.round((total_km / max_km) * 100);
 
   return {
     total_km,
     wear_pct,
-    is_near_limit: wear_pct >= 75 && wear_pct < 90,
-    is_limit_reached: wear_pct >= 90,
+    is_near_limit: wear_pct > 80 && wear_pct < 100,
+    is_limit_reached: wear_pct >= 100,
   };
 }
 
 /**
- * Lista todos los pares de zapatillas activos con sus métricas actualizadas de desgaste.
+ * Lista todos los pares de zapatillas (activos o incluyendo retiradas) con sus métricas actualizadas de desgaste.
  */
-export function listShoes(): ShoeRow[] {
+export function listShoes(includeRetired = false): ShoeRow[] {
   const db = getDb();
-  const rows = db
-    .prepare<ShoeRow>("SELECT * FROM shoes WHERE is_active = 1 ORDER BY is_primary DESC, id ASC")
-    .all();
+  const sql = includeRetired
+    ? "SELECT * FROM shoes ORDER BY is_active DESC, is_primary DESC, id ASC"
+    : "SELECT * FROM shoes WHERE is_active = 1 ORDER BY is_primary DESC, id ASC";
+  const rows = db.prepare<ShoeRow>(sql).all();
 
   return rows.map((s) => {
     const calc = calculateShoeMileage(s);

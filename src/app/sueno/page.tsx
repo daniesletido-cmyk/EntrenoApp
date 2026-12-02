@@ -81,31 +81,29 @@ function formatNightLabel(isoDate: string, today: string): string {
   }
 }
 
-function getRecoveryVerdict(score: number, hours: number): {
+function getRecoveryVerdict(score: number): {
   label: string;
+  ringColor: string;
   badgeClass: string;
 } {
-  if (score >= 82 && hours >= 7.2) {
+  if (score >= 67) {
     return {
-      label: "Recuperación óptima · Listo para carga alta",
-      badgeClass: "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300",
+      label: "Sueño óptimo · Descanso reparador completo",
+      ringColor: "#10B981",
+      badgeClass: "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80",
     };
   }
-  if (score >= 68 && hours >= 6.5) {
+  if (score >= 34) {
     return {
-      label: "Recuperación sólida · Carga moderada/alta",
-      badgeClass: "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200",
-    };
-  }
-  if (score >= 52 || hours >= 5.5) {
-    return {
-      label: "Descanso justo · Moderar intensidad",
-      badgeClass: "bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800/80 text-amber-800 dark:text-amber-300",
+      label: "Sueño aceptable · Margen de mejora en duración o fases",
+      ringColor: "#F59E0B",
+      badgeClass: "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80",
     };
   }
   return {
-    label: "Déficit de descanso · Priorizar descarga",
-    badgeClass: "bg-red-50 dark:bg-red-950/70 border-red-200 dark:border-red-800/80 text-red-700",
+    label: "Déficit de sueño · Prioriza descanso hoy",
+    ringColor: "#DC2626",
+    badgeClass: "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80",
   };
 }
 
@@ -113,6 +111,7 @@ export default function SuenoPage() {
   const toast = useToast();
   const today = todayISO();
   const [selectedDate, setSelectedDate] = useState<string>(today);
+  const [trendDays, setTrendDays] = useState<7 | 14>(7);
   const [logs, setLogs] = useState<SleepRow[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -274,7 +273,7 @@ export default function SuenoPage() {
     return valid.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   }, [logs]);
 
-  // Métricas calculadas de la noche seleccionada (solo cuando existen datos reales)
+  // Métricas calculadas de la noche seleccionada (100% determinista)
   const nightView = useMemo(() => {
     if (!currentLog) return null;
     const hours = Number(currentLog.hours ?? 0);
@@ -289,9 +288,35 @@ export default function SuenoPage() {
     const baseTotal = stageSum > 0 ? stageSum : totalMin || 1;
     const pct = (val: number) => Math.round((val / baseTotal) * 100);
 
-    const score =
-      currentLog.score ??
-      Math.max(30, Math.min(100, Math.round((hours / SLEEP_TARGET_HOURS) * 85 + (currentLog.quality ?? 3) * 3)));
+    // Cálculo determinista: 50% Duración (vs 7.75h) + 30% Fases reparadoras (Profundo+REM) + 20% Regularidad/Sin despertares
+    const durScore = Math.min(100, Math.max(10, Math.round((hours / 7.75) * 100)));
+    const phasesScore = hasStages
+      ? Math.min(100, Math.max(15, Math.round(((deep + rem) / Math.max(1, totalMin) / 0.40) * 100)))
+      : null;
+    const regScore =
+      currentLog.efficiency != null
+        ? Math.min(100, Math.max(20, Math.round(currentLog.efficiency)))
+        : awake <= 10
+        ? 96
+        : Math.max(30, Math.round(100 - (awake - 10) * 2));
+
+    const parts: { s: number; w: number }[] = [
+      { s: durScore, w: 0.50 },
+      { s: regScore, w: 0.20 },
+    ];
+    if (phasesScore !== null) parts.push({ s: phasesScore, w: 0.30 });
+    const wSum = parts.reduce((a, p) => a + p.w, 0);
+    const computedScore = Math.max(
+      0,
+      Math.min(100, Math.round(parts.reduce((a, p) => a + p.s * p.w, 0) / wSum))
+    );
+    const score = currentLog.score != null && !hasStages ? currentLog.score : computedScore;
+
+    // Media base personal (últimos 14 días) para HRV, RHR y Frec. Respiratoria
+    const hrvPool = logs.map((l) => l.hrv_rmssd).filter((v): v is number => v != null && Number.isFinite(v));
+    const rhrPool = logs.map((l) => l.resting_hr).filter((v): v is number => v != null && Number.isFinite(v));
+    const respPool = logs.map((l) => l.respiratory_rate).filter((v): v is number => v != null && Number.isFinite(v));
+    const avgOf = (arr: number[]) => (arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
 
     return {
       hours,
@@ -307,17 +332,21 @@ export default function SuenoPage() {
       lightPct: pct(light),
       awakePct: pct(awake),
       rhr: currentLog.resting_hr ?? null,
+      rhrBase: avgOf(rhrPool) != null ? Math.round(avgOf(rhrPool)!) : null,
       hrv: currentLog.hrv_rmssd ?? null,
+      hrvBase: avgOf(hrvPool) != null ? Math.round(avgOf(hrvPool)!) : null,
+      respRate: currentLog.respiratory_rate ?? null,
+      respBase: avgOf(respPool) != null ? Number(avgOf(respPool)!.toFixed(1)) : null,
       sleepStart: currentLog.sleep_start || null,
       sleepEnd: currentLog.sleep_end || null,
-      verdict: getRecoveryVerdict(score, hours),
+      verdict: getRecoveryVerdict(score),
     };
-  }, [currentLog]);
+  }, [currentLog, logs]);
 
-  // Comparativa 7d y deuda de sueño acumulada (últimos 7 días hasta selectedDate)
+  // Comparativa 7d / 14d y deuda de sueño acumulada hasta selectedDate
   const weeklyStats = useMemo(() => {
     const days: Array<{ date: string; dayLabel: string; hours: number; isSelected: boolean }> = [];
-    for (let i = 6; i >= 0; i--) {
+    for (let i = trendDays - 1; i >= 0; i--) {
       const d = addDays(selectedDate, -i);
       const found = logs.find((l) => l.date === d);
       const [yy, mm, dd] = d.split("-").map(Number);
@@ -356,7 +385,7 @@ export default function SuenoPage() {
       debtMinutes,
       consistencyDeltaMin,
     };
-  }, [logs, selectedDate, nightView]);
+  }, [logs, selectedDate, nightView, trendDays]);
 
   const openManualModal = () => {
     setFormData({
@@ -673,7 +702,7 @@ export default function SuenoPage() {
                     cy="40"
                     r={radius}
                     fill="none"
-                    stroke="#F4F4F5"
+                    className="stroke-zinc-200 dark:stroke-zinc-800"
                     strokeWidth="8"
                   />
                   <circle
@@ -681,7 +710,7 @@ export default function SuenoPage() {
                     cy="40"
                     r={radius}
                     fill="none"
-                    stroke={nightView.score >= 70 ? "#18181B" : "#DC2626"}
+                    stroke={nightView.verdict.ringColor}
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
@@ -689,11 +718,11 @@ export default function SuenoPage() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xl font-extrabold text-zinc-900 dark:text-zinc-50 leading-none tabular-nums">
-                    {nightView.score}
+                  <span className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 leading-none tabular-nums">
+                    {nightView.score}%
                   </span>
-                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400 mt-0.5">
-                    Score
+                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    Sueño
                   </span>
                 </div>
               </div>
@@ -831,8 +860,21 @@ export default function SuenoPage() {
             )}
           </div>
 
-          {/* 4. BIOMETRÍA NOCTURNA (2x2 COMPACTO 390px) */}
-          <div className="grid grid-cols-2 gap-2.5 min-w-0">
+          {/* 4. BIOMETRÍA NOCTURNA ASOCIADA (3 TARJETAS KPI COMPACTAS) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 min-w-0">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                <Activity size={13} className="text-red-600 shrink-0" />
+                <span className="truncate">HRV Nocturna</span>
+              </div>
+              <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
+                {nightView.hrv != null ? `${nightView.hrv} ms` : "—"}
+              </div>
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                {nightView.hrvBase != null ? `Base: ${nightView.hrvBase} ms` : "Sistema nervioso"}
+              </div>
+            </div>
+
             <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                 <HeartPulse size={13} className="text-red-600 shrink-0" />
@@ -841,52 +883,22 @@ export default function SuenoPage() {
               <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
                 {nightView.rhr != null ? `${nightView.rhr} lpm` : "—"}
               </div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Mínima nocturna</div>
+              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                {nightView.rhrBase != null ? `Base: ${nightView.rhrBase} lpm` : "Mínima nocturna"}
+              </div>
             </div>
 
             <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <Activity size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
-                <span className="truncate">HRV / VFC</span>
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                <TrendingUp size={13} className="text-red-600 shrink-0" />
+                <span className="truncate">Frec. Respiratoria</span>
               </div>
               <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1">
-                {nightView.hrv != null ? `${nightView.hrv} ms` : "—"}
-              </div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Sistema nervioso</div>
-            </div>
-
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <TrendingUp size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
-                <span className="truncate">Regularidad</span>
-              </div>
-              <div className="text-lg font-extrabold text-zinc-900 dark:text-zinc-50 tabular-nums mt-1 truncate">
-                {weeklyStats.consistencyDeltaMin != null
-                  ? formatSignedMinutes(weeklyStats.consistencyDeltaMin)
-                  : "—"}
+                {nightView.respRate != null ? `${nightView.respRate} rpm` : "—"}
               </div>
               <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                vs media 7d ({weeklyStats.avgHours ? formatHoursHM(weeklyStats.avgHours) : "—"})
+                {nightView.respBase != null ? `Base: ${nightView.respBase} rpm` : "Estabilidad nocturna"}
               </div>
-            </div>
-
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-xs min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500">
-                <Moon size={13} className="text-zinc-700 dark:text-zinc-300 shrink-0" />
-                <span className="truncate">Deuda de Sueño</span>
-              </div>
-              <div
-                className={`text-lg font-extrabold tabular-nums mt-1 truncate ${
-                  weeklyStats.debtMinutes != null && weeklyStats.debtMinutes < -60
-                    ? "text-red-600"
-                    : "text-zinc-900 dark:text-zinc-50"
-                }`}
-              >
-                {weeklyStats.debtMinutes != null
-                  ? formatSignedMinutes(weeklyStats.debtMinutes)
-                  : "—"}
-              </div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Saldo 7d (obj. 8h)</div>
             </div>
           </div>
 
@@ -900,38 +912,64 @@ export default function SuenoPage() {
         </>
       )}
 
-      {/* 5. TENDENCIA SEMANAL (ÚLTIMOS 7 DÍAS) */}
+      {/* 5. TENDENCIA (7 / 14 DÍAS) */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs min-w-0">
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <div>
             <h2 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-50 uppercase tracking-wide">
-              Tendencia Semanal (7 días)
+              Tendencia ({trendDays} días)
             </h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
               Horas dormidas · Línea roja en objetivo 8h
             </p>
           </div>
-          {weeklyStats.avgHours != null && (
-            <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200 tabular-nums shrink-0">
-              Media: {formatHoursHM(weeklyStats.avgHours)}
-            </span>
-          )}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="inline-flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5 border border-zinc-200 dark:border-zinc-700 text-[11px] font-bold">
+              <button
+                type="button"
+                onClick={() => setTrendDays(7)}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  trendDays === 7
+                    ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 shadow-2xs"
+                    : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                7d
+              </button>
+              <button
+                type="button"
+                onClick={() => setTrendDays(14)}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  trendDays === 14
+                    ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 shadow-2xs"
+                    : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                14d
+              </button>
+            </div>
+            {weeklyStats.avgHours != null && (
+              <span className="px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200 tabular-nums shrink-0">
+                Media: {formatHoursHM(weeklyStats.avgHours)}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="w-full h-44 min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weeklyStats.days} margin={{ top: 8, right: 6, left: -24, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#71717A" strokeOpacity={0.22} />
               <XAxis
                 dataKey="dayLabel"
-                tick={{ fill: "#71717A", fontSize: 11, fontWeight: 600 }}
+                tick={{ fill: "#A1A1AA", fontSize: 11, fontWeight: 600 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 10]}
                 ticks={[0, 4, 8, 10]}
-                tick={{ fill: "#71717A", fontSize: 10 }}
+                tick={{ fill: "#A1A1AA", fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
               />
