@@ -19,6 +19,7 @@ import {
   RefreshCw,
   CalendarRange,
   Sparkles,
+  UploadCloud,
 } from "lucide-react";
 import { ReadinessCard, type ReadinessRecentSession } from "@/components/dashboard/readiness-card";
 import { FallbackManualModal } from "@/components/suunto/fallback-manual-modal";
@@ -698,36 +699,54 @@ export default function HoyPage() {
                   />
                 )}
 
-                {/* Botón de Enviar a Suunto + Acciones mínimas */}
-                <div className="space-y-2.5 pt-2 border-t border-zinc-200">
+                {/* Barra inferior compacta de acciones en 1 fila */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-200/80">
                   <SuuntoPushButton
                     sessionId={s.id}
-                    discipline={s.discipline}
+                    discipline={displaySession.discipline}
                     status={s.status}
                     sessionDate={s.date}
-                    sessionCode={s.planned_code}
+                    sessionCode={displaySession.planned_code}
                     initialSync={suuntoSyncMap[s.id] ?? null}
-                    primaryMode
-                    showFitDownload={false}
+                    pillMode={true}
+                    isAdaptation={Boolean(isViewingAdaptation || modInfo?.isModified)}
+                    overrideSession={
+                      isViewingAdaptation
+                        ? {
+                            planned_code: displaySession.planned_code,
+                            notes: displaySession.notes,
+                            distance_km: displaySession.distance_km,
+                            duration_min: displaySession.duration_min,
+                            discipline: displaySession.discipline,
+                          }
+                        : undefined
+                    }
                   />
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
                     <Link
                       href="/registro"
-                      className="btn btn-secondary flex items-center justify-center gap-1.5 rounded-xl font-semibold text-xs harbiz-press no-underline"
-                      style={{ minHeight: 42 }}
+                      className="bg-red-600 text-white hover:bg-red-700 h-9 px-4 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 no-underline transition-colors"
                     >
-                      {isCompleted ? <CheckCircle2 size={14} style={{ color: "var(--color-success)" }} /> : <Zap size={14} style={{ color: "var(--color-brand)" }} />}
+                      {isCompleted ? <CheckCircle2 size={14} /> : <Zap size={14} />}
                       <span>{isCompleted ? "Ver registro" : "Registrar"}</span>
                     </Link>
                     <button
                       type="button"
-                      className="btn btn-secondary flex items-center justify-center gap-1.5 rounded-xl font-semibold text-xs harbiz-press cursor-pointer"
-                      style={{ minHeight: 42 }}
+                      className="bg-zinc-100 text-zinc-800 hover:bg-zinc-200 h-9 px-3.5 text-xs font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                       onClick={() => setSubstituteModalSession(s)}
                     >
                       <Footprints size={14} className="text-amber-600" />
                       <span>Cambiar</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setImportModalOpen(true)}
+                      className="h-9 w-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 inline-flex items-center justify-center transition-colors cursor-pointer"
+                      title="Subir .FIT o .CSV manualmente"
+                      aria-label="Subir .FIT"
+                    >
+                      <UploadCloud size={15} />
                     </button>
                   </div>
                 </div>
@@ -736,18 +755,6 @@ export default function HoyPage() {
           })}
         </div>
       )}
-
-      {/* Acceso discreto de Rescate Manual (Fallback) */}
-      <div className="flex justify-end pt-1">
-        <button
-          type="button"
-          onClick={() => setImportModalOpen(true)}
-          className="text-xs hover:underline cursor-pointer px-2 py-2"
-          style={{ color: "var(--color-text-muted)", minHeight: 44 }}
-        >
-          ¿Fallo de sincronización? Carga manual (.FIT / .CSV)
-        </button>
-      </div>
 
       <FallbackManualModal
         open={importModalOpen}

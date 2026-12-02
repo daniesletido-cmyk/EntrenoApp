@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Watch, CheckCircle2, AlertCircle, Loader2, Download, Navigation } from "lucide-react";
+import { Watch, CheckCircle2, AlertCircle, Loader2, Download, Navigation, RotateCw } from "lucide-react";
 
 export interface SuuntoSyncInfo {
   session_id?: number;
@@ -23,6 +23,15 @@ interface SuuntoPushButtonProps {
   initialSync?: SuuntoSyncInfo | null;
   compact?: boolean;
   primaryMode?: boolean;
+  pillMode?: boolean;
+  isAdaptation?: boolean;
+  overrideSession?: {
+    planned_code?: string | null;
+    notes?: string | null;
+    distance_km?: number | null;
+    duration_min?: number | null;
+    discipline?: string;
+  };
   showFitDownload?: boolean;
   onSynced?: (result: { externalId?: string | null; stepsCount: number; message: string }) => void;
 }
@@ -35,6 +44,9 @@ export function SuuntoPushButton({
   initialSync = null,
   compact = false,
   primaryMode = false,
+  pillMode = false,
+  isAdaptation = false,
+  overrideSession,
   showFitDownload = false,
   onSynced,
 }: SuuntoPushButtonProps) {
@@ -61,8 +73,16 @@ export function SuuntoPushButton({
     setNeedsReauth(false);
 
     try {
+      const hasOverride = Boolean(isAdaptation || overrideSession);
       const res = await fetch(`/api/sessions/${sessionId}/push-suunto`, {
         method: "POST",
+        headers: hasOverride ? { "Content-Type": "application/json" } : undefined,
+        body: hasOverride
+          ? JSON.stringify({
+              isAdaptation,
+              overrideSession,
+            })
+          : undefined,
       });
       const data = await res.json();
 
@@ -168,6 +188,69 @@ export function SuuntoPushButton({
             {needsReauth && (
               <Link href="/configuracion" className="underline font-bold">
                 Configurar en Ajustes →
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (pillMode) {
+    return (
+      <div className="inline-flex flex-col gap-1" onClick={(e) => e.stopPropagation()}>
+        <div className="inline-flex items-center gap-1.5">
+          {isSynced && !isAdaptation ? (
+            <>
+              <span className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                <span>En Suunto</span>
+              </span>
+              <button
+                type="button"
+                onClick={handlePush}
+                disabled={loading}
+                title="Reenviar entrenamiento al reloj Suunto"
+                aria-label="Reenviar a Suunto"
+                className="h-9 w-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {loading ? <Loader2 size={14} className="animate-spin" /> : <RotateCw size={14} />}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={handlePush}
+              disabled={loading}
+              className={`h-9 px-3.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
+                isAdaptation
+                  ? "bg-zinc-900 hover:bg-zinc-800 text-white"
+                  : "bg-zinc-900 hover:bg-zinc-800 text-white"
+              }`}
+              title={
+                isAdaptation
+                  ? "Enviar la sesión adaptada al reloj Suunto con etiqueta [ADAPTACIÓN]"
+                  : "Enviar entrenamiento al reloj Suunto"
+              }
+            >
+              {loading ? <Loader2 size={14} className="animate-spin" /> : <Watch size={14} />}
+              <span>
+                {loading
+                  ? "Enviando..."
+                  : isAdaptation
+                  ? "Enviar Adaptación a Suunto"
+                  : "Enviar a Suunto"}
+              </span>
+            </button>
+          )}
+        </div>
+        {errorMsg && (
+          <div className="text-[11px] text-red-600 font-medium flex items-center gap-1">
+            <AlertCircle size={12} className="shrink-0" />
+            <span>{errorMsg}</span>
+            {needsReauth && (
+              <Link href="/configuracion" className="underline font-bold ml-1">
+                Ajustes
               </Link>
             )}
           </div>

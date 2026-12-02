@@ -397,11 +397,43 @@ async function pushViaIntervalsSuuntoBridge(s: SessionRow): Promise<SuuntoPushRe
  * Usa Suunto Cloud OAuth directo (con auto-refresh) si está conectado,
  * o el puente Suunto ↔ Intervals.icu ya activo.
  */
-export async function pushSessionToSuunto(sessionId: number): Promise<SuuntoPushResult> {
-  const s = getSessionById(sessionId);
-  if (!s) {
+export interface SuuntoPushOverride {
+  planned_code?: string | null;
+  notes?: string | null;
+  distance_km?: number | null;
+  duration_min?: number | null;
+  discipline?: string;
+  isAdaptation?: boolean;
+}
+
+export async function pushSessionToSuunto(
+  sessionId: number,
+  override?: SuuntoPushOverride
+): Promise<SuuntoPushResult> {
+  const rawSession = getSessionById(sessionId);
+  if (!rawSession) {
     throw new Error("Sesión no encontrada.");
   }
+
+  const s: SessionRow = {
+    ...rawSession,
+    ...(override?.discipline ? { discipline: override.discipline as SessionRow["discipline"] } : {}),
+    ...(override?.planned_code !== undefined ? { planned_code: override.planned_code } : {}),
+    ...(override?.notes !== undefined ? { notes: override.notes } : {}),
+    ...(override?.distance_km !== undefined ? { distance_km: override.distance_km } : {}),
+    ...(override?.duration_min !== undefined ? { duration_min: override.duration_min } : {}),
+  };
+
+  const isAdapted = Boolean(
+    override?.isAdaptation ||
+      (s.notes && (s.notes.includes("[Ajuste inteligente]") || s.notes.includes("[ADAPTACIÓN]"))) ||
+      (s.planned_code && s.planned_code.includes("[ADAPTACIÓN]"))
+  );
+
+  if (isAdapted && !(s.planned_code || "").startsWith("[ADAPTACIÓN]")) {
+    s.planned_code = `[ADAPTACIÓN] ${s.planned_code || s.discipline}`;
+  }
+
   if (s.discipline === "descanso") {
     throw new Error("Los días de descanso no se envían como entrenamiento al reloj.");
   }
