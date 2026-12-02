@@ -1,6 +1,7 @@
 import { listSessionsBetween, SessionRow } from "@/lib/repo/sessions";
 import { listSleepBetween, SleepRow } from "@/lib/repo/sleep";
 import { addDays, weekStartOf } from "@/lib/dates";
+import { getDb } from "@/lib/db";
 
 export interface ReadinessFactor {
   id: "sleep" | "acute_fatigue" | "weekly_load";
@@ -73,6 +74,10 @@ export interface DailyReadiness {
     respRate?: number | null;
     respBaseline?: number | null;
     lastSyncDate?: string | null;
+    morningBaseScore?: number;
+    trainingStrainPct?: number;
+    fatiguePenaltyPct?: number;
+    strainBreakdown?: { label: string; pct: number }[];
     todayTrained?: boolean;
     todayLoad?: number;
     yesterdayTrained: boolean;
@@ -672,12 +677,104 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
   weightedComponents.push({ score: acuteScore, weight: 0.10 });
 
   const totalWeight = weightedComponents.reduce((acc, c) => acc + c.weight, 0);
-  const rawScore =
+  const rawMorningScore =
     totalWeight > 0
       ? weightedComponents.reduce((acc, c) => acc + c.score * c.weight, 0) / totalWeight
-      : Math.round(sleepScoreVal * 0.45 + fatigueScoreVal * 0.35 + weeklyScoreVal * 0.20);
+      : Math.round(sleepScoreVal * 0.45 + weeklyScoreVal * 0.55);
 
-  const overallScore = Math.max(0, Math.min(100, Math.round(rawScore)));
+  const computedMorningBase = Math.max(0, Math.min(100, Math.round(rawMorningScore)));
+  const sleepSyncStamp = lastNightSleep
+    ? `${lastNightSleep.date}:${lastNightSleep.updated_at || lastNightSleep.hours || ""}:${lastNightSleep.hrv_rmssd ?? ""}:${lastNightSleep.resting_hr ?? ""}`
+    : "none";
+
+  // Capa 1: Base Matutina persistida en daily_recovery (fija si no hay nuevos datos nocturnos)
+  let morningBaseScore = computedMorningBase;
+  try {
+    const db = getDb();
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS daily_recovery (
+        user_id TEXT NOT NULL DEFAULT 'default_user',
+        date TEXT NOT NULL,
+        morning_base_score INTEGER NOT NULL,
+        sleep_sync_at TEXT,
+        training_strain_pct INTEGER NOT NULL DEFAULT 0,
+        fatigue_penalty_pct INTEGER NOT NULL DEFAULT 0,
+        current_score INTEGER NOT NULL,
+        strain_breakdown TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (user_id, date)
+      )
+    `);
+    const existing = db
+      .prepare<{ morning_base_score: number; sleep_sync_at: string | null }>(
+        "SELECT morning_base_score, sleep_sync_at FROM daily_recovery WHERE user_id = 'default_user' AND date = ?"
+      )
+      .get(targetDate);
+    if (existing && existing.sleep_sync_at === sleepSyncStamp) {
+      morningBaseScore = existing.morning_base_score;
+    }
+  } catch {}
+
+  // Capa 2: Desgaste real durante el día por entrenamientos completados/sincronizados hoy
+  const strainBreakdown: { label: string; pct: number }[] = [];
+  let trainingStrainPct = 0;
+  for (const s of todayCompletedSessions) {
+    if (s.discipline === "descanso") continue;
+    const loadVal = sessionLoad(s) || ((s.distance_km ?? 0) > 0 ? (s.distance_km ?? 0) * 32 : (s.duration_min ?? 40) * 5);
+    let pctDrop = 6;
+    if (loadVal >= 450) pctDrop = Math.min(18, Math.round(loadVal / 36));
+    else if (loadVal >= 250) pctDrop = Math.min(11, Math.round(loadVal / 40));
+    else pctDrop = Math.max(4, Math.round(loadVal / 42));
+
+    const label = s.planned_code || (s.distance_km ? `${s.discipline} ${s.distance_km} km` : s.discipline);
+    strainBreakdown.push({ label, pct: -pctDrop });
+    trainingStrainPct += pctDrop;
+  }
+  trainingStrainPct = Math.min(25, trainingStrainPct);
+
+  // Fatiga acumulada determinista si encadena 3+ días seguidos con carga >= 220 sin descarga
+  let consecutiveHardDays = 0;
+  for (let dOff = 1; dOff <= 4; dOff++) {
+    const dStr = addDays(targetDate, -dOff);
+    const dayLoad = pastAndTodaySessions
+      .filter((s) => s.date === dStr && (s.status === "realizada" || s.status === "parcial"))
+      .reduce((sum, s) => sum + sessionLoad(s), 0);
+    if (dayLoad >= 220) consecutiveHardDays++;
+    else break;
+  }
+  const fatiguePenaltyPct = consecutiveHardDays >= 3 ? 4 : 0;
+
+  const overallScore = Math.max(
+    0,
+    Math.min(100, morningBaseScore - trainingStrainPct - fatiguePenaltyPct)
+  );
+
+  // Persistir en daily_recovery
+  try {
+    const db = getDb();
+    db.prepare(
+      `INSERT INTO daily_recovery (
+        user_id, date, morning_base_score, sleep_sync_at, training_strain_pct, fatigue_penalty_pct, current_score, strain_breakdown, updated_at
+      ) VALUES ('default_user', ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(user_id, date) DO UPDATE SET
+        morning_base_score = excluded.morning_base_score,
+        sleep_sync_at = excluded.sleep_sync_at,
+        training_strain_pct = excluded.training_strain_pct,
+        fatigue_penalty_pct = excluded.fatigue_penalty_pct,
+        current_score = excluded.current_score,
+        strain_breakdown = excluded.strain_breakdown,
+        updated_at = excluded.updated_at`
+    ).run(
+      targetDate,
+      morningBaseScore,
+      sleepSyncStamp,
+      trainingStrainPct,
+      fatiguePenaltyPct,
+      overallScore,
+      JSON.stringify(strainBreakdown),
+      new Date().toISOString()
+    );
+  } catch {}
 
   let level: DailyReadiness["level"] = "bueno";
   let levelLabel = "Bueno";
@@ -896,6 +993,10 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
       respRate: latestResp,
       respBaseline: baselineResp ? Number(baselineResp.toFixed(1)) : null,
       lastSyncDate,
+      morningBaseScore,
+      trainingStrainPct,
+      fatiguePenaltyPct,
+      strainBreakdown,
       todayTrained,
       todayLoad: loadTodayCompleted,
       yesterdayTrained,

@@ -155,6 +155,12 @@ export default function HoyPage() {
 
     try {
       const t = Date.now();
+      if (isManual) {
+        await Promise.all([
+          fetch(`/api/sync/intervals?days=3&t=${t}`, { cache: "no-store" }).catch(() => null),
+          fetch(`/api/sync/sleep?t=${t}`, { cache: "no-store" }).catch(() => null),
+        ]);
+      }
       const [weekSessionsRes, sleepRes, readinessRes, summaryRes, recRes, adaptiveRes] = await Promise.all([
         fetch(`/api/sessions?week=${currentWeekStart}&t=${t}`, { cache: "no-store" })
           .then((r) => r.json())
@@ -344,14 +350,20 @@ export default function HoyPage() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Link href="/progreso" className="no-underline harbiz-press" title="Ver Recuperación en Estado">
-            <RecoveryRing score={readiness?.score ?? 80} variant="compact" />
-          </Link>
+          <RecoveryRing
+            score={readiness?.score ?? null}
+            morningBaseScore={(readiness as any)?.stats?.morningBaseScore ?? null}
+            trainingStrainPct={(readiness as any)?.stats?.trainingStrainPct ?? 0}
+            fatiguePenaltyPct={(readiness as any)?.stats?.fatiguePenaltyPct ?? 0}
+            strainBreakdown={(readiness as any)?.stats?.strainBreakdown ?? []}
+            lastSyncDate={(readiness as any)?.stats?.lastSyncDate ?? null}
+            variant="compact"
+          />
           <button
             type="button"
             onClick={() => load(true)}
             disabled={refreshing}
-            className="btn btn-ghost btn-icon harbiz-press hidden sm:inline-flex"
+            className="btn btn-ghost btn-icon harbiz-press"
             aria-label="Actualizar"
           >
             <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />

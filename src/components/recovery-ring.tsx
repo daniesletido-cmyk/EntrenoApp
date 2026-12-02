@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { HelpCircle, X, HeartPulse, Activity, Moon, Thermometer } from "lucide-react";
 
 export interface RecoveryRingProps {
@@ -11,6 +12,11 @@ export interface RecoveryRingProps {
   sleepScore?: number | null;
   respRate?: number | null;
   tempDeltaC?: number | null;
+  morningBaseScore?: number | null;
+  trainingStrainPct?: number | null;
+  fatiguePenaltyPct?: number | null;
+  strainBreakdown?: { label: string; pct: number }[];
+  lastSyncDate?: string | null;
   variant?: "compact" | "full";
 }
 
@@ -60,11 +66,19 @@ export function RecoveryRing({
   sleepScore = null,
   respRate = null,
   tempDeltaC = null,
+  morningBaseScore = null,
+  trainingStrainPct = 0,
+  fatiguePenaltyPct = 0,
+  strainBreakdown = [],
+  lastSyncDate = null,
   variant = "compact",
 }: RecoveryRingProps) {
   const [infoOpen, setInfoOpen] = useState(false);
   const resolvedScore = typeof score === "number" && Number.isFinite(score) ? score : 80;
   const meta = getRecoveryZone(resolvedScore);
+  const baseVal = morningBaseScore ?? resolvedScore;
+  const strainVal = trainingStrainPct ?? 0;
+  const fatigueVal = fatiguePenaltyPct ?? 0;
 
   if (variant === "compact") {
     const r = 16;
@@ -72,34 +86,109 @@ export function RecoveryRing({
     const offset = c - (meta.score / 100) * c;
 
     return (
-      <div
-        className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full border ${meta.badgeClass}`}
-        title={meta.shortLabel}
-      >
-        <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
-          <svg className="w-7 h-7 -rotate-90" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r={r} stroke={meta.trackColor} strokeWidth="4" fill="none" />
-            <circle
-              cx="20"
-              cy="20"
-              r={r}
-              stroke={meta.ringColor}
-              strokeWidth="4"
-              fill="none"
-              strokeDasharray={c}
-              strokeDashoffset={offset}
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="absolute text-[9px] font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-            {meta.score}
-          </span>
-        </div>
-        <div className="flex flex-col leading-none pr-0.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">Recuperación</span>
-          <span className="text-xs font-extrabold font-mono tabular-nums">{meta.score}%</span>
-        </div>
-      </div>
+      <>
+        <button
+          type="button"
+          onClick={() => setInfoOpen(true)}
+          className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full border cursor-pointer transition-opacity hover:opacity-90 ${meta.badgeClass}`}
+          title="Ver desglose de Recuperación"
+        >
+          <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
+            <svg className="w-7 h-7 -rotate-90" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r={r} stroke={meta.trackColor} strokeWidth="4" fill="none" />
+              <circle
+                cx="20"
+                cy="20"
+                r={r}
+                stroke={meta.ringColor}
+                strokeWidth="4"
+                fill="none"
+                strokeDasharray={c}
+                strokeDashoffset={offset}
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="absolute text-[9px] font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+              {meta.score}
+            </span>
+          </div>
+          <div className="flex flex-col leading-none pr-0.5 text-left">
+            <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">Recuperación</span>
+            <span className="text-xs font-extrabold font-mono tabular-nums">{meta.score}%</span>
+          </div>
+        </button>
+
+        {infoOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setInfoOpen(false);
+            }}
+          >
+            <div className="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 space-y-3.5 shadow-xl text-left">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
+                  Desglose de Recuperación ({meta.score}%)
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setInfoOpen(false)}
+                  className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                  aria-label="Cerrar"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-zinc-50/70 dark:bg-zinc-800/60 text-xs">
+                <div className="px-3.5 py-2.5 flex items-center justify-between">
+                  <span className="text-zinc-600 dark:text-zinc-400">Base matutina (Sueño + HRV)</span>
+                  <span className="font-mono font-bold text-zinc-900 dark:text-zinc-50">{baseVal}%</span>
+                </div>
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <span className="text-zinc-600 dark:text-zinc-400">
+                    Desgaste por entrenos hoy
+                    {strainBreakdown.length > 0 && (
+                      <span className="block text-[11px] text-zinc-500 dark:text-zinc-400">
+                        {strainBreakdown.map((b) => `${b.pct}% por ${b.label}`).join(", ")}
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-mono font-bold text-red-600 dark:text-red-400 shrink-0">
+                    {strainVal > 0 ? `-${strainVal}%` : "0%"}
+                  </span>
+                </div>
+                {fatigueVal > 0 && (
+                  <div className="px-3.5 py-2.5 flex items-center justify-between">
+                    <span className="text-zinc-600 dark:text-zinc-400">Fatiga acumulada (3+ días)</span>
+                    <span className="font-mono font-bold text-amber-600 dark:text-amber-400">-{fatigueVal}%</span>
+                  </div>
+                )}
+                <div className="px-3.5 py-2.5 flex items-center justify-between bg-white dark:bg-zinc-900">
+                  <span className="font-bold text-zinc-900 dark:text-zinc-50">Recuperación actual</span>
+                  <span className={`font-mono font-extrabold ${meta.textClass}`}>{meta.score}%</span>
+                </div>
+              </div>
+
+              {lastSyncDate && (
+                <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                  Última lectura nocturna: {lastSyncDate}
+                </div>
+              )}
+
+              <Link
+                href="/progreso"
+                onClick={() => setInfoOpen(false)}
+                className="w-full h-9 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-semibold inline-flex items-center justify-center no-underline"
+              >
+                Ver análisis completo en Estado
+              </Link>
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 
@@ -222,6 +311,26 @@ export function RecoveryRing({
                 </div>
               </div>
             </div>
+
+            {morningBaseScore != null && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 pt-1">
+                <span>
+                  Base matutina: <strong className="text-zinc-900 dark:text-zinc-100">{baseVal}%</strong>
+                </span>
+                <span>
+                  Desgaste hoy:{" "}
+                  <strong className={strainVal > 0 ? "text-red-600 dark:text-red-400" : "text-zinc-900 dark:text-zinc-100"}>
+                    {strainVal > 0 ? `-${strainVal}%` : "0%"}
+                  </strong>
+                  {strainBreakdown.length > 0 && ` (${strainBreakdown.map((b) => `${b.pct}% ${b.label}`).join(", ")})`}
+                </span>
+                {fatigueVal > 0 && (
+                  <span>
+                    Fatiga acumulada: <strong className="text-amber-600 dark:text-amber-400">-{fatigueVal}%</strong>
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -265,6 +374,26 @@ export function RecoveryRing({
                 <div className="mt-0.5">Recuperando · Prioriza descanso, movilidad o sesión muy suave.</div>
               </div>
             </div>
+
+            {morningBaseScore != null && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 pt-1">
+                <span>
+                  Base matutina: <strong className="text-zinc-900 dark:text-zinc-100">{baseVal}%</strong>
+                </span>
+                <span>
+                  Desgaste hoy:{" "}
+                  <strong className={strainVal > 0 ? "text-red-600 dark:text-red-400" : "text-zinc-900 dark:text-zinc-100"}>
+                    {strainVal > 0 ? `-${strainVal}%` : "0%"}
+                  </strong>
+                  {strainBreakdown.length > 0 && ` (${strainBreakdown.map((b) => `${b.pct}% ${b.label}`).join(", ")})`}
+                </span>
+                {fatigueVal > 0 && (
+                  <span>
+                    Fatiga acumulada: <strong className="text-amber-600 dark:text-amber-400">-{fatigueVal}%</strong>
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

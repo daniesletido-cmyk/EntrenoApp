@@ -393,6 +393,11 @@ export default function ProgresoPage() {
           sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
           sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
           respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
+          morningBaseScore={(readinessToday?.stats as any)?.morningBaseScore ?? null}
+          trainingStrainPct={(readinessToday?.stats as any)?.trainingStrainPct ?? 0}
+          fatiguePenaltyPct={(readinessToday?.stats as any)?.fatiguePenaltyPct ?? 0}
+          strainBreakdown={(readinessToday?.stats as any)?.strainBreakdown ?? []}
+          lastSyncDate={readinessToday?.stats?.lastSyncDate ?? null}
         />
         {readinessToday?.stats?.lastSyncDate && (
           <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
