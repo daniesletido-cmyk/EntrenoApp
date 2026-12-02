@@ -50,6 +50,8 @@ import { SessionFeedbackCard } from "@/components/session-feedback-card";
 import { SuuntoPushButton, type SuuntoSyncInfo } from "@/components/suunto-push-button";
 import { WorkoutDetailModal } from "@/components/workout-detail-modal";
 import { WorkoutStructuredNotes } from "@/components/workout-structured-notes";
+import { CrossfitAnalyzerModal } from "@/components/crossfit/crossfit-analyzer-modal";
+import { RaceStrategyModal } from "@/components/competition/race-strategy-modal";
 import type { SessionRow } from "@/lib/repo/sessions";
 import { reconcileSessions, saveLocalSession, saveLocalSessions } from "@/lib/client-persistence";
 
@@ -90,6 +92,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default function PlanSemanalPage() {
   const [weekStart, setWeekStart] = useState(weekStartOf(todayISO()));
+  const [activeTab, setActiveTab] = useState<"semana" | "crossfit" | "competicion">("semana");
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [form, setForm] = useState<Record<string, { discipline: string; planned_code: string; is_long_run: boolean; notes: string }>>({});
   const [savingDate, setSavingDate] = useState<string | null>(null);
@@ -494,23 +497,71 @@ export default function PlanSemanalPage() {
         </div>
       )}
 
-      {/* Conmutador de Vistas: Plan Semanal vs Calendario Mes */}
-      <div className="flex items-center gap-1.5 p-1 bg-surface-raised rounded-xl border border-border/70 w-fit mb-4">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-white shadow-xs">
-          <CalendarRange size={14} />
-          <span>Vista Semanal</span>
-        </span>
-        <Link
-          href="/calendario"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-foreground hover:bg-surface transition-all"
+      {/* 3 Pestañas limpias del Plan: Semana | Escáner CrossFit | Competición */}
+      <div className="grid grid-cols-3 gap-1.5 p-1 bg-zinc-100 rounded-xl border border-zinc-200 mb-4 w-full max-w-md">
+        <button
+          type="button"
+          onClick={() => setActiveTab("semana")}
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+            activeTab === "semana"
+              ? "bg-white text-zinc-900 border border-zinc-200"
+              : "text-zinc-600 hover:text-zinc-900"
+          }`}
         >
-          <Calendar size={14} />
-          <span>Vista Mensual</span>
-        </Link>
+          Semana
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("crossfit")}
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+            activeTab === "crossfit"
+              ? "bg-white text-zinc-900 border border-zinc-200"
+              : "text-zinc-600 hover:text-zinc-900"
+          }`}
+        >
+          Escáner CrossFit
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("competicion")}
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+            activeTab === "competicion"
+              ? "bg-white text-zinc-900 border border-zinc-200"
+              : "text-zinc-600 hover:text-zinc-900"
+          }`}
+        >
+          Competición
+        </button>
       </div>
 
-      <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
-      <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
+      {activeTab === "crossfit" && (
+        <div className="mb-6">
+          <CrossfitAnalyzerModal
+            isOpen={true}
+            onClose={() => setActiveTab("semana")}
+            onAddedToCalendar={() => {
+              load(true);
+              setActiveTab("semana");
+            }}
+            inline={true}
+          />
+        </div>
+      )}
+
+      {activeTab === "competicion" && (
+        <div className="mb-6 flex justify-center sm:justify-start">
+          <RaceStrategyModal
+            isOpen={true}
+            onClose={() => setActiveTab("semana")}
+            inline={true}
+          />
+        </div>
+      )}
+
+      {activeTab === "semana" && (
+        <>
+          <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
+          <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
 
       {importPreview && (
         <div className="surface animate-in w-full overflow-hidden" style={{ padding: "var(--space-3) var(--space-4)", marginBottom: "var(--space-4)", borderColor: "var(--color-brand)" }}>
@@ -1128,6 +1179,8 @@ export default function PlanSemanalPage() {
           </div>
         );
       })()}
+        </>
+      )}
 
       <ConfirmDialog
         open={sessionToDelete !== null}

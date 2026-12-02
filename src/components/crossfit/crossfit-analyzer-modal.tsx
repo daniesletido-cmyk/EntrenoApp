@@ -28,12 +28,14 @@ interface CrossfitAnalyzerModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAddedToCalendar?: () => void;
+  inline?: boolean;
 }
 
 export function CrossfitAnalyzerModal({
   isOpen,
   onClose,
   onAddedToCalendar,
+  inline = false,
 }: CrossfitAnalyzerModalProps) {
   const [analyzing, setAnalyzing] = useState(false);
   const [analysis, setAnalysis] = useState<CrossfitWeekAnalysisResult | null>(null);
@@ -118,38 +120,39 @@ export function CrossfitAnalyzerModal({
     }
   };
 
-  if (!isOpen) return null;
+  if (!inline && !isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+  const content = (
+      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden" : "w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"}>
         {/* Cabecera */}
         <div className="px-4 sm:px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/50 dark:bg-zinc-900/50 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-sm shadow-red-500/20 shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
               <Flame size={20} />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-2">
-                <span>Analizar Semana CrossFit</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/40">
+                <span>Escáner Semanal CrossFit</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
                   Visión IA
                 </span>
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
-                Criterio Preparador Físico + Fisioterapeuta · Evaluación 19:00h
+                Traducción en kg, músculos trabajados y recomendación de días
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            aria-label="Cerrar modal"
-          >
-            <X size={20} />
-          </button>
+          {!inline && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              aria-label="Cerrar modal"
+            >
+              <X size={20} />
+            </button>
+          )}
         </div>
 
         {/* Cuerpo */}
@@ -400,6 +403,13 @@ export function CrossfitAnalyzerModal({
           )}
         </div>
       </div>
+  );
+
+  if (inline) return content;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
+      {content}
     </div>
   );
 }

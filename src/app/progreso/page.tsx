@@ -33,6 +33,8 @@ import {
   Sparkles,
   AlertTriangle,
   Target,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Input } from "@/components/ui/field";
@@ -177,6 +179,8 @@ export default function ProgresoPage() {
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
   const [sleepLogs, setSleepLogs] = useState<SleepLog[]>([]);
   const [gymPRs, setGymPRs] = useState<GymPR[]>([]);
+  const [readinessToday, setReadinessToday] = useState<{ score: number; verdict?: { title?: string; description?: string } } | null>(null);
+  const [showDetailedHistory, setShowDetailedHistory] = useState(false);
   const [activeTab, setActiveTab] = useState<"todos" | "maraton" | "entrenos" | "fuerza" | "sueno" | "peso">("todos");
   const [weightForm, setWeightForm] = useState({ date: "", weight_kg: "" });
   const [saving, setSaving] = useState(false);
@@ -231,6 +235,13 @@ export default function ProgresoPage() {
     fetch(`/api/sleep?from=${addDays(today, -30)}&to=${today}`)
       .then((r) => r.json())
       .then((d) => setSleepLogs(d.logs ?? []))
+      .catch(() => {});
+
+    fetch(`/api/readiness?date=${today}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.readiness) setReadinessToday(d.readiness);
+      })
       .catch(() => {});
 
     fetch("/api/gym/logs?prs=true")
@@ -338,49 +349,104 @@ export default function ProgresoPage() {
 
   const currentWeek = weeks[weeks.length - 1];
   const currentAcwr = currentWeek?.acwr ? Number(currentWeek.acwr.toFixed(2)) : null;
+  const latestSleep = sleepLogs.length > 0 ? [...sleepLogs].sort((a, b) => b.date.localeCompare(a.date))[0] : null;
+  const latestMeasurement = measurements.length > 0 ? [...measurements].sort((a, b) => b.date.localeCompare(a.date))[0] : null;
 
   return (
-    <div>
+    <div className="space-y-5">
       <PageHeader
-        title="Progreso & Rendimiento"
-        description="Tendencias analíticas, evolución de carga (ACWR), descanso y objetivos a largo plazo."
+        title="Estado"
+        description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
       />
 
-      {/* Conmutador de Vistas: Progreso vs Objetivos */}
-      <div className="flex items-center gap-1.5 p-1 bg-surface-raised rounded-xl border border-border/70 w-fit mb-4">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-white shadow-xs">
-          <TrendingUp size={14} />
-          <span>Métricas & Cargas</span>
-        </span>
-        <Link
-          href="/objetivos"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-foreground hover:bg-surface transition-all"
+      {/* BLOQUE 1: RECUPERACIÓN HOY (Readiness, Sueño Zepp, Último Peso S200) */}
+      <section className="surface p-4 sm:p-5 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+            1. Recuperación Hoy
+          </h2>
+          {readinessToday && (
+            <span
+              className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                readinessToday.score >= 75
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : readinessToday.score >= 55
+                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                  : "bg-red-50 text-red-800 border border-red-200"
+              }`}
+            >
+              {readinessToday.score >= 75 ? "Listo para entrenar" : readinessToday.score >= 55 ? "Carga controlada" : "Prioriza descarga"}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-50/70 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
+          {/* Readiness */}
+          <div className="p-4">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Readiness</div>
+            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
+              {readinessToday ? `${Math.round(readinessToday.score)}%` : "—"}
+            </div>
+            <div className="text-xs text-zinc-600 mt-0.5 truncate">
+              {currentAcwr !== null ? `ACWR ${currentAcwr}` : "Estado general diario"}
+            </div>
+          </div>
+
+          {/* Sueño Zepp */}
+          <div className="p-4">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Sueño (Zepp)</div>
+            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
+              {latestSleep?.hours != null ? `${latestSleep.hours.toFixed(1)} h` : avgSleepHours ? `${avgSleepHours} h` : "—"}
+            </div>
+            <div className="text-xs text-zinc-600 mt-0.5 truncate">
+              {latestSleep?.score != null ? `Score ${latestSleep.score}/100` : avgSleepScore ? `Media ${avgSleepScore}/100` : "Última noche"}
+            </div>
+          </div>
+
+          {/* Último Peso Xiaomi S200 / Apple Salud */}
+          <div className="p-4">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Último Peso (S200)</div>
+            <div className="text-2xl font-extrabold font-mono tabular-nums text-zinc-900 mt-1">
+              {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
+            </div>
+            <div className="text-xs text-zinc-600 mt-0.5 truncate">
+              {latestMeasurement?.body_fat_pct != null
+                ? `${latestMeasurement.body_fat_pct.toFixed(1)}% grasa · ${latestMeasurement.date}`
+                : latestMeasurement?.date || "Báscula Xiaomi S200"}
+            </div>
+          </div>
+        </div>
+
+        {readinessToday?.verdict?.description && (
+          <p className="text-xs text-zinc-700 leading-relaxed">
+            <strong className="text-zinc-900">Criterio:</strong> {readinessToday.verdict.description}
+          </p>
+        )}
+      </section>
+
+      {/* BLOQUE 2: EVOLUCIÓN Y MACROCICLO */}
+      <section className="space-y-4">
+        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">
+          2. Evolución y Macrociclo
+        </div>
+        <MarathonProjectionCard />
+        <AerobicEfficiencyCard />
+      </section>
+
+      {/* ACORDEÓN CERRADO POR DEFECTO: Gráficos detallados, peso, sueño y marcas */}
+      <div className="surface p-4">
+        <button
+          type="button"
+          onClick={() => setShowDetailedHistory(!showDetailedHistory)}
+          className="w-full flex items-center justify-between min-h-[44px] text-xs font-bold text-zinc-900 hover:text-zinc-700 transition-colors cursor-pointer"
         >
-          <Target size={14} />
-          <span>Objetivos & Metas</span>
-        </Link>
-      </div>
+          <span>Ver análisis detallado, gráficos históricos y registro de peso</span>
+          {showDetailedHistory ? <ChevronUp size={16} className="text-zinc-500" /> : <ChevronDown size={16} className="text-zinc-500" />}
+        </button>
 
-      {/* Cierre y Análisis Semanal Automático (Preparador Físico + Fisioterapeuta) */}
-      {(activeTab === "todos" || activeTab === "maraton" || activeTab === "entrenos") && (
-        <div style={{ marginBottom: "var(--space-4)" }}>
-          <WeeklyClosingCard />
-        </div>
-      )}
-
-      {/* Módulo Principal: Proyección de Objetivo y Periodización (Maratón 26/04/2027) */}
-      {(activeTab === "todos" || activeTab === "maraton") && (
-        <div style={{ marginBottom: "var(--space-4)" }}>
-          <MarathonProjectionCard />
-        </div>
-      )}
-
-      {/* Módulo de Eficiencia Aeróbica y Desacople Cardíaco (Suunto) */}
-      {(activeTab === "todos" || activeTab === "maraton" || activeTab === "entrenos") && (
-        <div style={{ marginBottom: "var(--space-4)" }}>
-          <AerobicEfficiencyCard />
-        </div>
-      )}
+        {showDetailedHistory && (
+          <div className="pt-4 mt-3 border-t border-zinc-200 space-y-4">
+            <WeeklyClosingCard />
 
       {/* KPI Cards de resumen rápido */}
       <div
@@ -994,6 +1060,9 @@ export default function ProgresoPage() {
           />
         </div>
       )}
+          </div>
+        )}
+      </div>
 
       {/* Modal explicativo de alertas */}
       {alertModal === "acwr" && (

@@ -6,10 +6,9 @@ import { useEffect, useState } from "react";
 import { EntrenoLogo } from "@/components/brand/entreno-logo";
 import {
   Dumbbell,
-  Moon,
-  BookOpen,
+  CalendarRange,
   TrendingUp,
-  User,
+  SlidersHorizontal,
   RefreshCw,
   PanelLeftClose,
   PanelLeftOpen,
@@ -29,40 +28,34 @@ interface NavItemDef {
   aliases?: string[];
 }
 
-// 5 secciones principales limpias y equilibradas
+// 4 secciones principales limpias y bien delimitadas: Hoy · Plan · Estado · Ajustes
 const MAIN_NAV: NavItemDef[] = [
   {
     href: "/hoy",
-    label: "Hoy / Plan",
+    label: "Hoy",
     mobileLabel: "Hoy",
     icon: Dumbbell,
-    aliases: ["/plan-semanal", "/calendario", "/registro", "/detalle", "/entrenos"],
+    aliases: ["/detalle", "/entrenos", "/registro"],
   },
   {
-    href: "/sueno",
-    label: "Sueño & Descanso",
-    mobileLabel: "Sueño",
-    icon: Moon,
-  },
-  {
-    href: "/biblioteca",
-    label: "Biblioteca & Táctica",
-    mobileLabel: "Biblioteca",
-    icon: BookOpen,
-    aliases: ["/marcas", "/gimnasio"],
+    href: "/plan-semanal",
+    label: "Plan",
+    mobileLabel: "Plan",
+    icon: CalendarRange,
+    aliases: ["/calendario", "/biblioteca", "/gimnasio", "/marcas"],
   },
   {
     href: "/progreso",
-    label: "Progreso & Salud",
-    mobileLabel: "Progreso",
+    label: "Estado",
+    mobileLabel: "Estado",
     icon: TrendingUp,
-    aliases: ["/", "/informe-semanal", "/objetivos"],
+    aliases: ["/", "/sueno", "/informe-semanal", "/objetivos"],
   },
   {
     href: "/configuracion",
-    label: "Perfil & Ajustes",
-    mobileLabel: "Perfil",
-    icon: User,
+    label: "Ajustes",
+    mobileLabel: "Ajustes",
+    icon: SlidersHorizontal,
     aliases: ["/perfil", "/menu", "/entrenador", "/psicologia", "/precios", "/recomendaciones"],
   },
 ];
@@ -345,7 +338,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             paddingTop: "6px",
             paddingBottom: "calc(6px + env(safe-area-inset-bottom, 0px))",
             display: "grid",
-            gridTemplateColumns: "repeat(5, 1fr)",
+            gridTemplateColumns: "repeat(4, 1fr)",
             alignItems: "center",
           }}
         >

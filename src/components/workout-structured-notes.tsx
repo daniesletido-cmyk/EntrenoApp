@@ -34,6 +34,7 @@ interface WorkoutStructuredNotesProps {
   distanceKm?: number | null;
   durationMin?: number | null;
   className?: string;
+  compactHoy?: boolean;
 }
 
 interface NutritionTimelineItem {
@@ -596,9 +597,11 @@ export function WorkoutStructuredNotes({
   distanceKm,
   durationMin,
   className = "",
+  compactHoy = false,
 }: WorkoutStructuredNotesProps) {
-  const [showNutrition, setShowNutrition] = useState(true);
-  const [showMental, setShowMental] = useState(true);
+  const [showNutrition, setShowNutrition] = useState(!compactHoy);
+  const [showMental, setShowMental] = useState(!compactHoy);
+  const [showExtraAccordion, setShowExtraAccordion] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const isCrossfit = discipline === "crossfit" || /crossfit|wod|tabata|amrap|ghd|toes to bar|rope climb/i.test(notes);
@@ -718,8 +721,8 @@ export function WorkoutStructuredNotes({
           </div>
         </div>
 
-        {/* Qué Se Trabaja Hoy: limpio con divisores finos */}
-        {cfData.focusToday && (
+        {/* Qué Se Trabaja Hoy: limpio con divisores finos (oculto aquí si compactHoy=true, va al acordeón) */}
+        {!compactHoy && cfData.focusToday && (
           <div className="border-t border-zinc-200 pt-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
@@ -936,45 +939,103 @@ export function WorkoutStructuredNotes({
           })}
         </div>
 
-        {/* Enfoque Psicológico & Pacing */}
-        {cfData.mentalPacing && (
-          <div className="border-t border-zinc-200 pt-3.5 flex items-start gap-2.5">
-            <Brain size={15} className="text-zinc-500 shrink-0 mt-0.5" />
-            <p className="text-xs leading-relaxed text-zinc-600">
-              <strong className="text-zinc-900">Pacing & Mental:</strong> {cfData.mentalPacing}
-            </p>
-          </div>
-        )}
-
-        {/* Nutrición / Hidratación */}
-        {cfData.nutritionTimeline.length > 0 && (
-          <div className="border-t border-zinc-200 pt-3.5">
+        {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
+        {compactHoy && (cfData.focusToday || cfData.mentalPacing || cfData.nutritionTimeline.length > 0) ? (
+          <div className="border-t border-zinc-200 pt-3">
             <button
               type="button"
-              onClick={() => setShowNutrition(!showNutrition)}
-              className="w-full flex items-center justify-between text-xs text-zinc-900 font-bold hover:text-zinc-700 transition-colors cursor-pointer"
+              onClick={() => setShowExtraAccordion(!showExtraAccordion)}
+              className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2">
-                <UtensilsCrossed size={14} className="text-zinc-600" />
-                <span>Nutrición & Hidratación</span>
-              </div>
-              {showNutrition ? <ChevronUp size={14} className="text-zinc-500" /> : <ChevronDown size={14} className="text-zinc-500" />}
+              <span className="flex items-center gap-2">
+                <ShieldCheck size={14} className="text-red-600 shrink-0" />
+                <span>Notas de Fisio y Nutrición</span>
+              </span>
+              {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
             </button>
-
-            {showNutrition && (
-              <div className="pt-2.5 space-y-1.5">
-                {cfData.nutritionTimeline.map((item, idx) => (
-                  <div key={idx} className="text-xs leading-relaxed text-zinc-600">
-                    {item.time && (
-                      <span className="font-mono font-semibold text-zinc-900 mr-1.5">{item.time}</span>
+            {showExtraAccordion && (
+              <div className="pt-3 space-y-3 text-xs text-zinc-700">
+                {cfData.focusToday && (
+                  <div className="space-y-1.5">
+                    {cfData.focusToday.muscles.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {cfData.focusToday.muscles.map((muscle, mIdx) => (
+                          <span key={mIdx} className="px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium">
+                            {muscle}
+                          </span>
+                        ))}
+                      </div>
                     )}
-                    <span className="font-semibold text-zinc-800">{item.label}: </span>
-                    <span>{item.text}</span>
+                    {cfData.focusToday.pacingAdvice && (
+                      <p className="leading-relaxed text-zinc-700">
+                        <strong className="text-zinc-900">Fisio & Pacing:</strong> {cfData.focusToday.pacingAdvice}
+                      </p>
+                    )}
                   </div>
-                ))}
+                )}
+                {cfData.nutritionTimeline.length > 0 && (
+                  <div className="space-y-1.5 border-t border-zinc-100 pt-2.5">
+                    <div className="font-bold text-zinc-900">Nutrición & Hidratación</div>
+                    {cfData.nutritionTimeline.map((item, idx) => (
+                      <div key={idx} className="leading-relaxed">
+                        {item.time && <span className="font-mono font-semibold text-zinc-900 mr-1.5">{item.time}</span>}
+                        <span className="font-semibold text-zinc-800">{item.label}: </span>
+                        <span>{item.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {cfData.mentalPacing && (
+                  <p className="leading-relaxed border-t border-zinc-100 pt-2.5">
+                    <strong className="text-zinc-900">Pacing & Mental:</strong> {cfData.mentalPacing}
+                  </p>
+                )}
               </div>
             )}
           </div>
+        ) : (
+          <>
+            {/* Enfoque Psicológico & Pacing */}
+            {cfData.mentalPacing && (
+              <div className="border-t border-zinc-200 pt-3.5 flex items-start gap-2.5">
+                <Brain size={15} className="text-zinc-500 shrink-0 mt-0.5" />
+                <p className="text-xs leading-relaxed text-zinc-600">
+                  <strong className="text-zinc-900">Pacing & Mental:</strong> {cfData.mentalPacing}
+                </p>
+              </div>
+            )}
+
+            {/* Nutrición / Hidratación */}
+            {cfData.nutritionTimeline.length > 0 && (
+              <div className="border-t border-zinc-200 pt-3.5">
+                <button
+                  type="button"
+                  onClick={() => setShowNutrition(!showNutrition)}
+                  className="w-full flex items-center justify-between text-xs text-zinc-900 font-bold hover:text-zinc-700 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2">
+                    <UtensilsCrossed size={14} className="text-zinc-600" />
+                    <span>Nutrición & Hidratación</span>
+                  </div>
+                  {showNutrition ? <ChevronUp size={14} className="text-zinc-500" /> : <ChevronDown size={14} className="text-zinc-500" />}
+                </button>
+
+                {showNutrition && (
+                  <div className="pt-2.5 space-y-1.5">
+                    {cfData.nutritionTimeline.map((item, idx) => (
+                      <div key={idx} className="text-xs leading-relaxed text-zinc-600">
+                        {item.time && (
+                          <span className="font-mono font-semibold text-zinc-900 mr-1.5">{item.time}</span>
+                        )}
+                        <span className="font-semibold text-zinc-800">{item.label}: </span>
+                        <span>{item.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
     );
@@ -1114,70 +1175,115 @@ export function WorkoutStructuredNotes({
         )}
       </div>
 
-      {/* Clave estratégica */}
-      {parsed.strategy && (
-        <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
-          <strong className="text-zinc-900 font-semibold">Clave estratégica:</strong> {parsed.strategy}
-        </div>
-      )}
-
-      {/* Hidratación */}
-      {parsed.hydration && (
-        <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
-          <strong className="text-zinc-900 font-semibold">Hidratación:</strong> {parsed.hydration}
-        </div>
-      )}
-
-      {/* Nutrición */}
-      {parsed.nutrition && (
+      {/* Acordeón único cerrado por defecto en /hoy para Notas de Fisio y Nutrición */}
+      {compactHoy && (parsed.strategy || parsed.hydration || parsed.nutrition || parsed.mentalTip) ? (
         <div className="border-t border-zinc-200 pt-3">
           <button
             type="button"
-            onClick={() => setShowNutrition(!showNutrition)}
-            className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors cursor-pointer"
+            onClick={() => setShowExtraAccordion(!showExtraAccordion)}
+            className="w-full flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-bold text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-1.5">
-              <Apple size={14} className="text-zinc-700 shrink-0" />
-              <span>Nutrición & Estrategia Energética</span>
-            </div>
-            {showNutrition ? (
-              <ChevronUp size={14} className="text-zinc-500" />
-            ) : (
-              <ChevronDown size={14} className="text-zinc-500" />
-            )}
+            <span className="flex items-center gap-2">
+              <ShieldCheck size={14} className="text-red-600 shrink-0" />
+              <span>Notas de Fisio y Nutrición</span>
+            </span>
+            {showExtraAccordion ? <ChevronUp size={15} className="text-zinc-500" /> : <ChevronDown size={15} className="text-zinc-500" />}
           </button>
-          {showNutrition && (
-            <div className="pt-2.5 text-zinc-600 text-xs leading-relaxed whitespace-pre-line">
-              {parsed.nutrition}
+          {showExtraAccordion && (
+            <div className="pt-3 space-y-2.5 text-xs text-zinc-700 leading-relaxed">
+              {parsed.strategy && (
+                <div>
+                  <strong className="text-zinc-900">Clave de Fisio / Técnica:</strong> {parsed.strategy}
+                </div>
+              )}
+              {parsed.hydration && (
+                <div>
+                  <strong className="text-zinc-900">Hidratación:</strong> {parsed.hydration}
+                </div>
+              )}
+              {parsed.nutrition && (
+                <div className="whitespace-pre-line border-t border-zinc-100 pt-2">
+                  <strong className="text-zinc-900 block mb-1">Nutrición:</strong>
+                  {parsed.nutrition}
+                </div>
+              )}
+              {parsed.mentalTip && (
+                <div className="whitespace-pre-line border-t border-zinc-100 pt-2">
+                  <strong className="text-zinc-900 block mb-1">Enfoque Mental:</strong>
+                  {parsed.mentalTip}
+                </div>
+              )}
             </div>
           )}
         </div>
-      )}
+      ) : (
+        <>
+          {/* Clave estratégica */}
+          {parsed.strategy && (
+            <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
+              <strong className="text-zinc-900 font-semibold">Clave estratégica:</strong> {parsed.strategy}
+            </div>
+          )}
 
-      {/* Enfoque Mental */}
-      {parsed.mentalTip && (
-        <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3.5">
-          <button
-            type="button"
-            onClick={() => setShowMental(!showMental)}
-            className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors"
-          >
-            <div className="flex items-center gap-1.5">
-              <Brain size={14} className="text-zinc-700 shrink-0" />
-              <span>Enfoque Psicológico & Tip Mental</span>
-            </div>
-            {showMental ? (
-              <ChevronUp size={14} className="text-zinc-500" />
-            ) : (
-              <ChevronDown size={14} className="text-zinc-500" />
-            )}
-          </button>
-          {showMental && (
-            <div className="pt-2.5 mt-2.5 border-t border-zinc-200 text-zinc-600 text-xs font-medium leading-relaxed whitespace-pre-line">
-              {parsed.mentalTip}
+          {/* Hidratación */}
+          {parsed.hydration && (
+            <div className="border-t border-zinc-200 pt-3 text-zinc-700 text-xs leading-relaxed">
+              <strong className="text-zinc-900 font-semibold">Hidratación:</strong> {parsed.hydration}
             </div>
           )}
-        </div>
+
+          {/* Nutrición */}
+          {parsed.nutrition && (
+            <div className="border-t border-zinc-200 pt-3">
+              <button
+                type="button"
+                onClick={() => setShowNutrition(!showNutrition)}
+                className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-1.5">
+                  <Apple size={14} className="text-zinc-700 shrink-0" />
+                  <span>Nutrición & Estrategia Energética</span>
+                </div>
+                {showNutrition ? (
+                  <ChevronUp size={14} className="text-zinc-500" />
+                ) : (
+                  <ChevronDown size={14} className="text-zinc-500" />
+                )}
+              </button>
+              {showNutrition && (
+                <div className="pt-2.5 text-zinc-600 text-xs leading-relaxed whitespace-pre-line">
+                  {parsed.nutrition}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Enfoque Mental */}
+          {parsed.mentalTip && (
+            <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3.5">
+              <button
+                type="button"
+                onClick={() => setShowMental(!showMental)}
+                className="w-full flex items-center justify-between text-xs text-zinc-900 hover:text-zinc-700 font-bold transition-colors"
+              >
+                <div className="flex items-center gap-1.5">
+                  <Brain size={14} className="text-zinc-700 shrink-0" />
+                  <span>Enfoque Psicológico & Tip Mental</span>
+                </div>
+                {showMental ? (
+                  <ChevronUp size={14} className="text-zinc-500" />
+                ) : (
+                  <ChevronDown size={14} className="text-zinc-500" />
+                )}
+              </button>
+              {showMental && (
+                <div className="pt-2.5 mt-2.5 border-t border-zinc-200 text-zinc-600 text-xs font-medium leading-relaxed whitespace-pre-line">
+                  {parsed.mentalTip}
+                </div>
+              )}
+            </div>
+          )}
+        </>
       )}
 
       {/* Metadatos extra */}

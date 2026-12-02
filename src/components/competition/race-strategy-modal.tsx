@@ -33,6 +33,7 @@ interface RaceStrategyModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialPreset?: RaceDistancePreset;
+  inline?: boolean;
 }
 
 const STORAGE_KEY = "entrenoapp_race_strategy_simple";
@@ -53,6 +54,7 @@ export function RaceStrategyModal({
   isOpen,
   onClose,
   initialPreset = "42k",
+  inline = false,
 }: RaceStrategyModalProps) {
   const toast = useToast();
 
@@ -284,15 +286,10 @@ export function RaceStrategyModal({
     }
   };
 
-  if (!isOpen) return null;
+  if (!inline && !isOpen) return null;
 
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
-    >
-      <div className="w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100">
+  const content = (
+      <div className={inline ? "w-full max-w-xl bg-white rounded-2xl border border-zinc-200 flex flex-col overflow-hidden text-zinc-900" : "w-full max-w-[420px] bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden text-zinc-900 dark:text-zinc-100"}>
         {/* Cabecera limpia */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-zinc-800 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -309,13 +306,15 @@ export function RaceStrategyModal({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            <X size={18} />
-          </button>
+          {!inline && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         {/* Contenido con scroll vertical limpio adaptado a 390px */}
@@ -514,6 +513,17 @@ export function RaceStrategyModal({
           </div>
         </div>
       </div>
+  );
+
+  if (inline) return content;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+    >
+      {content}
     </div>
   );
 }

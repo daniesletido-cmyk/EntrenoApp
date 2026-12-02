@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Download, Upload, Save, ShieldCheck, Sparkles, RefreshCw, Sun, Lock, KeyRound, ShieldAlert, Crown, CreditCard, ExternalLink, Database, Cloud, HardDrive, Copy, Check, Watch, ArrowRight } from "lucide-react";
+import { Download, Upload, Save, ShieldCheck, Sparkles, RefreshCw, Sun, Lock, KeyRound, ShieldAlert, Crown, CreditCard, ExternalLink, Database, Cloud, HardDrive, Copy, Check, Watch, ArrowRight, ChevronDown, ChevronUp, Footprints, Gauge } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Input, Textarea } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,10 @@ import { XiaomiScaleSettingsCard } from "@/components/settings/xiaomi-scale-card
 import { PaceZonesCard } from "@/components/settings/pace-zones-card";
 
 export default function ConfiguracionPage() {
+  const [openSection, setOpenSection] = useState<"zonas" | "conexiones" | "zapatillas" | "sistema" | null>(null);
+  const toggleSection = (key: "zonas" | "conexiones" | "zapatillas" | "sistema") => {
+    setOpenSection((prev) => (prev === key ? null : key));
+  };
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [anthropicKeyInput, setAnthropicKeyInput] = useState("");
   const [hasAnthropicKey, setHasAnthropicKey] = useState(false);
@@ -426,9 +430,113 @@ export default function ConfiguracionPage() {
 
   return (
     <div className="w-full max-w-full min-w-0 overflow-x-hidden">
-      <PageHeader title="Perfil & Ajustes" description="Datos del atleta, sincronización Suunto/.FIT, preferencias y herramientas." />
+      <PageHeader title="Ajustes" description="Zonas de ritmo, conexiones (Suunto / Zepp / S200) y zapatillas." />
 
-      <div className="flex flex-col gap-3 sm:gap-5 w-full min-w-0">
+      <div className="flex flex-col gap-3 w-full min-w-0">
+        {/* ACORDEÓN 1: ZONAS DE RITMO (min/km) */}
+        <div className="surface p-4 w-full min-w-0">
+          <button
+            type="button"
+            onClick={() => toggleSection("zonas")}
+            className="w-full flex items-center justify-between min-h-[44px] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Gauge size={18} className="text-red-600 shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-zinc-900">Zonas de Ritmo (min/km)</div>
+                <div className="text-xs text-zinc-500 truncate">VAM 3:59 min/km · Prescripción Suunto por ritmo</div>
+              </div>
+            </div>
+            {openSection === "zonas" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+          </button>
+          {openSection === "zonas" && (
+            <div className="pt-4 mt-3 border-t border-zinc-200">
+              <ErrorBoundary fallbackTitle="Zonas de Ritmo Suunto">
+                <PaceZonesCard />
+              </ErrorBoundary>
+            </div>
+          )}
+        </div>
+
+        {/* ACORDEÓN 2: CONEXIONES (SUUNTO / ZEPP / BÁSCULA S200 / IPHONE) */}
+        <div className="surface p-4 w-full min-w-0">
+          <button
+            type="button"
+            onClick={() => toggleSection("conexiones")}
+            className="w-full flex items-center justify-between min-h-[44px] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Watch size={18} className="text-red-600 shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-zinc-900">Conexiones (Suunto / Zepp / Báscula S200)</div>
+                <div className="text-xs text-zinc-500 truncate">
+                  {hasIntervalsKey ? "Suunto conectado" : "Configurar Suunto"} · Amazfit Zepp · Báscula Xiaomi
+                </div>
+              </div>
+            </div>
+            {openSection === "conexiones" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+          </button>
+          {openSection === "conexiones" && (
+            <div className="pt-4 mt-3 border-t border-zinc-200 space-y-4">
+              <Link
+                href="/perfil"
+                className="p-3.5 rounded-2xl flex items-center justify-between gap-3 no-underline harbiz-press w-full min-w-0 bg-zinc-50 border border-zinc-200"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-zinc-900">Conector Universal &amp; Mi Perfil</div>
+                  <div className="text-[11px] text-zinc-500 truncate">Strava, Intervals.icu, Archivos .FIT</div>
+                </div>
+                <ArrowRight size={16} className="text-red-600 shrink-0" />
+              </Link>
+              <CalendarIPhoneCard />
+              <XiaomiScaleSettingsCard />
+            </div>
+          )}
+        </div>
+
+        {/* ACORDEÓN 3: ZAPATILLAS */}
+        <div className="surface p-4 w-full min-w-0">
+          <button
+            type="button"
+            onClick={() => toggleSection("zapatillas")}
+            className="w-full flex items-center justify-between min-h-[44px] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Footprints size={18} className="text-red-600 shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-zinc-900">Zapatillas</div>
+                <div className="text-xs text-zinc-500 truncate">Control de kilometraje y desgaste</div>
+              </div>
+            </div>
+            {openSection === "zapatillas" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+          </button>
+          {openSection === "zapatillas" && (
+            <div className="pt-4 mt-3 border-t border-zinc-200">
+              <ErrorBoundary fallbackTitle="Equipamiento & Zapatillas">
+                <ShoesManagerCard />
+              </ErrorBoundary>
+            </div>
+          )}
+        </div>
+
+        {/* ACORDEÓN 4: PERFIL, NUTRICIÓN, IA Y COPIAS DE SEGURIDAD */}
+        <div className="surface p-4 w-full min-w-0">
+          <button
+            type="button"
+            onClick={() => toggleSection("sistema")}
+            className="w-full flex items-center justify-between min-h-[44px] text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Sparkles size={18} className="text-zinc-700 shrink-0" />
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-zinc-900">Perfil, Nutrición, Entrenador IA y Copias</div>
+                <div className="text-xs text-zinc-500 truncate">Menú sin frutos secos, chat IA, tema y respaldo JSON/.db</div>
+              </div>
+            </div>
+            {openSection === "sistema" ? <ChevronUp size={16} className="text-zinc-500 shrink-0" /> : <ChevronDown size={16} className="text-zinc-500 shrink-0" />}
+          </button>
+          {openSection === "sistema" && (
+            <div className="pt-4 mt-3 border-t border-zinc-200 flex flex-col gap-3 w-full min-w-0">
         {/* Acceso directo destacado a Conector Universal de Relojes y Perfil */}
         <Link
           href="/perfil"
@@ -819,21 +927,7 @@ export default function ConfiguracionPage() {
           </div>
         </div>
 
-        {/* SECCIÓN ZONAS DE RITMO Y EXPORTACIÓN A SUUNTO 9 PEAK PRO */}
-        <ErrorBoundary fallbackTitle="Zonas de Ritmo Suunto">
-          <PaceZonesCard />
-        </ErrorBoundary>
-
-        {/* SECCIÓN INTEGRACIÓN CON CALENDARIO DE IPHONE (ICLOUD & ATAJOS IOS) */}
-        <CalendarIPhoneCard />
-
-        {/* SECCIÓN EQUIPAMIENTO Y DESGASTE DE ZAPATILLAS */}
-        <ErrorBoundary fallbackTitle="Equipamiento & Zapatillas">
-          <ShoesManagerCard />
-        </ErrorBoundary>
-
-        {/* SECCIÓN BÁSCULA XIAOMI S200 / APPLE SALUD */}
-        <XiaomiScaleSettingsCard />
+        {/* SECCIÓN ZONAS DE RITMO, CALENDARIO, ZAPATILLAS Y BÁSCULA ya agrupadas arriba */}
 
         {/* SECCIÓN PERSISTENCIA Y COPIAS DE SEGURIDAD (JSON & SUPABASE) */}
         <div className="surface p-3.5 sm:p-4 min-w-0 w-full">
@@ -1008,6 +1102,9 @@ export default function ConfiguracionPage() {
           <ShieldCheck size={14} style={{ flexShrink: 0, marginTop: 1 }} />
           En la versión de escritorio (Electron), el botón de copia de seguridad abrirá el diálogo nativo de Windows
           &quot;Guardar como&quot; en vez de descargar el archivo al navegador.
+        </div>
+            </div>
+          )}
         </div>
       </div>
 

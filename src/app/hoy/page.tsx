@@ -355,51 +355,8 @@ export default function HoyPage() {
         }
       />
 
-      {/* 0. Readiness / Estado Actual */}
-      <ReadinessCard
-        readiness={readiness}
-        acwr={weeklyAcwr}
-        weeklyKm={weeklySummary?.distanceKm ?? weekSessions.reduce((acc, s) => acc + (s.status === "realizada" ? (s.distance_km || 0) : 0), 0)}
-        weeklyTargetKm={45}
-        weeklyDurationMin={weeklySummary?.durationMin ?? weekSessions.reduce((acc, s) => acc + (s.status === "realizada" ? (s.duration_min || 0) : 0), 0)}
-        completedSessions={(weeklySummary?.realizadas ?? 0) + (weeklySummary?.parciales ?? 0)}
-        plannedSessions={weeklySummary?.planificadas ?? weekSessions.filter((s) => s.discipline !== "descanso").length}
-        sleepHours={sleep?.hours ?? weeklySummary?.sleepHoursAvg ?? readiness?.stats?.sleepHours ?? null}
-        sleepScore={sleep?.score ?? readiness?.stats?.sleepScore ?? null}
-        sleepQuality={sleep?.quality ?? readiness?.stats?.sleepQuality ?? null}
-        recentSessions={weeklySummary?.recentSessions ?? []}
-      />
-
-      {/* Indicador Compacto de Objetivo y Periodización (Maratón 26/04/2027) */}
-      <ErrorBoundary fallbackTitle="Objetivo Maratón">
-        <MarathonCompactWidget />
-      </ErrorBoundary>
-
-      {/* Analizar Semana CrossFit (Foto / Visión IA) */}
-      <ErrorBoundary fallbackTitle="Analizador CrossFit">
-        <CrossfitButtonWidget onAddedToCalendar={() => load(false)} />
-      </ErrorBoundary>
-
-      {/* Sugerencia Preventiva de Fisioterapia y Movilidad (10 min) si hay sobrecarga o fatiga */}
-      <ErrorBoundary fallbackTitle="Alerta de Fisioterapia">
-        {(() => {
-          const lastCompletedSession = [...weekSessions]
-            .filter((s) => s.status === "realizada" || s.status === "completada")
-            .sort((a, b) => b.date.localeCompare(a.date))[0];
-          return (
-            <PhysioAlertBanner
-              readinessScore={readiness?.score ?? null}
-              readinessLevel={readiness?.level ?? null}
-              recentNotes={`${lastCompletedSession?.notes || ""} ${lastCompletedSession?.user_notes || ""}`}
-              lastSessionRpe={lastCompletedSession?.rpe ?? null}
-              lastSessionTitle={lastCompletedSession?.planned_code ?? null}
-            />
-          );
-        })()}
-      </ErrorBoundary>
-
-      {/* 1. Calendario Semanal Deslizable (Lunes a Domingo) */}
-      <section className="surface p-4">
+      {/* 1. Selector de día de la semana (L M X J V S D) */}
+      <section className="surface p-3.5 sm:p-4">
         <div className="snap-carousel gap-2 text-center">
           {weekDays.map((dIso, idx) => {
             const isSelected = dIso === selectedDate;
@@ -455,20 +412,6 @@ export default function HoyPage() {
           })}
         </div>
       </section>
-
-      {/* Badge de Agenda y Adaptación del Calendario iPhone */}
-      <CalendarAgendaBadge
-        date={selectedDate}
-        onSelectVersion={setCalendarVersion}
-        activeVersion={calendarVersion}
-        onAdaptationLoaded={setCalendarProposal}
-      />
-
-      {/* Tarjeta Multidisciplinar de Adaptación por Sensaciones & Carga */}
-      <MultidisciplinaryAdaptationCard
-        adaptation={sensoryAdaptation}
-        onViewSession={(sId) => setDetailSessionId(sId)}
-      />
 
       {/* 2. Sesión Programada del Día (Protagonista, sin saturación) */}
       {daySessions.length === 0 ? (
@@ -628,7 +571,7 @@ export default function HoyPage() {
                   </div>
                 )}
 
-                {/* Desglose estructurado de bloques */}
+                {/* Desglose estructurado de bloques + acordeón cerrado Notas de Fisio y Nutrición */}
                 {cleanNotes && (
                   <div className="pt-4" style={{ borderTop: "1px solid var(--color-border)" }}>
                     <WorkoutStructuredNotes
@@ -636,15 +579,19 @@ export default function HoyPage() {
                       discipline={effectiveSession.discipline}
                       distanceKm={effectiveSession.distance_km}
                       durationMin={effectiveSession.duration_min}
+                      compactHoy={true}
                     />
                   </div>
                 )}
 
-                {/* Feedback del Entrenador (basado en datos reales de la sesión) */}
-                <SessionFeedbackCard
-                  session={s}
-                  onOpenDetail={(id) => setDetailSessionId(id)}
-                />
+                {/* Feedback del Entrenador (solo cuando la sesión tiene datos reales) */}
+                {isCompleted && (
+                  <SessionFeedbackCard
+                    session={s}
+                    onOpenDetail={(id) => setDetailSessionId(id)}
+                    compact={true}
+                  />
+                )}
 
                 {/* Botón principal: Exportar a Suunto + Acciones secundarias */}
                 <div className="space-y-3 pt-2">
@@ -713,30 +660,6 @@ export default function HoyPage() {
           })}
         </div>
       )}
-
-      {/* 3. Acceso directo a Nutrición de hoy */}
-      <Link
-        href="/menu"
-        className="surface p-4 flex items-center justify-between gap-4 no-underline harbiz-press"
-      >
-        <div className="flex items-center gap-3.5 min-w-0">
-          <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{ background: "var(--color-surface-raised)", color: "var(--color-text)" }}
-          >
-            <UtensilsCrossed size={18} />
-          </div>
-          <div className="min-w-0">
-            <div className="text-xs font-medium" style={{ color: "var(--color-text-muted)" }}>
-              Nutrición de hoy
-            </div>
-            <div className="text-sm font-bold mt-0.5" style={{ color: "var(--color-text)" }}>
-              Plan de comidas y pautas (sin frutos secos)
-            </div>
-          </div>
-        </div>
-        <ArrowRight size={18} style={{ color: "var(--color-text-muted)", flexShrink: 0 }} />
-      </Link>
 
       {/* Acceso discreto de Rescate Manual (Fallback) */}
       <div className="flex justify-end pt-1">
