@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Watch, CheckCircle2, AlertCircle, Loader2, Download, Navigation, RotateCw } from "lucide-react";
+import { Watch, CheckCircle2, AlertCircle, Loader2, Download, Navigation } from "lucide-react";
+import { useToast } from "@/components/ui/toast";
 
 export interface SuuntoSyncInfo {
   session_id?: number;
@@ -55,10 +56,18 @@ export function SuuntoPushButton({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [needsReauth, setNeedsReauth] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [sentAdaptation, setSentAdaptation] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     if (initialSync) setSyncState(initialSync);
   }, [initialSync]);
+
+  useEffect(() => {
+    setSentAdaptation(false);
+    setSuccessMsg(null);
+    setErrorMsg(null);
+  }, [sessionId, sessionCode]);
 
   if (discipline === "descanso") return null;
 
@@ -89,6 +98,7 @@ export function SuuntoPushButton({
       if (!res.ok || !data.success) {
         const msg = data.message || data.error || "No se pudo exportar a Suunto.";
         setErrorMsg(msg);
+        toast.push("error", msg);
         setNeedsReauth(Boolean(data.needsReauth));
         setSyncState({
           session_id: sessionId,
@@ -106,15 +116,19 @@ export function SuuntoPushButton({
             synced_at: new Date().toISOString(),
           }
         );
-        setSuccessMsg(data.message || "Enviado a Suunto · Listo en tu reloj");
+        if (isAdaptation) setSentAdaptation(true);
+        const okMsg = data.message || "Enviado a Suunto · Listo en tu reloj";
+        setSuccessMsg(okMsg);
+        toast.push("success", okMsg);
         onSynced?.({
           externalId: data.externalId,
           stepsCount: data.stepsCount ?? 0,
-          message: data.message,
+          message: okMsg,
         });
       }
     } catch {
       setErrorMsg("Error de red al conectar con el servicio de Suunto.");
+      toast.push("error", "Error de red al conectar con el servicio de Suunto.");
     } finally {
       setLoading(false);
     }
@@ -197,36 +211,26 @@ export function SuuntoPushButton({
   }
 
   if (pillMode) {
+    const alreadySent = isSynced && (!isAdaptation || sentAdaptation);
     return (
       <div className="inline-flex flex-col gap-1" onClick={(e) => e.stopPropagation()}>
         <div className="inline-flex items-center gap-1.5">
-          {isSynced && !isAdaptation ? (
-            <>
-              <span className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                <span>En Suunto</span>
-              </span>
-              <button
-                type="button"
-                onClick={handlePush}
-                disabled={loading}
-                title="Reenviar entrenamiento al reloj Suunto"
-                aria-label="Reenviar a Suunto"
-                className="h-9 w-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 text-zinc-600 dark:text-zinc-400 inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
-              >
-                {loading ? <Loader2 size={14} className="animate-spin" /> : <RotateCw size={14} />}
-              </button>
-            </>
+          {alreadySent ? (
+            <button
+              type="button"
+              disabled
+              className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 inline-flex items-center gap-1.5 cursor-not-allowed opacity-90"
+              title="Entrenamiento ya enviado a tu reloj Suunto"
+            >
+              <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+              <span>{isAdaptation ? "Adaptación en Suunto" : "Enviado a Suunto"}</span>
+            </button>
           ) : (
             <button
               type="button"
               onClick={handlePush}
               disabled={loading}
-              className={`h-9 px-3.5 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
-                isAdaptation
-                  ? "bg-zinc-900 hover:bg-zinc-800 text-white"
-                  : "bg-zinc-900 hover:bg-zinc-800 text-white"
-              }`}
+              className="h-9 px-3.5 text-xs font-semibold rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
               title={
                 isAdaptation
                   ? "Enviar la sesión adaptada al reloj Suunto con etiqueta [ADAPTACIÓN]"
@@ -244,6 +248,11 @@ export function SuuntoPushButton({
             </button>
           )}
         </div>
+        {successMsg && !errorMsg && (
+          <div className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
+            {successMsg}
+          </div>
+        )}
         {errorMsg && (
           <div className="text-[11px] text-red-600 font-medium flex items-center gap-1">
             <AlertCircle size={12} className="shrink-0" />
