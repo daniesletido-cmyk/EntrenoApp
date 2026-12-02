@@ -81,27 +81,27 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
                 26/04/2027
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white mt-1 leading-snug">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 mt-1 leading-snug">
               {targetRace.name}
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-zinc-600 mt-0.5">
               42.195 km · Perfil ondulado Madrid · Objetivo: {projection.targetGoalTime} ({projection.targetGoalPace})
             </p>
           </div>
         </div>
 
         {/* Contador de tiempo */}
-        <div className="flex items-center sm:flex-col sm:items-end justify-between bg-zinc-900/70 sm:bg-transparent p-2.5 sm:p-0 rounded-xl border border-zinc-800/60 sm:border-0">
-          <div className="text-right">
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white leading-none">
+        <div className="flex items-center sm:flex-col sm:items-end justify-between bg-zinc-50 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-zinc-200 sm:border-0">
+          <div className="text-left sm:text-right">
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-zinc-900 leading-none">
               {targetRace.weeksRemaining}{" "}
-              <span className="text-xs sm:text-sm font-normal text-zinc-400 uppercase tracking-wider">sem</span>
+              <span className="text-xs sm:text-sm font-semibold text-zinc-600 uppercase tracking-wider">sem</span>
             </div>
-            <div className="text-[11px] text-zinc-400 font-mono tabular-nums mt-1">
+            <div className="text-[11px] text-zinc-600 font-mono tabular-nums mt-1">
               {targetRace.daysRemaining} días restantes
             </div>
           </div>
-          <span className="bg-red-600 text-white font-semibold text-xs px-3 py-1 rounded-full sm:mt-1.5 shadow-sm">
+          <span className="bg-red-600 text-white font-semibold text-xs px-3 py-1 rounded-full sm:mt-1.5">
             {currentPhase.shortName}
           </span>
         </div>
@@ -109,12 +109,12 @@ export function MarathonProjectionCard({ initialData }: MarathonProjectionCardPr
 
       {/* 2. Visualizador del Macrociclo (Fases de Periodización) */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+        <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 uppercase tracking-wider">
           <div className="flex items-center gap-1.5">
-            <Calendar size={14} className="text-red-500" />
+            <Calendar size={14} className="text-red-600" />
             <span>Periodización del Macrociclo (28 Semanas)</span>
           </div>
-          <span className="font-mono text-zinc-300">
+          <span className="font-mono text-zinc-800">
             Semana {macrocycle.currentWeekNumber} / {macrocycle.totalWeeks}
           </span>
         </div>

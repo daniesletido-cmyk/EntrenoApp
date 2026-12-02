@@ -63,7 +63,7 @@ const MAIN_NAV: NavItemDef[] = [
     label: "Perfil & Ajustes",
     mobileLabel: "Perfil",
     icon: User,
-    aliases: ["/menu", "/entrenador", "/psicologia", "/precios", "/recomendaciones"],
+    aliases: ["/perfil", "/menu", "/entrenador", "/psicologia", "/precios", "/recomendaciones"],
   },
 ];
 

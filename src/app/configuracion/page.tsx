@@ -428,26 +428,26 @@ export default function ConfiguracionPage() {
     <div className="w-full max-w-full min-w-0 overflow-x-hidden">
       <PageHeader title="Perfil & Ajustes" description="Datos del atleta, sincronización Suunto/.FIT, preferencias y herramientas." />
 
-      <div className="grid gap-3 sm:gap-5 min-w-0">
+      <div className="flex flex-col gap-3 sm:gap-5 w-full min-w-0">
         {/* Acceso directo destacado a Conector Universal de Relojes y Perfil */}
         <Link
           href="/perfil"
-          className="p-4 sm:p-5 rounded-3xl flex items-center justify-between no-underline transition-all harbiz-press shadow-sm"
+          className="p-4 sm:p-5 rounded-3xl flex items-center justify-between gap-3 no-underline transition-all harbiz-press w-full min-w-0"
           style={{
             background: "rgba(220, 38, 38, 0.08)",
             border: "1px solid rgba(220, 38, 38, 0.25)",
             color: "var(--color-text)",
           }}
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#DC2626] text-white shadow-md">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#DC2626] text-white shrink-0">
               <Watch size={22} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-sm sm:text-base font-black flex items-center gap-1.5">
                 Conectar mi Reloj / Plataforma & Mi Perfil
               </div>
-              <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+              <div className="text-xs break-words" style={{ color: "var(--color-text-muted)" }}>
                 Strava, Intervals.icu (Garmin/Coros/Polar/Apple), Webhook de Báscula y Archivos .FIT
               </div>
             </div>
