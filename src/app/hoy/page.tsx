@@ -114,6 +114,7 @@ export default function HoyPage() {
   const [suuntoSyncMap, setSuuntoSyncMap] = useState<Record<number, SuuntoSyncInfo>>({});
   const [sleep, setSleep] = useState<SleepRow | null>(null);
   const [readiness, setReadiness] = useState<DailyReadiness | null>(null);
+  const [sessionViewTab, setSessionViewTab] = useState<Record<number, "plan" | "adaptacion">>({});
   const [weeklySummary, setWeeklySummary] = useState<{
     distanceKm: number;
     durationMin: number;
@@ -450,11 +451,27 @@ export default function HoyPage() {
             const meta = DISCIPLINE_LABEL[s.discipline] ?? DISCIPLINE_LABEL.otro;
             const Icon = meta.Icon;
             const modInfo = parseWorkoutModification(s, readiness?.proposedMicroAdjustments, readiness?.score);
-            const isCompleted = s.status === "realizada";
-            const vamZone = s.discipline === "carrera" ? detectVamZoneForSession(effectiveSession) : null;
+            const hasProposal = Boolean(modInfo?.isPendingProposal && modInfo?.adjustedWorkout);
+            const currentTab = hasProposal ? (sessionViewTab[s.id] ?? "plan") : "plan";
+            const isViewingAdaptation = hasProposal && currentTab === "adaptacion" && modInfo?.adjustedWorkout;
 
-            const cleanNotes = effectiveSession.notes
-              ? effectiveSession.notes
+            const displaySession = isViewingAdaptation
+              ? {
+                  ...effectiveSession,
+                  discipline: modInfo!.adjustedWorkout!.discipline || effectiveSession.discipline,
+                  planned_code: modInfo!.adjustedWorkout!.title || modInfo!.adjustedPlan || effectiveSession.planned_code,
+                  distance_km: modInfo!.adjustedWorkout!.distanceKm ?? effectiveSession.distance_km,
+                  duration_min: modInfo!.adjustedWorkout!.durationMin ?? effectiveSession.duration_min,
+                  rpe: modInfo!.adjustedWorkout!.rpe ?? effectiveSession.rpe,
+                  notes: modInfo!.adjustedWorkout!.structure || effectiveSession.notes,
+                }
+              : effectiveSession;
+
+            const isCompleted = s.status === "realizada";
+            const vamZone = displaySession.discipline === "carrera" ? detectVamZoneForSession(displaySession) : null;
+
+            const cleanNotes = displaySession.notes
+              ? displaySession.notes
                   .split("\n")
                   .filter(
                     (line) =>
@@ -467,14 +484,77 @@ export default function HoyPage() {
 
             return (
               <section key={s.id} className="surface p-5 sm:p-6 space-y-5 animate-in">
-                {modInfo && (modInfo.isModified || modInfo.isPendingProposal || modInfo.isOptimal) && (
-                  <WorkoutModificationBanner
-                    info={modInfo}
-                    onRevert={() => handleRevertAdjustment(s.id)}
-                    onApply={() => handleApplyAdjustment(s.id)}
-                    reverting={applyingAdjustment}
-                    applying={applyingAdjustment}
-                  />
+                {/* Selector segmentado 2 pestañas cuando hay propuesta de adaptación (nunca 2 tarjetas apiladas) */}
+                {hasProposal && (
+                  <div className="space-y-3">
+                    <div className="w-full grid grid-cols-2 bg-zinc-100 p-1 rounded-xl gap-1 border border-zinc-200">
+                      <button
+                        type="button"
+                        onClick={() => setSessionViewTab((prev) => ({ ...prev, [s.id]: "plan" }))}
+                        className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+                          currentTab === "plan"
+                            ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200"
+                            : "text-zinc-600 hover:text-zinc-900"
+                        }`}
+                      >
+                        Plan Hoy
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSessionViewTab((prev) => ({ ...prev, [s.id]: "adaptacion" }))}
+                        className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 truncate ${
+                          currentTab === "adaptacion"
+                            ? "bg-white text-zinc-900 shadow-2xs border border-zinc-200"
+                            : "text-zinc-600 hover:text-zinc-900"
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            (readiness?.score ?? 100) < 34 ? "bg-red-600" : "bg-amber-500"
+                          }`}
+                        />
+                        <span className="truncate">
+                          Adaptación · Recup. {readiness?.score ?? "—"}%
+                        </span>
+                      </button>
+                    </div>
+
+                    {isViewingAdaptation && (
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                        <div className="text-amber-950 font-medium leading-snug">
+                          <strong className="font-bold">Motivo:</strong> Recuperación {readiness?.score ?? "—"}% · {modInfo!.reason}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleApplyAdjustment(s.id)}
+                          disabled={applyingAdjustment}
+                          className="h-8 px-3.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
+                        >
+                          <Check size={13} />
+                          <span>{applyingAdjustment ? "Aplicando..." : "Aplicar adaptación"}</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Franja compacta si ya se aplicó una adaptación */}
+                {!hasProposal && modInfo?.isModified && (
+                  <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                    <span className="font-semibold truncate">
+                      ✓ Adaptación aplicada · {modInfo.headline}
+                    </span>
+                    {modInfo.canRevert && (
+                      <button
+                        type="button"
+                        onClick={() => handleRevertAdjustment(s.id)}
+                        disabled={applyingAdjustment}
+                        className="text-xs font-bold text-emerald-800 hover:underline shrink-0 cursor-pointer"
+                      >
+                        Revertir
+                      </button>
+                    )}
+                  </div>
                 )}
 
                 {/* Cabecera limpia de la sesión + iconos discretos arriba a la derecha */}
@@ -494,6 +574,11 @@ export default function HoyPage() {
                         <span className={isCompleted ? "badge badge-success" : "badge badge-brand"}>
                           {isCompleted ? "Completado" : meta.label}
                         </span>
+                        {isViewingAdaptation && (
+                          <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">
+                            Vista previa adaptación
+                          </span>
+                        )}
                         {isAdaptedExpress && (
                           <span className="badge badge-warning flex items-center gap-1">
                             <Zap size={10} />
@@ -505,16 +590,16 @@ export default function HoyPage() {
                         className="text-base sm:text-xl font-bold tracking-tight mt-1 leading-snug break-words"
                         style={{ color: "var(--color-text)" }}
                       >
-                        {effectiveSession.planned_code || meta.label}
+                        {displaySession.planned_code || meta.label}
                       </h2>
                     </div>
                   </div>
 
-                  {/* Dos iconos discretos arriba a la derecha: Copiar y Enviar a Suunto */}
+                  {/* Dos iconos discretos arriba a la derecha: Copiar y Ver detalle */}
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
-                      onClick={() => copySession(effectiveSession)}
+                      onClick={() => copySession(displaySession)}
                       className="w-10 h-10 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 flex items-center justify-center text-zinc-700 transition-colors cursor-pointer"
                       aria-label="Copiar entrenamiento"
                       title="Copiar entrenamiento"
@@ -534,12 +619,12 @@ export default function HoyPage() {
                 </div>
 
                 {/* Franja limpia de métricas clave (Estilo WodLab con divisores 1px) */}
-                {(effectiveSession.distance_km != null || effectiveSession.duration_min != null || s.rpe != null || effectiveSession.discipline === "crossfit") && (
+                {(displaySession.distance_km != null || displaySession.duration_min != null || displaySession.rpe != null || displaySession.discipline === "crossfit") && (
                   <div
-                    className={`grid grid-cols-2 ${effectiveSession.discipline === "carrera" ? "sm:grid-cols-4" : "sm:grid-cols-3"} rounded-2xl overflow-hidden`}
+                    className={`grid grid-cols-2 ${displaySession.discipline === "carrera" ? "sm:grid-cols-4" : "sm:grid-cols-3"} rounded-2xl overflow-hidden`}
                     style={{ background: "var(--color-surface-raised)", border: "1px solid var(--color-border)" }}
                   >
-                    {effectiveSession.discipline === "crossfit" ? (
+                    {displaySession.discipline === "crossfit" ? (
                       <div className="p-3.5 border-b sm:border-b-0 border-r border-zinc-200/80">
                         <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Modalidad</div>
                         <div className="text-sm font-bold mt-1 truncate" style={{ color: "var(--color-text)" }}>
@@ -547,29 +632,29 @@ export default function HoyPage() {
                         </div>
                       </div>
                     ) : (
-                      effectiveSession.distance_km != null && (
+                      displaySession.distance_km != null && (
                         <div className="p-3.5 border-b sm:border-b-0 border-r border-zinc-200/80">
                           <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Distancia</div>
                           <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                            {effectiveSession.distance_km} <span className="text-xs font-sans font-medium text-zinc-500">km</span>
+                            {displaySession.distance_km} <span className="text-xs font-sans font-medium text-zinc-500">km</span>
                           </div>
                         </div>
                       )
                     )}
-                    {(effectiveSession.duration_min != null || effectiveSession.discipline === "crossfit") && (
+                    {(displaySession.duration_min != null || displaySession.discipline === "crossfit") && (
                       <div className="p-3.5 border-b sm:border-b-0 sm:border-r border-zinc-200/80">
                         <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Duración</div>
                         <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                          {effectiveSession.duration_min || 60} <span className="text-xs font-sans font-medium text-zinc-500">min</span>
+                          {displaySession.duration_min || 60} <span className="text-xs font-sans font-medium text-zinc-500">min</span>
                         </div>
                       </div>
                     )}
-                    {effectiveSession.discipline === "carrera" && (
+                    {displaySession.discipline === "carrera" && (
                       <div className="p-3.5 border-r border-zinc-200/80">
                         <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Ritmo Objetivo</div>
                         <div className="text-sm sm:text-base font-bold font-mono tabular-nums mt-1 truncate" style={{ color: "var(--color-brand)" }}>
                           {(() => {
-                            const textNotes = `${effectiveSession.planned_code || ""} ${effectiveSession.notes || ""}`;
+                            const textNotes = `${displaySession.planned_code || ""} ${displaySession.notes || ""}`;
                             const matchPace = textNotes.match(/(\d:\d{2})\s*[-–]\s*(\d:\d{2})/);
                             if (matchPace) return `${matchPace[1]}–${matchPace[2]}`;
                             if (vamZone) return vamZone.rangeLabel.replace(" min/km", "");
@@ -579,26 +664,27 @@ export default function HoyPage() {
                         </div>
                       </div>
                     )}
-                    {(s.rpe != null || effectiveSession.discipline === "crossfit") && (
+                    {(displaySession.rpe != null || displaySession.discipline === "crossfit") && (
                       <div className="p-3.5">
                         <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Esfuerzo</div>
                         <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                          RPE {s.rpe || "7-8"}
+                          RPE {displaySession.rpe || "7-8"}
                         </div>
                       </div>
                     )}
                   </div>
                 )}
 
-                {/* Desglose estructurado de bloques + acordeón cerrado Notas de Fisio y Nutrición */}
+                {/* Desglose visual de bloques (barra proporcional + tarjetas border-l-4) */}
                 {cleanNotes && (
                   <div className="pt-4" style={{ borderTop: "1px solid var(--color-border)" }}>
                     <WorkoutStructuredNotes
                       notes={cleanNotes}
-                      discipline={effectiveSession.discipline}
-                      distanceKm={effectiveSession.distance_km}
-                      durationMin={effectiveSession.duration_min}
+                      discipline={displaySession.discipline}
+                      distanceKm={displaySession.distance_km}
+                      durationMin={displaySession.duration_min}
                       compactHoy={true}
+                      hideSummaryHeader={true}
                     />
                   </div>
                 )}
