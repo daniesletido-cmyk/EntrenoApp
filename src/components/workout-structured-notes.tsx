@@ -193,7 +193,7 @@ function parseCrossfitNotes(notes: string): {
   let focusToday: CrossfitFocusData | null = null;
   let header = "";
 
-  let text = notes.trim();
+  let text = stripEmojis(notes);
   const lines = text.split("\n");
   if (lines.length > 0 && (lines[0].startsWith("CROSSFIT") || lines[0].startsWith("GIMNASIO") || lines[0].endsWith(":"))) {
     header = lines[0].replace(/:$/, "").trim();
@@ -1129,7 +1129,7 @@ export function WorkoutStructuredNotes({
                 .slice(0, 2)
                 .map((l, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <span className="text-sky-500 font-bold">•</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 shrink-0" />
                     <span>{renderFormattedText(l)}</span>
                   </div>
                 ))}
@@ -1169,7 +1169,7 @@ export function WorkoutStructuredNotes({
                 .slice(0, 3)
                 .map((l, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <span className="text-red-600 font-bold">•</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-600 mt-2 shrink-0" />
                     <span>{renderFormattedText(l)}</span>
                   </div>
                 ))}
@@ -1205,7 +1205,7 @@ export function WorkoutStructuredNotes({
                 .slice(0, 2)
                 .map((l, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <span className="text-emerald-500 font-bold">•</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                     <span>{renderFormattedText(l)}</span>
                   </div>
                 ))}
@@ -1340,13 +1340,24 @@ export function WorkoutStructuredNotes({
 }
 
 // ==========================================
+// SANITIZADOR DE EMOJIS UNICODE
+// ==========================================
+export function stripEmojis(text: string): string {
+  return text
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, "")
+    .replace(/[🟢🟡🟣🟠🔴⚡⚠✨🛡]\uFE0F?\s*/gu, "")
+    .replace(/[^\S\r\n]{2,}/g, " ")
+    .trim();
+}
+
+// ==========================================
 // PARSER UNIVERSAL DE NOTAS (RUNNING / NATACIÓN / DESCANSO)
 // ==========================================
 function extractBlockMetaAndBody(
   line: string,
   labelRegex: RegExp
 ): { meta: string; body: string } {
-  const noEmoji = line.replace(/^[•*\-\s]+/u, "").trim();
+  const noEmoji = stripEmojis(line.replace(/^[•*\-\s]+/u, "")).trim();
   const match = noEmoji.match(labelRegex);
   if (!match) {
     return { meta: "", body: noEmoji.replace(/^[:)\-–\s]+/, "").trim() };
@@ -1376,7 +1387,7 @@ function extractBlockMetaAndBody(
   }
 
   const body = rest.replace(/^[:)\-–\s]+/, "").trim();
-  return { meta, body: body || noEmoji };
+  return { meta, body };
 }
 
 function parseWorkoutNotes(notes: string, discipline: string) {
@@ -1398,7 +1409,7 @@ function parseWorkoutNotes(notes: string, discipline: string) {
     };
   }
 
-  let text = notes.trim();
+  let text = stripEmojis(notes);
   const extraTrailing: string[] = [];
 
   const suuntoMatch = text.match(/\|\s*\[Suunto Cloud\][^\n]*/);
@@ -1475,28 +1486,28 @@ function parseWorkoutNotes(notes: string, discipline: string) {
   let currentSection: "warmup" | "main" | "cooldown" | null = null;
 
   for (const rawLine of lines) {
-    const clean = rawLine.replace(/^[-•*]\s*/, "").trim();
-    const noEmoji = clean.replace(/^[\s]+/u, "").trim();
+    const clean = stripEmojis(rawLine.replace(/^[-•*]\s*/, ""));
+    const noEmoji = clean;
 
-    if (/calentamiento/i.test(noEmoji) && !/vuelta a la calma/i.test(noEmoji)) {
+    if (/^calentamiento/i.test(noEmoji) && !/vuelta a la calma/i.test(noEmoji)) {
       currentSection = "warmup";
       const { meta, body } = extractBlockMetaAndBody(clean, /^calentamiento[^(:]*/i);
       if (meta) warmupMetas.push(meta);
       if (body) warmupLines.push(body);
-    } else if (/vuelta a la calma/i.test(noEmoji)) {
+    } else if (/^vuelta a la calma/i.test(noEmoji)) {
       currentSection = "cooldown";
       const { meta, body } = extractBlockMetaAndBody(clean, /^vuelta a la calma[^(:]*/i);
       if (meta) cooldownMetas.push(meta);
       if (body) cooldownLines.push(body);
     } else if (
-      /^(?:bloque principal|parte principal|cuerpo|bloque de volumen|bloque tempo|bloque de cuestas|rodaje continuo|base aeróbica)/i.test(
+      /^(?:bloque principal|parte principal|cuerpo|bloque de volumen|bloque tempo|bloque de cuestas|rodaje continuo|base aer[oó]bica)/i.test(
         noEmoji
       )
     ) {
       currentSection = "main";
       const { meta, body } = extractBlockMetaAndBody(
         clean,
-        /^(?:bloque principal|parte principal|cuerpo|bloque de volumen|bloque tempo|bloque de cuestas|rodaje continuo|base aeróbica)[^(:]*/i
+        /^(?:bloque principal|parte principal|cuerpo|bloque de volumen|bloque tempo|bloque de cuestas|rodaje continuo|base aer[oó]bica)[^(:]*/i
       );
       if (meta) mainMetas.push(meta);
       if (body) mainLines.push(body);
@@ -1604,9 +1615,9 @@ function calculateSessionMetrics(
 
     return {
       totalBadge: `${totDist.toFixed(1)} km · ${totDur} min`,
-      warmup: { badgeLabel: `${wTime} min`, pace: wPace },
+      warmup: { badgeLabel: `${wDist.toFixed(1)} km · ${wTime} min`, pace: wPace },
       main: { badgeLabel: `${mDist.toFixed(1)} km · ${mTime} min`, pace: mPace },
-      cooldown: { badgeLabel: `${cTime} min`, pace: cPace },
+      cooldown: { badgeLabel: `${cDist.toFixed(1)} km · ${cTime} min`, pace: cPace },
     };
   }
 
