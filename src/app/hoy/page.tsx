@@ -527,7 +527,7 @@ export default function HoyPage() {
                           }`}
                         />
                         <span className="truncate">
-                          Adaptación · Recup. {readiness?.score ?? "—"}%
+                          Adaptar · {readiness?.score ?? "—"}%
                         </span>
                       </button>
                     </div>
@@ -667,8 +667,9 @@ export default function HoyPage() {
                         <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Ritmo Objetivo</div>
                         <div className="text-sm sm:text-base font-bold font-mono tabular-nums mt-1 truncate" style={{ color: "var(--color-brand)" }}>
                           {(() => {
-                            const textNotes = `${displaySession.planned_code || ""} ${displaySession.notes || ""}`;
-                            const matchPace = textNotes.match(/(\d:\d{2})\s*[-–]\s*(\d:\d{2})/);
+                            const raw = `${displaySession.planned_code || ""} ${displaySession.notes || ""}`;
+                            const mainPart = raw.match(/(?:parte\s*principal|bloque\s*principal)[\s\S]*?(?:vuelta\s*a\s*la\s*calma|$)/i)?.[0] || "";
+                            const matchPace = mainPart.match(/(\d:\d{2})\s*[-–]\s*(\d:\d{2})/);
                             if (matchPace) return `${matchPace[1]}–${matchPace[2]}`;
                             if (vamZone) return vamZone.rangeLabel.replace(" min/km", "");
                             return "5:10–5:25";
@@ -677,14 +678,12 @@ export default function HoyPage() {
                         </div>
                       </div>
                     )}
-                    {(displaySession.rpe != null || displaySession.discipline === "crossfit") && (
-                      <div className="p-3.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Esfuerzo</div>
-                        <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
-                          RPE {displaySession.rpe || "7-8"}
-                        </div>
+                    <div className="p-3.5">
+                      <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>Esfuerzo</div>
+                      <div className="text-lg font-bold font-mono tabular-nums mt-0.5" style={{ color: "var(--color-text)" }}>
+                        RPE {displaySession.rpe || (`${displaySession.planned_code || ""} ${displaySession.notes || ""}`.match(/RPE\s*(\d+(?:\s*[-–]\s*\d+)?)/i)?.[1]?.replace(/\s+/g, "") || "7-8")}
                       </div>
-                    )}
+                    </div>
                   </div>
                 )}
 

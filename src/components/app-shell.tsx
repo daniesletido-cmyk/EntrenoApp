@@ -29,7 +29,7 @@ interface NavItemDef {
   aliases?: string[];
 }
 
-// 4 secciones principales limpias y bien delimitadas: Hoy · Plan · Estado · Ajustes
+// 5 secciones principales limpias y bien delimitadas: Hoy · Plan · Estado · Sueño · Ajustes
 const MAIN_NAV: NavItemDef[] = [
   {
     href: "/hoy",
@@ -336,7 +336,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       >
         <nav
           aria-label="Navegación principal móvil"
-          className="harbiz-glass"
+          className="harbiz-glass grid grid-cols-5 items-center w-full"
           style={{
             borderLeft: "none",
             borderRight: "none",
@@ -344,9 +344,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             borderTop: "1px solid var(--color-border)",
             paddingTop: "6px",
             paddingBottom: "calc(6px + env(safe-area-inset-bottom, 0px))",
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            alignItems: "center",
           }}
         >
           {MAIN_NAV.map((item) => {
