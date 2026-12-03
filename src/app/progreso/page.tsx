@@ -377,84 +377,86 @@ export default function ProgresoPage() {
       : null;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-5">
+    <div className="w-full max-w-none mx-auto space-y-6">
       <PageHeader
         title="Estado"
         description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
       />
 
+      {/* Fila Superior: Mapa Muscular (7/12) + Recuperación, Peso S200 y Progreso Maratón (5/12) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* BLOQUE 1: RECUPERACIÓN Y BIOMETRÍA HOY */}
-      <section className="lg:col-span-5 lg:sticky lg:top-6 min-w-0 space-y-3">
-        <RecoveryRing
-          variant="full"
-          score={readinessToday?.score ?? null}
-          hrvMs={readinessToday?.stats?.hrvMs ?? latestSleep?.hrv_rmssd ?? null}
-          restingHr={readinessToday?.stats?.restingHr ?? latestSleep?.resting_hr ?? null}
-          sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
-          sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
-          respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
-          morningBaseScore={(readinessToday?.stats as any)?.morningBaseScore ?? null}
-          trainingStrainPct={(readinessToday?.stats as any)?.trainingStrainPct ?? 0}
-          fatiguePenaltyPct={(readinessToday?.stats as any)?.fatiguePenaltyPct ?? 0}
-          strainBreakdown={(readinessToday?.stats as any)?.strainBreakdown ?? []}
-          lastSyncDate={readinessToday?.stats?.lastSyncDate ?? null}
-        />
-        {readinessToday?.stats?.lastSyncDate && (
-          <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
-            Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
-            {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
-            {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
-          </div>
-        )}
+        <section className="lg:col-span-7 min-w-0 space-y-4">
+          <WeeklyMuscleMap />
+        </section>
 
-        <div className="surface p-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0 text-zinc-700 dark:text-zinc-300">
-              <Scale size={18} />
+        <section className="lg:col-span-5 min-w-0 space-y-4">
+          <RecoveryRing
+            variant="full"
+            score={readinessToday?.score ?? null}
+            hrvMs={readinessToday?.stats?.hrvMs ?? latestSleep?.hrv_rmssd ?? null}
+            restingHr={readinessToday?.stats?.restingHr ?? latestSleep?.resting_hr ?? null}
+            sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
+            sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
+            respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
+            morningBaseScore={(readinessToday?.stats as any)?.morningBaseScore ?? null}
+            trainingStrainPct={(readinessToday?.stats as any)?.trainingStrainPct ?? 0}
+            fatiguePenaltyPct={(readinessToday?.stats as any)?.fatiguePenaltyPct ?? 0}
+            strainBreakdown={(readinessToday?.stats as any)?.strainBreakdown ?? []}
+            lastSyncDate={readinessToday?.stats?.lastSyncDate ?? null}
+          />
+          {readinessToday?.stats?.lastSyncDate && (
+            <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
+              Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
+              {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
+              {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
             </div>
-            <div className="min-w-0">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Último Peso (Xiaomi S200)
+          )}
+
+          <div className="surface p-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0 text-zinc-700 dark:text-zinc-300">
+                <Scale size={18} />
               </div>
-              <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
+              <div className="min-w-0">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Último Peso (Xiaomi S200)
+                </div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+                  {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
+                </div>
               </div>
+            </div>
+
+            <div className="text-right shrink-0">
+              {weightTrendKg !== null ? (
+                <span
+                  className={`inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
+                    weightTrendKg <= 0
+                      ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
+                      : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80"
+                  }`}
+                >
+                  {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg / sem
+                </span>
+              ) : (
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">{latestMeasurement?.date || "Sin registro"}</span>
+              )}
+              {latestMeasurement?.body_fat_pct != null && (
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
+                  {latestMeasurement.body_fat_pct.toFixed(1)}% grasa
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="text-right shrink-0">
-            {weightTrendKg !== null ? (
-              <span
-                className={`inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
-                  weightTrendKg <= 0
-                    ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
-                    : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80"
-                }`}
-              >
-                {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg / sem
-              </span>
-            ) : (
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">{latestMeasurement?.date || "Sin registro"}</span>
-            )}
-            {latestMeasurement?.body_fat_pct != null && (
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
-                {latestMeasurement.body_fat_pct.toFixed(1)}% grasa
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-      {/* BLOQUE 2: EVOLUCIÓN, CARGA MUSCULAR Y MACROCICLO */}
-      <section className="lg:col-span-7 min-w-0 space-y-4">
-        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 px-1">
-          2. Evolución y Carga Semanal
-        </div>
-        <WeeklyMuscleMap />
-        <MarathonProjectionCard />
+          <MarathonProjectionCard />
+        </section>
+      </div>
+
+      {/* Fila Inferior a Ancho Completo: Eficiencia Aeróbica (EF) */}
+      <section className="w-full min-w-0">
         <AerobicEfficiencyCard />
       </section>
-      </div>
 
       {/* ACORDEÓN CERRADO POR DEFECTO: Gráficos detallados, peso, sueño y marcas */}
       <div className="surface p-4">

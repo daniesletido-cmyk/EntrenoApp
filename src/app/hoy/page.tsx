@@ -337,8 +337,8 @@ export default function HoyPage() {
   }
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-4">
-      {/* Cabecera mínima (Móvil + Escritorio): Día actual + Anillo compacto de Recuperación */}
+    <div className="w-full max-w-none mx-auto space-y-4">
+      {/* Cabecera mínima (Móvil + Escritorio): Día actual + Anillo compacto en móvil */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
@@ -350,15 +350,17 @@ export default function HoyPage() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <RecoveryRing
-            score={readiness?.score ?? null}
-            morningBaseScore={(readiness as any)?.stats?.morningBaseScore ?? null}
-            trainingStrainPct={(readiness as any)?.stats?.trainingStrainPct ?? 0}
-            fatiguePenaltyPct={(readiness as any)?.stats?.fatiguePenaltyPct ?? 0}
-            strainBreakdown={(readiness as any)?.stats?.strainBreakdown ?? []}
-            lastSyncDate={(readiness as any)?.stats?.lastSyncDate ?? null}
-            variant="compact"
-          />
+          <div className="lg:hidden">
+            <RecoveryRing
+              score={readiness?.score ?? null}
+              morningBaseScore={(readiness as any)?.stats?.morningBaseScore ?? null}
+              trainingStrainPct={(readiness as any)?.stats?.trainingStrainPct ?? 0}
+              fatiguePenaltyPct={(readiness as any)?.stats?.fatiguePenaltyPct ?? 0}
+              strainBreakdown={(readiness as any)?.stats?.strainBreakdown ?? []}
+              lastSyncDate={(readiness as any)?.stats?.lastSyncDate ?? null}
+              variant="compact"
+            />
+          </div>
           <button
             type="button"
             onClick={() => load(true)}
@@ -371,10 +373,11 @@ export default function HoyPage() {
         </div>
       </div>
 
-      {/* Contenido principal: 1 columna en móvil, 2 columnas equilibradas en PC */}
+      {/* Contenido principal: 1 columna en móvil, 2 columnas equilibradas en PC (8/12 Sesión + 4/12 Panel Lateral) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* 1. Selector de día de la semana + Resumen semanal PC (Derecha sticky en PC, arriba en móvil) */}
-        <div className="lg:col-span-4 order-1 lg:order-2 lg:sticky lg:top-6 min-w-0 space-y-4">
+        {/* Columna Izquierda (lg:col-span-8): Tira semanal L-D + Tarjeta de Sesión */}
+        <div className="lg:col-span-8 min-w-0 space-y-4">
+          {/* 1. Selector de día de la semana (L M X J V S D) */}
           <section className="surface p-3.5 sm:p-4">
             <div className="snap-carousel gap-2 text-center">
               {weekDays.map((dIso, idx) => {
@@ -432,40 +435,7 @@ export default function HoyPage() {
             </div>
           </section>
 
-          {/* Tarjeta lateral resumen en PC */}
-          <section className="hidden lg:block surface p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Semana en curso
-              </span>
-              <Link href="/plan-semanal" className="text-xs font-semibold text-red-600 hover:text-red-700 no-underline">
-                Ver plan completo
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Completadas
-                </div>
-                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
-                  {weekSessions.filter((s) => s.status === "realizada" || s.status === "parcial").length}/
-                  {weekSessions.filter((s) => s.discipline !== "descanso").length}
-                </div>
-              </div>
-              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Volumen Plan
-                </div>
-                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
-                  {Math.round(weekSessions.reduce((acc, s) => acc + (s.distance_km ?? 0), 0) * 10) / 10} km
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* 2. Sesión Programada del Día (Izquierda protagonista en PC) */}
-        <div className="lg:col-span-8 order-2 lg:order-1 min-w-0 space-y-4">
+          {/* 2. Sesión Programada del Día */}
           {daySessions.length === 0 ? (
             <EmptyState
               icon={<BedDouble size={24} />}
@@ -803,6 +773,99 @@ export default function HoyPage() {
             </div>
           )}
         </div>
+
+        {/* Columna Derecha Sticky en PC (lg:col-span-4): Recuperación ampliada, Pauta Fisio & Nutrición y Semana */}
+        <aside className="hidden lg:flex lg:col-span-4 lg:sticky lg:top-6 min-w-0 flex-col gap-4">
+          <RecoveryRing
+            variant="full"
+            score={readiness?.score ?? null}
+            hrvMs={(readiness as any)?.stats?.hrvMs ?? null}
+            restingHr={(readiness as any)?.stats?.restingHr ?? null}
+            sleepHours={(readiness as any)?.stats?.sleepHours ?? null}
+            sleepScore={(readiness as any)?.stats?.sleepScore ?? null}
+            respRate={(readiness as any)?.stats?.respRate ?? null}
+            morningBaseScore={(readiness as any)?.stats?.morningBaseScore ?? null}
+            trainingStrainPct={(readiness as any)?.stats?.trainingStrainPct ?? 0}
+            fatiguePenaltyPct={(readiness as any)?.stats?.fatiguePenaltyPct ?? 0}
+            strainBreakdown={(readiness as any)?.stats?.strainBreakdown ?? []}
+            lastSyncDate={(readiness as any)?.stats?.lastSyncDate ?? null}
+          />
+
+          {/* Pauta Fisio & Nutrición abierta en PC */}
+          <section className="surface p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Pauta Fisio &amp; Nutrición
+              </span>
+              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+                {daySessions[0]?.discipline === "crossfit"
+                  ? "Box / Fuerza"
+                  : daySessions[0]?.discipline === "natacion"
+                  ? "Agua"
+                  : daySessions[0]?.discipline === "descanso" || daySessions.length === 0
+                  ? "Descarga"
+                  : "Carrera"}
+              </span>
+            </div>
+
+            <div className="space-y-2.5 text-xs leading-relaxed">
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 space-y-1">
+                <div className="font-bold text-zinc-900 dark:text-zinc-50">Criterio Fisioterapeuta</div>
+                <p className="text-zinc-600 dark:text-zinc-300">
+                  {daySessions[0]?.discipline === "crossfit"
+                    ? "Prioriza técnica limpia y control lumbar en bisagra de cadera; evita fatigar gemelos y sóleos de cara al volumen de carrera."
+                    : daySessions[0]?.discipline === "natacion"
+                    ? "Mantén la brazada larga y el rolido fluido para descomprimir la cadena posterior sin impacto articular."
+                    : daySessions[0]?.discipline === "descanso" || daySessions.length === 0
+                    ? "Día clave de supercompensación: 10 min de movilidad de cadera/tobillo y descarga suave de gemelos."
+                    : "Respeta el calentamiento R0 (5:45-5:30 min/km) y no aceleres la parte principal por encima del ritmo objetivo."}
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 space-y-1">
+                <div className="font-bold text-zinc-900 dark:text-zinc-50">Hidratación &amp; Energía</div>
+                <p className="text-zinc-600 dark:text-zinc-300">
+                  {daySessions[0]?.discipline === "crossfit"
+                    ? "Pre-entreno ligero (plátano o avena + dátiles 60 min antes) y 500 ml de agua con electrolitos; post-entreno rico en proteína y semillas de calabaza o chía."
+                    : daySessions[0]?.discipline === "descanso" || daySessions.length === 0
+                    ? "Prioriza proteína repartida, verdura y grasas limpias (AOVE, aguacate, semillas de calabaza o girasol)."
+                    : "Hidratación previa con electrolitos y recuperación en los 30-45 min posteriores con carbohidratos rápidos (plátano, dátiles) y proteína."}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Resumen rápido semanal */}
+          <section className="surface p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Semana en curso
+              </span>
+              <Link href="/plan-semanal" className="text-xs font-semibold text-red-600 hover:text-red-700 no-underline">
+                Ver plan completo
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Completadas
+                </div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                  {weekSessions.filter((s) => s.status === "realizada" || s.status === "parcial").length}/
+                  {weekSessions.filter((s) => s.discipline !== "descanso").length}
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Volumen Plan
+                </div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                  {Math.round(weekSessions.reduce((acc, s) => acc + (s.distance_km ?? 0), 0) * 10) / 10} km
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
       </div>
 
       <FallbackManualModal

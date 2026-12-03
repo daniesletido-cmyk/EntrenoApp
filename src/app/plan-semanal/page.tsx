@@ -399,7 +399,7 @@ export default function PlanSemanalPage() {
   const totalSessions = sessions.filter((s) => s.discipline !== "descanso").length;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto px-0 md:px-2 overflow-x-hidden">
+    <div className="w-full max-w-none mx-auto px-0 overflow-x-hidden">
       <PageHeader
         title="Plan semanal"
         description="Planifica qué toca cada día — carrera, gimnasio, natación… — y luego registra el resultado en Registro."

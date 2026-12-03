@@ -169,9 +169,11 @@ export function AerobicEfficiencyCard({ initialData }: AerobicEfficiencyCardProp
         </div>
       </div>
 
+      {/* Sesiones Analizadas + Criterio Técnico en 2 columnas en PC */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       {/* Listado Limpio de Sesiones Analizadas */}
       {data.sessions.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-2 min-w-0">
           <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider flex items-center justify-between gap-2">
             <span>Sesiones Analizadas ({data.sessions.length})</span>
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
@@ -249,6 +251,7 @@ export function AerobicEfficiencyCard({ initialData }: AerobicEfficiencyCardProp
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

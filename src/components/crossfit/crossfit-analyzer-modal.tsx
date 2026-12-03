@@ -123,17 +123,17 @@ export function CrossfitAnalyzerModal({
   if (!inline && !isOpen) return null;
 
   const content = (
-      <div className={inline ? "w-full bg-white rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col overflow-hidden" : "w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"}>
+      <div className={inline ? "w-full bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col overflow-hidden" : "w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"}>
         {/* Cabecera */}
         <div className="px-4 sm:px-6 py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50/50 dark:bg-zinc-900/50 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
-              <Flame size={20} />
+              <Dumbbell size={20} />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-2">
                 <span>Escáner Semanal CrossFit</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/70 text-red-700 border border-red-200 dark:border-red-800/80">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800/80">
                   Visión IA
                 </span>
               </h3>
@@ -155,41 +155,73 @@ export function CrossfitAnalyzerModal({
           )}
         </div>
 
-        {/* Cuerpo */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1">
-          {/* Zona de subida o foto */}
-          {!analysis && !analyzing && (
-            <div className="space-y-4 text-center py-6 sm:py-8">
-              <div className="w-16 h-16 rounded-3xl bg-red-50 dark:bg-red-950/40 text-red-600 border border-red-200 dark:border-red-900/50 flex items-center justify-center mx-auto shadow-sm">
-                <Camera size={30} />
-              </div>
+        {/* Cuerpo: 2 columnas en PC cuando es inline (lg:col-span-5 subida/preview + lg:col-span-7 bloques y veredicto) */}
+        <div className={inline ? "p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-1 min-w-0" : "p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 flex-1"}>
+          {/* Columna Izquierda (Subida o Preview de Pizarra) */}
+          <div className={inline ? "lg:col-span-5 min-w-0 space-y-4" : ""}>
+            {(!analysis && !analyzing) || inline ? (
+              <div className="space-y-4 text-center py-6 sm:py-8 px-4 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-800/40">
+                {imagePreview ? (
+                  <div className="space-y-3">
+                    <img
+                      src={imagePreview}
+                      alt="Pizarra semanal de CrossFit"
+                      className="w-full max-h-72 object-contain rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 mx-auto"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-16 h-16 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 border border-red-200 dark:border-red-900/50 flex items-center justify-center mx-auto">
+                    <Camera size={28} />
+                  </div>
+                )}
 
-              <div className="max-w-md mx-auto space-y-1">
-                <h4 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
-                  Foto o Captura de la Pizarra de CrossFit
-                </h4>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                  Sube la foto semanal con los bloques de Fuerza y WOD. La IA traducirá los ejercicios a español con pesos en kg y evaluará si te conviene ir <strong>Martes y Jueves a las 19:00h</strong> según tu objetivo de carrera.
-                </p>
-              </div>
+                <div className="max-w-md mx-auto space-y-1">
+                  <h4 className="font-bold text-base text-zinc-900 dark:text-zinc-100">
+                    Foto o Captura de la Pizarra de CrossFit
+                  </h4>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    Sube la foto semanal con los bloques de Fuerza y WOD. La IA traducirá los ejercicios a español con pesos en kg y evaluará si te conviene ir <strong>Martes y Jueves a las 19:00h</strong> según tu objetivo de carrera.
+                  </p>
+                </div>
 
-              <div className="flex items-center justify-center gap-3 pt-2">
-                <Button
-                  variant="primary"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="bg-red-600 hover:bg-red-700 text-white rounded-xl py-2 px-5 text-xs flex items-center gap-2 shadow-sm"
-                >
-                  <Camera size={14} />
-                  <span>Hacer Foto o Subir Imagen</span>
-                </Button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  onChange={handleFileChange}
-                  className="hidden"
-                />
+                <div className="flex items-center justify-center gap-3 pt-1">
+                  <Button
+                    variant="primary"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="bg-red-600 hover:bg-red-700 text-white rounded-xl py-2 px-5 text-xs flex items-center gap-2"
+                  >
+                    <Camera size={14} />
+                    <span>{imagePreview ? "Subir otra imagen" : "Hacer Foto o Subir Imagen"}</span>
+                  </Button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Columna Derecha (Análisis, Veredicto y Bloques A/B/C) */}
+          <div className={inline ? "lg:col-span-7 min-w-0 space-y-4" : ""}>
+          {inline && !analysis && !analyzing && (
+            <div className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Qué obtendrás al subir la pizarra
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
+                  <div className="font-bold text-zinc-900 dark:text-zinc-100">Bloques A · B · C en kg</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">Traducción línea por línea de Fuerza y Metcon con cargas exactas en kg.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-1">
+                  <div className="font-bold text-zinc-900 dark:text-zinc-100">Criterio Maratón &amp; 19:00h</div>
+                  <p className="text-zinc-500 dark:text-zinc-400">Evaluación de interferencia en piernas y recomendación de días óptimos.</p>
+                </div>
               </div>
             </div>
           )}
@@ -198,7 +230,7 @@ export function CrossfitAnalyzerModal({
           {analyzing && (
             <div className="py-12 text-center space-y-4 animate-in fade-in">
               <div className="w-14 h-14 rounded-2xl bg-red-600/10 text-red-600 flex items-center justify-center mx-auto">
-                <Flame size={28} className="animate-pulse" />
+                <Dumbbell size={28} className="animate-pulse" />
               </div>
               <div className="space-y-1">
                 <h4 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
@@ -361,6 +393,7 @@ export function CrossfitAnalyzerModal({
               </div>
             </div>
           )}
+          </div>
         </div>
 
         {/* Footer */}

@@ -454,7 +454,7 @@ export default function SuenoPage() {
     : circumference;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto min-w-0 overflow-x-hidden flex flex-col gap-3 sm:gap-4">
+    <div className="w-full max-w-none mx-auto min-w-0 overflow-x-hidden flex flex-col gap-3 sm:gap-4">
       <PageHeader
         title="Sueño & Recuperación"
         description="Análisis nocturno de fases, biometría HRV/RHR y balance semanal de descanso."
@@ -548,9 +548,9 @@ export default function SuenoPage() {
         </div>
       </div>
 
-      {/* 2 COLUMNAS EN PC (Detalle Nocturno a la izquierda, Tendencia y Sync sticky a la derecha) */}
+      {/* 2 COLUMNAS EN PC (5/12 Resumen Nocturno, Fases y Biometría + 7/12 Tendencia y Sync) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 min-w-0 space-y-4">
+        <div className="lg:col-span-5 lg:sticky lg:top-6 min-w-0 space-y-4">
           {/* ESTADO CARGANDO */}
           {loading && logs.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-xs flex items-center justify-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
@@ -824,8 +824,8 @@ export default function SuenoPage() {
       )}
         </div>
 
-        {/* COLUMNA DERECHA STICKY EN PC: TENDENCIA Y SINCRONIZACIÓN */}
-        <div className="lg:col-span-5 lg:sticky lg:top-6 min-w-0 space-y-4">
+        {/* COLUMNA DERECHA EN PC (7/12): TENDENCIA AMPLIA Y SINCRONIZACIÓN */}
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           {/* 5. TENDENCIA (7 / 14 DÍAS) */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs min-w-0">
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
