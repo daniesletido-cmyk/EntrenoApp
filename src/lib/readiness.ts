@@ -301,6 +301,94 @@ function getSportSpecificReadinessAdvice(
   }
 }
 
+export interface MorningBaseInput {
+  hrv: number | null | undefined;
+  rhr: number | null | undefined;
+  sleepHours: number | null | undefined;
+  sleepScore: number | null | undefined;
+  respRate?: number | null | undefined;
+  baselineHrv?: number | null | undefined;
+  baselineRhr?: number | null | undefined;
+  baselineResp?: number | null | undefined;
+}
+
+/**
+ * Función matemática 100% pura e inmutable para calcular la Base Matutina (0-100%).
+ * Sin efectos secundarios, sin dependencias de fecha/hora ni sesiones diurnas.
+ */
+export function calcularBaseMatutina(input: MorningBaseInput): number {
+  const {
+    hrv,
+    rhr,
+    sleepHours,
+    sleepScore,
+    respRate = null,
+    baselineHrv = 55,
+    baselineRhr = 54,
+    baselineResp = null,
+  } = input;
+
+  const weighted: { score: number; weight: number }[] = [];
+
+  if (hrv != null && Number.isFinite(hrv)) {
+    const refHrv = baselineHrv && baselineHrv > 0 ? baselineHrv : 55;
+    const ratio = hrv / refHrv;
+    let hrvScore = 75;
+    if (ratio >= 1.08) hrvScore = 96;
+    else if (ratio >= 1.0) hrvScore = 88;
+    else if (ratio >= 0.94) hrvScore = 76;
+    else if (ratio >= 0.85) hrvScore = 60;
+    else hrvScore = Math.max(18, Math.round(60 - (0.85 - ratio) * 180));
+    weighted.push({ score: hrvScore, weight: 0.40 });
+  }
+
+  if (rhr != null && Number.isFinite(rhr)) {
+    const refRhr = baselineRhr && baselineRhr > 0 ? baselineRhr : 54;
+    const deltaRhr = rhr - refRhr;
+    let rhrScore = 80;
+    if (deltaRhr <= -2) rhrScore = 96;
+    else if (deltaRhr <= 0) rhrScore = 88;
+    else if (deltaRhr <= 2) rhrScore = 76;
+    else if (deltaRhr <= 4) rhrScore = 62;
+    else if (deltaRhr <= 8) rhrScore = 40;
+    else rhrScore = Math.max(15, Math.round(40 - (deltaRhr - 8) * 5));
+    weighted.push({ score: rhrScore, weight: 0.25 });
+  }
+
+  if (sleepHours != null || sleepScore != null) {
+    const hrs = sleepHours ?? 0;
+    let hoursPts = 48;
+    if (hrs >= 8.5) hoursPts = 60;
+    else if (hrs >= 7.8) hoursPts = 58;
+    else if (hrs >= 7.0) hoursPts = 48;
+    else if (hrs >= 6.0) hoursPts = 34;
+    else if (hrs >= 5.0) hoursPts = 22;
+    else if (hrs > 0) hoursPts = 15;
+
+    let qualityPts = 26;
+    if (sleepScore != null) {
+      if (sleepScore >= 85) qualityPts = 40;
+      else if (sleepScore >= 75) qualityPts = 34;
+      else if (sleepScore >= 65) qualityPts = 26;
+      else qualityPts = 12;
+    }
+    const sleepVal = Math.min(100, Math.max(10, hoursPts + qualityPts));
+    weighted.push({ score: sleepVal, weight: 0.25 });
+  }
+
+  let respScore = 85;
+  if (respRate != null && baselineResp != null && baselineResp > 0) {
+    const respDelta = respRate - baselineResp;
+    if (respDelta > 2.0) respScore = 65;
+    else if (respDelta > 1.0) respScore = 75;
+  }
+  weighted.push({ score: respScore, weight: 0.10 });
+
+  const totalW = weighted.reduce((acc, c) => acc + c.weight, 0);
+  const raw = totalW > 0 ? weighted.reduce((acc, c) => acc + c.score * c.weight, 0) / totalW : 75;
+  return Math.max(0, Math.min(100, Math.round(raw)));
+}
+
 export function computeDailyReadiness(targetDate: string): DailyReadiness {
   const yesterday = addDays(targetDate, -1);
   const twoDaysAgo = addDays(targetDate, -2);
@@ -682,7 +770,16 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
       ? weightedComponents.reduce((acc, c) => acc + c.score * c.weight, 0) / totalWeight
       : Math.round(sleepScoreVal * 0.45 + weeklyScoreVal * 0.55);
 
-  const computedMorningBase = Math.max(0, Math.min(100, Math.round(rawMorningScore)));
+  const computedMorningBase = calcularBaseMatutina({
+    hrv: latestHrv,
+    rhr: latestRhr,
+    sleepHours: lastNightSleep?.hours ?? null,
+    sleepScore: lastNightSleep?.score ?? null,
+    respRate: latestResp,
+    baselineHrv,
+    baselineRhr,
+    baselineResp,
+  });
   // Stamp determinista basado únicamente en valores biométricos reales (nunca updated_at)
   const sleepSyncStamp = lastNightSleep
     ? `${lastNightSleep.date}:${lastNightSleep.hours ?? ""}:${lastNightSleep.score ?? ""}:${lastNightSleep.hrv_rmssd ?? ""}:${lastNightSleep.resting_hr ?? ""}:${lastNightSleep.respiratory_rate ?? ""}:${lastNightSleep.nap_min ?? ""}`
