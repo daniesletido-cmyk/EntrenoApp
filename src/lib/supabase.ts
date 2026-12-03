@@ -399,6 +399,95 @@ export async function fetchSleepFromSupabase(
   }
 }
 
+export interface DailyReadinessRecord {
+  date: string;
+  morning_base_score: number;
+  sleep_sync_at: string | null;
+  training_strain_pct: number;
+  fatigue_penalty_pct: number;
+  current_score: number;
+  strain_breakdown: { label: string; pct: number }[];
+  updated_at?: string;
+}
+
+/**
+ * Persiste la recuperación diaria (Base Matutina + Score actual) en Supabase (`daily_readiness`)
+ */
+export async function upsertDailyReadinessToSupabase(
+  record: DailyReadinessRecord,
+  userId?: string
+): Promise<boolean> {
+  const sb = getSupabase();
+  if (!sb) return false;
+
+  try {
+    const payload: Record<string, unknown> = {
+      date: record.date,
+      morning_base_score: record.morning_base_score,
+      sleep_sync_at: record.sleep_sync_at,
+      training_strain_pct: record.training_strain_pct,
+      fatigue_penalty_pct: record.fatigue_penalty_pct,
+      current_score: record.current_score,
+      strain_breakdown: record.strain_breakdown,
+      updated_at: record.updated_at || new Date().toISOString(),
+    };
+    if (userId) {
+      payload.user_id = userId;
+    }
+
+    const { error } = await sb
+      .from("daily_readiness")
+      .upsert(payload, { onConflict: userId ? "user_id,date" : "date" });
+
+    if (error) {
+      console.warn("[Supabase] Aviso upsert daily_readiness:", error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn("[Supabase] Excepción en upsertDailyReadinessToSupabase:", err);
+    return false;
+  }
+}
+
+/**
+ * Lee la recuperación diaria persistida desde Supabase (`daily_readiness`)
+ */
+export async function fetchDailyReadinessFromSupabase(
+  date: string,
+  userId?: string
+): Promise<DailyReadinessRecord | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+
+  try {
+    let query = sb.from("daily_readiness").select("*").eq("date", date);
+    if (userId) query = query.eq("user_id", userId);
+
+    const { data, error } = await query.maybeSingle();
+    if (error) {
+      console.warn("[Supabase] Aviso lectura daily_readiness:", error.message);
+      return null;
+    }
+    if (!data) return null;
+
+    return {
+      date: data.date,
+      morning_base_score: Number(data.morning_base_score),
+      sleep_sync_at: data.sleep_sync_at ?? null,
+      training_strain_pct: Number(data.training_strain_pct ?? 0),
+      fatigue_penalty_pct: Number(data.fatigue_penalty_pct ?? 0),
+      current_score: Number(data.current_score),
+      strain_breakdown: Array.isArray(data.strain_breakdown)
+        ? data.strain_breakdown
+        : ((tryParseJson(data.strain_breakdown) as { label: string; pct: number }[]) || []),
+      updated_at: data.updated_at,
+    };
+  } catch {
+    return null;
+  }
+}
+
 function tryParseJson(str: unknown): unknown {
   if (typeof str !== "string") return str;
   try {

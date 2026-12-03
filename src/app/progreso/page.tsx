@@ -55,6 +55,8 @@ import {
   getLocalHistory,
   saveLocalMeasurements,
   getLocalMeasurements,
+  saveLocalReadiness,
+  getLocalReadiness,
 } from "@/lib/client-persistence";
 import { mutateWithOfflineSync } from "@/lib/offline-sync";
 
@@ -250,15 +252,25 @@ export default function ProgresoPage() {
       .catch(() => {});
 
     const today = todayISO();
-    fetch(`/api/sleep?from=${addDays(today, -30)}&to=${today}`)
+    const t = Date.now();
+    getLocalReadiness(today)
+      .then((cached) => {
+        if (cached) setReadinessToday(cached);
+      })
+      .catch(() => {});
+
+    fetch(`/api/sleep?from=${addDays(today, -30)}&to=${today}&t=${t}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => setSleepLogs(d.logs ?? []))
       .catch(() => {});
 
-    fetch(`/api/readiness?date=${today}`)
+    fetch(`/api/readiness?date=${today}&t=${t}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
-        if (d.readiness) setReadinessToday(d.readiness);
+        if (d.readiness) {
+          setReadinessToday(d.readiness);
+          saveLocalReadiness(today, d.readiness);
+        }
       })
       .catch(() => {});
 
@@ -270,6 +282,13 @@ export default function ProgresoPage() {
 
   useEffect(() => {
     load();
+    const onRefresh = () => load();
+    window.addEventListener("entrenoapp:refresh", onRefresh);
+    window.addEventListener("entrenoapp:sleep-updated", onRefresh);
+    return () => {
+      window.removeEventListener("entrenoapp:refresh", onRefresh);
+      window.removeEventListener("entrenoapp:sleep-updated", onRefresh);
+    };
   }, [load]);
 
   async function addWeight() {

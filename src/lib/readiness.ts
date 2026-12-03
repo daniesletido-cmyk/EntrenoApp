@@ -683,8 +683,9 @@ export function computeDailyReadiness(targetDate: string): DailyReadiness {
       : Math.round(sleepScoreVal * 0.45 + weeklyScoreVal * 0.55);
 
   const computedMorningBase = Math.max(0, Math.min(100, Math.round(rawMorningScore)));
+  // Stamp determinista basado únicamente en valores biométricos reales (nunca updated_at)
   const sleepSyncStamp = lastNightSleep
-    ? `${lastNightSleep.date}:${lastNightSleep.updated_at || lastNightSleep.hours || ""}:${lastNightSleep.hrv_rmssd ?? ""}:${lastNightSleep.resting_hr ?? ""}`
+    ? `${lastNightSleep.date}:${lastNightSleep.hours ?? ""}:${lastNightSleep.score ?? ""}:${lastNightSleep.hrv_rmssd ?? ""}:${lastNightSleep.resting_hr ?? ""}:${lastNightSleep.respiratory_rate ?? ""}:${lastNightSleep.nap_min ?? ""}`
     : "none";
 
   // Capa 1: Base Matutina persistida en daily_recovery (fija si no hay nuevos datos nocturnos)

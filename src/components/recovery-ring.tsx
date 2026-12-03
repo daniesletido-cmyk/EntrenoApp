@@ -76,7 +76,8 @@ export function RecoveryRing({
   headerExtra,
 }: RecoveryRingProps) {
   const [infoOpen, setInfoOpen] = useState(false);
-  const resolvedScore = typeof score === "number" && Number.isFinite(score) ? score : 80;
+  const hasScore = typeof score === "number" && Number.isFinite(score);
+  const resolvedScore = hasScore ? score : 0;
   const meta = getRecoveryZone(resolvedScore);
   const baseVal = morningBaseScore ?? resolvedScore;
   const strainVal = trainingStrainPct ?? 0;
@@ -111,12 +112,12 @@ export function RecoveryRing({
               />
             </svg>
             <span className="absolute text-[9px] font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-              {meta.score}
+              {hasScore ? meta.score : "—"}
             </span>
           </div>
           <div className="flex flex-col leading-none pr-0.5 text-left">
             <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">Recuperación</span>
-            <span className="text-xs font-extrabold font-mono tabular-nums">{meta.score}%</span>
+            <span className="text-xs font-extrabold font-mono tabular-nums">{hasScore ? `${meta.score}%` : "—"}</span>
           </div>
         </button>
 
@@ -240,7 +241,7 @@ export function RecoveryRing({
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="text-3xl font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 leading-none">
-                  {meta.score}%
+                  {hasScore ? `${meta.score}%` : "—"}
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">
                   Recovery
