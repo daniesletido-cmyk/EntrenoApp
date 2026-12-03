@@ -1,143 +1,30 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, CheckCircle2, Info } from "lucide-react";
+import { Activity, AlertTriangle, Info, Stethoscope } from "lucide-react";
 import { weekStartOf, addDays, todayISO } from "@/lib/dates";
 import type { SessionRow } from "@/lib/repo/sessions";
+import {
+  calcularCargaMuscularSemanal,
+  MUSCLE_CATALOG,
+  type MuscleId,
+} from "@/lib/muscle-load";
 
-export type MuscleId =
-  | "hombros"
-  | "pectoral"
-  | "biceps"
-  | "antebrazos"
-  | "core"
-  | "cuadriceps"
-  | "aductores"
-  | "tibiales"
-  | "trapecio"
-  | "dorsal"
-  | "triceps"
-  | "lumbar"
-  | "gluteos"
-  | "isquios"
-  | "gemelos";
+export type { MuscleId };
 
-interface MuscleMeta {
-  id: MuscleId;
-  name: string;
-  view: "frontal" | "dorsal";
-}
-
-const MUSCLE_CATALOG: Record<MuscleId, MuscleMeta> = {
-  hombros: { id: "hombros", name: "Hombros (Deltoides)", view: "frontal" },
-  pectoral: { id: "pectoral", name: "Pectoral", view: "frontal" },
-  biceps: { id: "biceps", name: "Bíceps", view: "frontal" },
-  antebrazos: { id: "antebrazos", name: "Antebrazos", view: "frontal" },
-  core: { id: "core", name: "Core / Abdomen", view: "frontal" },
-  cuadriceps: { id: "cuadriceps", name: "Cuádriceps", view: "frontal" },
-  aductores: { id: "aductores", name: "Aductores", view: "frontal" },
-  tibiales: { id: "tibiales", name: "Tibiales", view: "frontal" },
-  trapecio: { id: "trapecio", name: "Trapecio y Espalda Alta", view: "dorsal" },
-  dorsal: { id: "dorsal", name: "Dorsal Ancho", view: "dorsal" },
-  triceps: { id: "triceps", name: "Tríceps", view: "dorsal" },
-  lumbar: { id: "lumbar", name: "Zona Lumbar", view: "dorsal" },
-  gluteos: { id: "gluteos", name: "Glúteos", view: "dorsal" },
-  isquios: { id: "isquios", name: "Isquiosurales", view: "dorsal" },
-  gemelos: { id: "gemelos", name: "Gemelos / Sóleos", view: "dorsal" },
-};
-
-interface MuscleLoadEntry {
-  meta: MuscleMeta;
-  loadScore: number;
-  stimuliCount: number;
-  sessions: { id: number; date: string; title: string; discipline: string; status: string }[];
-  status: "none" | "optimal" | "moderate" | "high";
-  statusLabel: string;
-  fillColor: string;
-  badgeClass: string;
-}
-
-function detectMusclesForSession(s: SessionRow): { muscle: MuscleId; weight: number }[] {
-  if (s.discipline === "descanso") return [];
-  const text = `${s.planned_code || ""} ${s.notes || ""}`.toLowerCase();
-  const isDone = s.status === "realizada" || s.status === "parcial";
-  const baseFactor = isDone ? 1.0 : 0.8;
-  const map = new Map<MuscleId, number>();
-
-  const add = (m: MuscleId, w: number) => {
-    const prev = map.get(m) ?? 0;
-    map.set(m, Math.max(prev, w * baseFactor));
-  };
-
-  if (s.discipline === "carrera" || s.discipline === "caminata") {
-    const isHardOrLong =
-      (s.distance_km ?? 0) >= 13 ||
-      /cuesta|serie|interval|vam|umbral|r3|r4|r5|tirada\s*larga/i.test(text);
-    const runW = isHardOrLong ? 1.35 : 0.95;
-    add("gemelos", runW);
-    add("cuadriceps", runW);
-    add("isquios", isHardOrLong ? 1.2 : 0.9);
-    add("gluteos", runW);
-    add("tibiales", isHardOrLong ? 1.0 : 0.7);
-    add("core", 0.6);
-    add("lumbar", 0.6);
-  } else if (s.discipline === "natacion") {
-    add("dorsal", 1.1);
-    add("hombros", 1.1);
-    add("triceps", 0.9);
-    add("pectoral", 0.7);
-    add("core", 0.8);
-  } else if (s.discipline === "ciclismo") {
-    add("cuadriceps", 1.2);
-    add("gluteos", 1.0);
-    add("gemelos", 0.7);
-  } else {
-    // CrossFit / Gimnasio / Otro
-    if (/deadlift|peso\s*muerto|clean|cargada|snatch|arrancada|kettlebell|swing|ghd/i.test(text)) {
-      const heavy = /deadlift|peso\s*muerto|clean|snatch/i.test(text) ? 1.35 : 1.0;
-      add("lumbar", heavy);
-      add("isquios", heavy);
-      add("gluteos", heavy);
-      add("trapecio", 1.0);
-      add("antebrazos", 0.9);
-    }
-    if (/squat|sentadilla|lunge|zancada|wall\s*ball|box|caj[oó]n|step-up|thruster|run|carrera/i.test(text)) {
-      add("cuadriceps", 1.15);
-      add("gluteos", 1.0);
-      add("aductores", 0.85);
-      add("gemelos", 0.85);
-    }
-    if (/press|banca|bench|push-?up|flexi[oó]n|fondo|dip|jerk|handstand|hspu/i.test(text)) {
-      add("pectoral", 1.15);
-      add("hombros", 1.1);
-      add("triceps", 1.0);
-    }
-    if (/pull-?up|dominada|row|remo|rope|cuerda|toes\s*to\s*bar|t2b/i.test(text)) {
-      add("dorsal", 1.15);
-      add("biceps", 1.0);
-      add("trapecio", 0.95);
-      add("antebrazos", 0.9);
-    }
-    if (/core|abdom|plancha|hollow|t2b|toes\s*to\s*bar|ghd|sit-?up/i.test(text)) {
-      add("core", 1.1);
-    }
-    if (map.size === 0) {
-      add("hombros", 0.8);
-      add("core", 0.8);
-      add("cuadriceps", 0.8);
-    }
-  }
-
-  return Array.from(map.entries()).map(([muscle, weight]) => ({ muscle, weight }));
+function formatShortDayES(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  const names = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  return `${names[d.getUTCDay()] ?? ""} ${iso.slice(8, 10)}`;
 }
 
 export function WeeklyMuscleMap() {
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedMuscle, setSelectedMuscle] = useState<MuscleId>("gemelos");
+  const today = useMemo(() => todayISO(), []);
 
   useEffect(() => {
-    const today = todayISO();
     const start = weekStartOf(today);
     const end = addDays(start, 6);
     fetch(`/api/sessions?start=${start}&end=${end}`, { cache: "no-store" })
@@ -149,84 +36,12 @@ export function WeeklyMuscleMap() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [today]);
 
-  const muscleMap = useMemo(() => {
-    const acc: Record<MuscleId, { loadScore: number; stimuliCount: number; sessions: MuscleLoadEntry["sessions"] }> = {
-      hombros: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      pectoral: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      biceps: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      antebrazos: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      core: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      cuadriceps: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      aductores: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      tibiales: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      trapecio: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      dorsal: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      triceps: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      lumbar: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      gluteos: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      isquios: { loadScore: 0, stimuliCount: 0, sessions: [] },
-      gemelos: { loadScore: 0, stimuliCount: 0, sessions: [] },
-    };
-
-    for (const s of sessions) {
-      const hits = detectMusclesForSession(s);
-      for (const h of hits) {
-        acc[h.muscle].loadScore += h.weight;
-        acc[h.muscle].stimuliCount += 1;
-        acc[h.muscle].sessions.push({
-          id: s.id,
-          date: s.date,
-          title: s.planned_code || s.discipline,
-          discipline: s.discipline,
-          status: s.status,
-        });
-      }
-    }
-
-    const result = {} as Record<MuscleId, MuscleLoadEntry>;
-    (Object.keys(MUSCLE_CATALOG) as MuscleId[]).forEach((id) => {
-      const item = acc[id];
-      const score = item.loadScore;
-      let status: MuscleLoadEntry["status"] = "none";
-      let statusLabel = "Sin carga esta semana";
-      let fillColor = "#A1A1AA";
-      let badgeClass = "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800";
-
-      if (item.stimuliCount === 0 || score <= 0) {
-        status = "none";
-      } else if (score >= 3.0 || item.stimuliCount >= 4) {
-        status = "high";
-        statusLabel = "Alta carga · Prioridad Descarga";
-        fillColor = "#EF4444";
-        badgeClass = "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80";
-      } else if (score > 2.0 || item.stimuliCount >= 3) {
-        status = "moderate";
-        statusLabel = "Fatiga media · Vigilar";
-        fillColor = "#F97316";
-        badgeClass = "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80";
-      } else {
-        status = "optimal";
-        statusLabel = "Óptimo · Carga asimilable";
-        fillColor = "#22C55E";
-        badgeClass = "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80";
-      }
-
-      result[id] = {
-        meta: MUSCLE_CATALOG[id],
-        loadScore: Number(score.toFixed(1)),
-        stimuliCount: item.stimuliCount,
-        sessions: item.sessions,
-        status,
-        statusLabel,
-        fillColor,
-        badgeClass,
-      };
-    });
-
-    return result;
-  }, [sessions]);
+  const muscleMap = useMemo(
+    () => calcularCargaMuscularSemanal(sessions, today),
+    [sessions, today]
+  );
 
   const activeEntry = muscleMap[selectedMuscle];
   const highLoadMuscles = useMemo(
@@ -459,51 +274,59 @@ export function WeeklyMuscleMap() {
         {/* Panel Inspector + Selector rápido móvil */}
         <div className="lg:col-span-5 space-y-4">
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Vista {activeEntry.meta.view}
-                </span>
-                <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50">
-                  {activeEntry.meta.name}
-                </h3>
-              </div>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${activeEntry.badgeClass}`}>
-                {activeEntry.statusLabel}
-              </span>
-            </div>
-
-            {activeEntry.status === "high" && (
-              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 text-xs text-red-800 dark:text-red-300 flex items-start gap-2">
-                <AlertTriangle size={15} className="text-red-600 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Alerta Fisio:</strong> Sobrecarga acumulada ({activeEntry.stimuliCount} estímulos esta semana). Prioriza descarga, rodillo/estiramientos o reduce impacto en esta zona.
-                </span>
-              </div>
-            )}
-
-            {activeEntry.sessions.length > 0 ? (
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                  Entrenos que lo cargan esta semana ({activeEntry.sessions.length})
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Vista {activeEntry.meta.view}
+                  </span>
+                  <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50">
+                    {activeEntry.meta.name}
+                  </h3>
                 </div>
-                <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 overflow-hidden">
-                  {activeEntry.sessions.map((s) => (
-                    <div key={`${activeEntry.meta.id}-${s.id}`} className="px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate">{s.title}</span>
-                      <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0">
-                        {s.date.slice(5)} · {s.status === "realizada" ? "Hecho" : "Plan"}
-                      </span>
-                    </div>
-                  ))}
+                <div className="text-right shrink-0 flex flex-col items-end gap-1">
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border font-mono tabular-nums ${activeEntry.badgeClass}`}>
+                    {activeEntry.loadScore} pts · {activeEntry.status === "high" ? "Alta carga" : activeEntry.status === "moderate" ? "Fatiga media" : activeEntry.status === "optimal" ? "Óptimo" : "Sin carga"}
+                  </span>
                 </div>
               </div>
-            ) : (
-              <div className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
-                <Info size={14} />
-                <span>Sin carga directa registrada esta semana en este grupo muscular.</span>
+
+              <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 flex items-start gap-2">
+                <Stethoscope size={15} className="text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-semibold text-zinc-900 dark:text-zinc-50">Criterio Fisioterapeuta: </strong>
+                  <span>{activeEntry.physioAdvice}</span>
+                </div>
               </div>
-            )}
+
+              {activeEntry.sessions.length > 0 ? (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                    Desglose semanal ({activeEntry.sessions.length} {activeEntry.sessions.length === 1 ? "sesión" : "sesiones"})
+                  </div>
+                  <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 overflow-hidden">
+                    {activeEntry.sessions.map((s) => (
+                      <div key={`${activeEntry.meta.id}-${s.id}`} className="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0 truncate">
+                          <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 mr-1.5">
+                            {formatShortDayES(s.date)}
+                          </span>
+                          <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                            {s.title}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-mono font-bold tabular-nums text-zinc-900 dark:text-zinc-100 shrink-0">
+                          +{s.points} pts{s.decayed ? " (-35% rec.)" : ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <Info size={14} />
+                  <span>Sin carga directa registrada esta semana en este grupo muscular.</span>
+                </div>
+              )}
           </div>
 
           {/* Alerta global si hay zonas rojas */}
