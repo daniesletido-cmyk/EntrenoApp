@@ -479,7 +479,7 @@ export default function ProgresoPage() {
           marginBottom: "var(--space-4)",
         }}
       >
-        <div className="surface p-4 sm:p-5 transition-all duration-150 hover:border-zinc-300 flex flex-col justify-between">
+        <div className="surface p-4 sm:p-5 transition-colors duration-150 hover:border-zinc-300 dark:hover:border-zinc-700 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
             <div className="flex items-center gap-1.5">
               <span>Sueño Reciente</span>
@@ -498,7 +498,7 @@ export default function ProgresoPage() {
           </div>
         </div>
 
-        <div className="surface p-4 sm:p-5 transition-all duration-150 hover:border-zinc-300 flex flex-col justify-between">
+        <div className="surface p-4 sm:p-5 transition-colors duration-150 hover:border-zinc-300 dark:hover:border-zinc-700 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
             <div className="flex items-center gap-1.5">
               <span>Ratio ACWR</span>
@@ -566,7 +566,7 @@ export default function ProgresoPage() {
           </div>
         </div>
 
-        <div className="surface p-4 sm:p-5 transition-all duration-150 hover:border-zinc-300 flex flex-col justify-between">
+        <div className="surface p-4 sm:p-5 transition-colors duration-150 hover:border-zinc-300 dark:hover:border-zinc-700 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
             <div className="flex items-center gap-1.5">
               <span>Cumplimiento 4 sem.</span>
@@ -585,7 +585,7 @@ export default function ProgresoPage() {
           </div>
         </div>
 
-        <div className="surface p-4 sm:p-5 transition-all duration-150 hover:border-zinc-300 flex flex-col justify-between">
+        <div className="surface p-4 sm:p-5 transition-colors duration-150 hover:border-zinc-300 dark:hover:border-zinc-700 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
             <div className="flex items-center gap-1.5">
               <span>Volumen Última Sem.</span>

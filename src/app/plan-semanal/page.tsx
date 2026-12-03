@@ -435,7 +435,7 @@ export default function PlanSemanalPage() {
               <span>Plan PDF</span>
             </a>
             <button
-              className={`btn text-xs inline-flex items-center justify-center gap-1.5 flex-shrink-0 transition-all ${
+              className={`btn text-xs inline-flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors duration-150 ${
                 suuntoPushStage === "done"
                   ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 font-semibold"
                   : "btn-secondary"
@@ -502,7 +502,7 @@ export default function PlanSemanalPage() {
         <button
           type="button"
           onClick={() => setActiveTab("semana")}
-          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer truncate ${
             activeTab === "semana"
               ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
               : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
@@ -513,7 +513,7 @@ export default function PlanSemanalPage() {
         <button
           type="button"
           onClick={() => setActiveTab("crossfit")}
-          className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+          className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer truncate ${
             activeTab === "crossfit"
               ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
               : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
@@ -524,7 +524,7 @@ export default function PlanSemanalPage() {
         <button
           type="button"
           onClick={() => setActiveTab("competicion")}
-          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer truncate ${
+          className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 cursor-pointer truncate ${
             activeTab === "competicion"
               ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 border border-zinc-200 dark:border-zinc-800"
               : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900"
@@ -566,7 +566,7 @@ export default function PlanSemanalPage() {
               <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
               <button
                 type="button"
-                className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-all cursor-pointer ${
+                className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-colors duration-150 cursor-pointer ${
                   suuntoPushStage === "done"
                     ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
                     : "bg-red-600 hover:bg-red-700 text-white"
@@ -615,8 +615,8 @@ export default function PlanSemanalPage() {
                       setViewMode("horizontal");
                     }
                   }}
-                  className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-zinc-50 transition-colors cursor-pointer ${
-                    isDayToday ? "bg-red-50/40" : ""
+                  className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors duration-150 cursor-pointer ${
+                    isDayToday ? "bg-red-50/40 dark:bg-red-950/25" : ""
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">

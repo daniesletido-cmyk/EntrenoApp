@@ -545,7 +545,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
         <div className="flex items-center gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 sm:px-5 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0">
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               activeTab === "general"
                 ? "bg-red-600 text-white shadow-xs"
                 : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
@@ -557,7 +557,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           </button>
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               activeTab === "zones"
                 ? "bg-red-600 text-white shadow-xs"
                 : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
@@ -569,7 +569,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           </button>
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               activeTab === "laps"
                 ? "bg-red-600 text-white shadow-xs"
                 : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"
@@ -581,7 +581,7 @@ export function WorkoutDetailModal({ sessionId, onClose, onEdit }: WorkoutDetail
           </button>
           <button
             type="button"
-            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               activeTab === "readiness"
                 ? "bg-red-600 text-white shadow-xs"
                 : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 hover:text-zinc-900"

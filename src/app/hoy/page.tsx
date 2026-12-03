@@ -390,7 +390,7 @@ export default function HoyPage() {
                     key={dIso}
                     type="button"
                     onClick={() => setSelectedDate(dIso)}
-                    className="snap-item flex-1 min-w-[40px] min-h-[64px] flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all harbiz-press cursor-pointer"
+                    className="snap-item flex-1 min-w-[40px] min-h-[64px] flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-colors duration-150 harbiz-press cursor-pointer"
                     style={{
                       background: isSelected
                         ? "var(--color-brand)"

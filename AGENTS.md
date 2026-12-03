@@ -129,5 +129,13 @@ Siempre que el usuario solicite un PDF para entrenar (sesión de gimnasio, Cross
    - Cues biomecánicos del fisioterapeuta directos al grano en una sola frase en negrita.
    - Desglose estructurado por pantallas: Calentamiento, Bloques de Fuerza (máx. 2 ejercicios grandes por pantalla), Metcon/WOD con reloj visual, y Finisher/Descarga.
 
+---
+
+## 10. ESTÁNDARES PERMANENTES DE CRAFT UI/UX (`.agents/skills/`)
+
+- Este proyecto integra de forma permanente las skills de ingeniería UI/UX de `.agents/skills/` (`better-interface`, `better-layout`, `better-ui`, `better-typography`, `better-colors`, `better-motion`, `better-accessibility`, `better-writing`, `interface-review`).
+- Antes de diseñar o modificar cualquier vista, tarjeta, modal o componente interactivo, aplicar estrictamente sus criterios de radios concéntricos (`outerRadius = innerRadius + padding`), alineación óptica, `tabular-nums` en métricas y ritmos, jerarquía tipográfica, sombras/bordes limpios en claro y oscuro, transiciones táctiles (`150ms–200ms`, `ease-out`, `prefers-reduced-motion`) y accesibilidad WCAG 2.2.
+
+
 
 

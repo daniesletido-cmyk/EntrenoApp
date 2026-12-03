@@ -161,7 +161,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Sidebar delgada y limpia para Tablet / Escritorio (>= 768px) */}
       <aside
-        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col overflow-hidden transition-all duration-200 ${
+        className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col overflow-hidden transition-[width,transform] duration-200 ${
           sidebarCollapsed ? "w-0 invisible pointer-events-none" : "w-60 visible"
         }`}
         style={{
