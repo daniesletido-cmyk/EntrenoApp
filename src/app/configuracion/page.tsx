@@ -431,10 +431,10 @@ export default function ConfiguracionPage() {
   ];
 
   return (
-    <div className="w-full max-w-full min-w-0 overflow-x-hidden">
+    <div className="w-full max-w-[1440px] mx-auto min-w-0 overflow-x-hidden">
       <PageHeader title="Ajustes" description="Zonas de ritmo, conexiones (Suunto / Zepp / S200) y zapatillas." />
 
-      <div className="flex flex-col gap-3 w-full min-w-0">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start w-full min-w-0">
         {/* ACORDEÓN 1: ZONAS DE RITMO (min/km) */}
         <div className="surface p-4 w-full min-w-0">
           <button

@@ -399,7 +399,7 @@ export default function PlanSemanalPage() {
   const totalSessions = sessions.filter((s) => s.discipline !== "descanso").length;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 md:px-6 overflow-x-hidden">
+    <div className="w-full max-w-[1440px] mx-auto px-0 md:px-2 overflow-x-hidden">
       <PageHeader
         title="Plan semanal"
         description="Planifica qué toca cada día — carrera, gimnasio, natación… — y luego registra el resultado en Registro."
@@ -461,7 +461,7 @@ export default function PlanSemanalPage() {
                 {pushingWeekSuunto
                   ? "Sincronizando con Suunto..."
                   : suuntoPushStage === "done"
-                  ? "Enviado a Suunto · Listo en tu reloj ✓"
+                  ? "Enviado a Suunto · Listo en tu reloj"
                   : "Semana a Suunto"}
               </span>
             </button>
@@ -559,39 +559,41 @@ export default function PlanSemanalPage() {
       )}
 
       {activeTab === "semana" && (
-        <>
-          <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-            <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
-            <button
-              type="button"
-              className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-all cursor-pointer ${
-                suuntoPushStage === "done"
-                  ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
-                  : "bg-red-600 hover:bg-red-700 text-white"
-              }`}
-              onClick={pushWeekToSuunto}
-              disabled={pushingWeekSuunto}
-              title="Limpiar entrenamientos anteriores y enviar la nueva semana a Suunto"
-            >
-              {pushingWeekSuunto ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : suuntoPushStage === "done" ? (
-                <CheckCircle2 size={14} />
-              ) : (
-                <Watch size={14} />
-              )}
-              <span>
-                {pushingWeekSuunto
-                  ? "Enviando a Suunto..."
-                  : suuntoPushStage === "done"
-                  ? "Semana enviada ✓"
-                  : "Enviar semana a Suunto"}
-              </span>
-            </button>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Columna Izquierda (7 días + controles de semana) */}
+          <div className="lg:col-span-7 min-w-0 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <WeekSwitcher weekStart={weekStart} onChange={setWeekStart} />
+              <button
+                type="button"
+                className={`btn text-xs inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl font-bold transition-all cursor-pointer ${
+                  suuntoPushStage === "done"
+                    ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
+                    : "bg-red-600 hover:bg-red-700 text-white"
+                }`}
+                onClick={pushWeekToSuunto}
+                disabled={pushingWeekSuunto}
+                title="Limpiar entrenamientos anteriores y enviar la nueva semana a Suunto"
+              >
+                {pushingWeekSuunto ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : suuntoPushStage === "done" ? (
+                  <CheckCircle2 size={14} />
+                ) : (
+                  <Watch size={14} />
+                )}
+                <span>
+                  {pushingWeekSuunto
+                    ? "Enviando a Suunto..."
+                    : suuntoPushStage === "done"
+                    ? "Semana enviada"
+                    : "Enviar semana a Suunto"}
+                </span>
+              </button>
+            </div>
 
-          {/* Lista limpia de 7 filas (Día + Icono + Título + Duración/Km) */}
-          <div className="surface divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden mb-4">
+            {/* Lista limpia de 7 filas (Día + Icono + Título + Duración/Km) */}
+            <div className="surface divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
             {days.map((date, idx) => {
               const daySessions = sessions.filter((s) => s.date === date);
               const mainSession = daySessions.find((s) => s.discipline !== "descanso") ?? daySessions[0];
@@ -661,8 +663,6 @@ export default function PlanSemanalPage() {
               );
             })}
           </div>
-
-          <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
 
       {importPreview && (
         <div className="surface animate-in w-full overflow-hidden" style={{ padding: "var(--space-3) var(--space-4)", marginBottom: "var(--space-4)", borderColor: "var(--color-brand)" }}>
@@ -1280,7 +1280,13 @@ export default function PlanSemanalPage() {
           </div>
         );
       })()}
-        </>
+          </div>
+
+          {/* Columna Derecha Sticky (Panel de Carga y Adaptación Semanal) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-6 min-w-0">
+            <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
+          </div>
+        </div>
       )}
 
       <ConfirmDialog

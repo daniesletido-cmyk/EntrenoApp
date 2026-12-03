@@ -337,7 +337,7 @@ export default function HoyPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="w-full max-w-[1440px] mx-auto space-y-4">
       {/* Cabecera mínima (Móvil + Escritorio): Día actual + Anillo compacto de Recuperación */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
@@ -371,78 +371,114 @@ export default function HoyPage() {
         </div>
       </div>
 
-      {/* 1. Selector de día de la semana (L M X J V S D) */}
-      <section className="surface p-3.5 sm:p-4">
-        <div className="snap-carousel gap-2 text-center">
-          {weekDays.map((dIso, idx) => {
-            const isSelected = dIso === selectedDate;
-            const isDayToday = dIso === today;
-            const dayNum = parseInt(dIso.slice(8), 10);
-            const letters = ["L", "M", "X", "J", "V", "S", "D"];
-            const daySession = weekSessions.find((s) => s.date === dIso && s.discipline !== "descanso");
-            const isCompleted = daySession && (daySession.status === "realizada" || daySession.status === "parcial");
+      {/* Contenido principal: 1 columna en móvil, 2 columnas equilibradas en PC */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* 1. Selector de día de la semana + Resumen semanal PC (Derecha sticky en PC, arriba en móvil) */}
+        <div className="lg:col-span-4 order-1 lg:order-2 lg:sticky lg:top-6 min-w-0 space-y-4">
+          <section className="surface p-3.5 sm:p-4">
+            <div className="snap-carousel gap-2 text-center">
+              {weekDays.map((dIso, idx) => {
+                const isSelected = dIso === selectedDate;
+                const isDayToday = dIso === today;
+                const dayNum = parseInt(dIso.slice(8), 10);
+                const letters = ["L", "M", "X", "J", "V", "S", "D"];
+                const daySession = weekSessions.find((s) => s.date === dIso && s.discipline !== "descanso");
+                const isCompleted = daySession && (daySession.status === "realizada" || daySession.status === "parcial");
 
-            return (
-              <button
-                key={dIso}
-                type="button"
-                onClick={() => setSelectedDate(dIso)}
-                className="snap-item flex-1 min-w-[48px] min-h-[68px] flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all harbiz-press cursor-pointer"
-                style={{
-                  background: isSelected
-                    ? "var(--color-brand)"
-                    : "var(--color-surface-raised)",
-                  border: isSelected
-                    ? "1px solid var(--color-brand)"
-                    : isDayToday
-                    ? "1.5px solid var(--color-brand)"
-                    : "1px solid var(--color-border)",
-                  color: isSelected ? "#ffffff" : "var(--color-text)",
-                }}
-              >
-                <span
-                  className="text-xs font-semibold uppercase"
-                  style={{
-                    color: isSelected ? "rgba(255,255,255,0.85)" : "var(--color-text-muted)",
-                  }}
-                >
-                  {letters[idx]}
-                </span>
-                <span className="text-base font-bold mt-0.5 tabular-nums leading-none">
-                  {dayNum}
-                </span>
-                <span
-                  className="w-1.5 h-1.5 rounded-full mt-2"
-                  style={{
-                    background: isSelected
-                      ? "#ffffff"
-                      : isCompleted
-                      ? "var(--color-success)"
-                      : daySession
-                      ? "var(--color-brand)"
-                      : "transparent",
-                  }}
-                />
-              </button>
-            );
-          })}
+                return (
+                  <button
+                    key={dIso}
+                    type="button"
+                    onClick={() => setSelectedDate(dIso)}
+                    className="snap-item flex-1 min-w-[40px] min-h-[64px] flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all harbiz-press cursor-pointer"
+                    style={{
+                      background: isSelected
+                        ? "var(--color-brand)"
+                        : "var(--color-surface-raised)",
+                      border: isSelected
+                        ? "1px solid var(--color-brand)"
+                        : isDayToday
+                        ? "1.5px solid var(--color-brand)"
+                        : "1px solid var(--color-border)",
+                      color: isSelected ? "#ffffff" : "var(--color-text)",
+                    }}
+                  >
+                    <span
+                      className="text-xs font-semibold uppercase"
+                      style={{
+                        color: isSelected ? "rgba(255,255,255,0.85)" : "var(--color-text-muted)",
+                      }}
+                    >
+                      {letters[idx]}
+                    </span>
+                    <span className="text-base font-bold mt-0.5 tabular-nums leading-none">
+                      {dayNum}
+                    </span>
+                    <span
+                      className="w-1.5 h-1.5 rounded-full mt-2"
+                      style={{
+                        background: isSelected
+                          ? "#ffffff"
+                          : isCompleted
+                          ? "var(--color-success)"
+                          : daySession
+                          ? "var(--color-brand)"
+                          : "transparent",
+                      }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Tarjeta lateral resumen en PC */}
+          <section className="hidden lg:block surface p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Semana en curso
+              </span>
+              <Link href="/plan-semanal" className="text-xs font-semibold text-red-600 hover:text-red-700 no-underline">
+                Ver plan completo
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Completadas
+                </div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                  {weekSessions.filter((s) => s.status === "realizada" || s.status === "parcial").length}/
+                  {weekSessions.filter((s) => s.discipline !== "descanso").length}
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 p-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Volumen Plan
+                </div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                  {Math.round(weekSessions.reduce((acc, s) => acc + (s.distance_km ?? 0), 0) * 10) / 10} km
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
 
-      {/* 2. Sesión Programada del Día (Protagonista, sin saturación) */}
-      {daySessions.length === 0 ? (
-        <EmptyState
-          icon={<BedDouble size={24} />}
-          title="Día de descanso programado"
-          description="No hay entrenamientos asignados para este día. Aprovecha para recuperar."
-          action={
-            <Link href="/plan-semanal" className="btn btn-secondary">
-              Gestionar plan semanal
-            </Link>
-          }
-        />
-      ) : (
-        <div className="space-y-4">
+        {/* 2. Sesión Programada del Día (Izquierda protagonista en PC) */}
+        <div className="lg:col-span-8 order-2 lg:order-1 min-w-0 space-y-4">
+          {daySessions.length === 0 ? (
+            <EmptyState
+              icon={<BedDouble size={24} />}
+              title="Día de descanso programado"
+              description="No hay entrenamientos asignados para este día. Aprovecha para recuperar."
+              action={
+                <Link href="/plan-semanal" className="btn btn-secondary">
+                  Gestionar plan semanal
+                </Link>
+              }
+            />
+          ) : (
+            <div className="space-y-4">
           {daySessions.map((s) => {
             const isAdaptedExpress = Boolean(
               calendarProposal &&
@@ -764,8 +800,10 @@ export default function HoyPage() {
               </section>
             );
           })}
+            </div>
+          )}
         </div>
-      )}
+      </div>
 
       <FallbackManualModal
         open={importModalOpen}

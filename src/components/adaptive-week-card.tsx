@@ -208,7 +208,7 @@ export function AdaptiveWeekCard({ currentViewWeekStart, onPlanApplied }: Adapti
       </div>
 
       {/* Métricas clave de la evaluación previa */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 pt-3 w-full min-w-0">
+      <div className="grid grid-cols-2 gap-3 pt-3 w-full min-w-0">
         <div className="surface-raised rounded-md p-2 sm:p-2.5 min-w-0 overflow-hidden">
           <div className="text-[10px] uppercase font-bold text-muted flex items-center gap-1">
             <Activity size={12} className="flex-shrink-0" /> <span className="truncate">Carga Foster</span>

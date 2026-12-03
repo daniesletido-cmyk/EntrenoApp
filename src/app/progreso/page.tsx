@@ -377,14 +377,15 @@ export default function ProgresoPage() {
       : null;
 
   return (
-    <div className="space-y-5">
+    <div className="w-full max-w-[1440px] mx-auto space-y-5">
       <PageHeader
         title="Estado"
         description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
       />
 
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* BLOQUE 1: RECUPERACIÓN Y BIOMETRÍA HOY */}
-      <section className="space-y-3">
+      <section className="lg:col-span-5 lg:sticky lg:top-6 min-w-0 space-y-3">
         <RecoveryRing
           variant="full"
           score={readinessToday?.score ?? null}
@@ -445,7 +446,7 @@ export default function ProgresoPage() {
         </div>
       </section>
       {/* BLOQUE 2: EVOLUCIÓN, CARGA MUSCULAR Y MACROCICLO */}
-      <section className="space-y-4">
+      <section className="lg:col-span-7 min-w-0 space-y-4">
         <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 px-1">
           2. Evolución y Carga Semanal
         </div>
@@ -453,6 +454,7 @@ export default function ProgresoPage() {
         <MarathonProjectionCard />
         <AerobicEfficiencyCard />
       </section>
+      </div>
 
       {/* ACORDEÓN CERRADO POR DEFECTO: Gráficos detallados, peso, sueño y marcas */}
       <div className="surface p-4">

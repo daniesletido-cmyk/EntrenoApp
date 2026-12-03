@@ -454,7 +454,7 @@ export default function SuenoPage() {
     : circumference;
 
   return (
-    <div className="w-full max-w-full min-w-0 overflow-x-hidden flex flex-col gap-3 sm:gap-4">
+    <div className="w-full max-w-[1440px] mx-auto min-w-0 overflow-x-hidden flex flex-col gap-3 sm:gap-4">
       <PageHeader
         title="Sueño & Recuperación"
         description="Análisis nocturno de fases, biometría HRV/RHR y balance semanal de descanso."
@@ -548,100 +548,11 @@ export default function SuenoPage() {
         </div>
       </div>
 
-      {/* PANEL DE DIAGNÓSTICO Y SINCRONIZACIÓN AUTOMÁTICA ZEPP / WEARABLE */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs space-y-3 min-w-0">
-        <div className="flex items-center justify-between gap-2.5 flex-wrap">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 flex items-center justify-center text-red-600 shrink-0">
-              <Radio size={16} />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
-                  Sincronización Automática de Wearable (Zepp / Amazfit)
-                </span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                    syncStatus?.lastSyncAt
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:border-emerald-800/80"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800"
-                  }`}
-                >
-                  {syncStatus?.lastSyncAt ? "Enlace Activo" : "Esperando Registro"}
-                </span>
-              </div>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                Amazfit Helio Strap / Zepp App · Conexión directa vía Webhook y ZeppBridge
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => handleSyncCloud(false)}
-            disabled={syncingCloud}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors cursor-pointer shadow-xs disabled:opacity-50"
-            title="Comprobar nuevos datos en el servidor ahora"
-          >
-            <RefreshCw size={13} className={syncingCloud ? "animate-spin text-red-400" : ""} />
-            <span>{syncingCloud ? "Comprobando…" : "Forzar sincronización"}</span>
-          </button>
-        </div>
-
-        {/* Info estado de sincronización */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-              Última sincronización recibida
-            </span>
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50 truncate">
-              {syncStatus?.lastSyncFormatted || "Sin registros automáticos aún"}
-            </span>
-            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate">
-              {syncStatus?.lastSleepDate
-                ? `Última noche: ${syncStatus.lastSleepDate} (${syncStatus.lastSleepHours ?? "—"}h · Score ${syncStatus.lastSleepScore ?? "—"}/100)`
-                : "No hay registros recientes"}
-            </span>
-          </div>
-
-          <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-              Dispositivo / Zona Horaria
-            </span>
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
-              Amazfit Helio Strap · Zepp
-            </span>
-            <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
-              ✓ Normalización horaria en Europe/Madrid
-            </span>
-          </div>
-        </div>
-
-        {/* URL Webhook copiable */}
-        <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 flex items-center justify-between gap-2 min-w-0">
-          <div className="min-w-0 flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 shrink-0">
-              Webhook:
-            </span>
-            <code className="text-[11px] font-mono text-zinc-800 dark:text-zinc-200 truncate select-all">
-              {typeof window !== "undefined"
-                ? `${window.location.origin}/api/sync/sleep`
-                : "https://entrenoapp-blond.vercel.app/api/sync/sleep"}
-            </code>
-          </div>
-          <button
-            type="button"
-            onClick={copyWebhookUrl}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-zinc-100 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 shrink-0 cursor-pointer transition-colors shadow-2xs"
-          >
-            {copiedWebhook ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
-            <span>{copiedWebhook ? "Copiada" : "Copiar URL"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* ESTADO CARGANDO */}
-      {loading && logs.length === 0 ? (
+      {/* 2 COLUMNAS EN PC (Detalle Nocturno a la izquierda, Tendencia y Sync sticky a la derecha) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
+          {/* ESTADO CARGANDO */}
+          {loading && logs.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-xs flex items-center justify-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <div className="spinner" />
           <span>Cargando registros de sueño…</span>
@@ -911,8 +822,11 @@ export default function SuenoPage() {
           />
         </>
       )}
+        </div>
 
-      {/* 5. TENDENCIA (7 / 14 DÍAS) */}
+        {/* COLUMNA DERECHA STICKY EN PC: TENDENCIA Y SINCRONIZACIÓN */}
+        <div className="lg:col-span-5 lg:sticky lg:top-6 min-w-0 space-y-4">
+          {/* 5. TENDENCIA (7 / 14 DÍAS) */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs min-w-0">
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <div>
@@ -1002,6 +916,98 @@ export default function SuenoPage() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+        </div>
+      </div>
+
+          {/* PANEL DE DIAGNÓSTICO Y SINCRONIZACIÓN AUTOMÁTICA ZEPP / WEARABLE */}
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-xs space-y-3 min-w-0">
+            <div className="flex items-center justify-between gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800/80 flex items-center justify-center text-red-600 shrink-0">
+                  <Radio size={16} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
+                      Sincronización Automática (Zepp / Amazfit)
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        syncStatus?.lastSyncAt
+                          ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
+                          : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800"
+                      }`}
+                    >
+                      {syncStatus?.lastSyncAt ? "Enlace Activo" : "Esperando Registro"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                    Amazfit Helio Strap / Zepp App · Webhook y ZeppBridge
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleSyncCloud(false)}
+                disabled={syncingCloud}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                title="Comprobar nuevos datos en el servidor ahora"
+              >
+                <RefreshCw size={13} className={syncingCloud ? "animate-spin text-red-400" : ""} />
+                <span>{syncingCloud ? "Comprobando…" : "Forzar sincronización"}</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
+                <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  Última sincronización
+                </span>
+                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50 truncate">
+                  {syncStatus?.lastSyncFormatted || "Sin registros automáticos aún"}
+                </span>
+                <span className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate">
+                  {syncStatus?.lastSleepDate
+                    ? `Última noche: ${syncStatus.lastSleepDate} (${syncStatus.lastSleepHours ?? "—"}h · Score ${syncStatus.lastSleepScore ?? "—"}/100)`
+                    : "No hay registros recientes"}
+                </span>
+              </div>
+
+              <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 flex flex-col gap-1 min-w-0">
+                <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  Dispositivo / Zona Horaria
+                </span>
+                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-50">
+                  Amazfit Helio Strap · Zepp
+                </span>
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
+                  Normalización horaria en Europe/Madrid
+                </span>
+              </div>
+            </div>
+
+            <div className="bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5 flex items-center justify-between gap-2 min-w-0">
+              <div className="min-w-0 flex items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 shrink-0">
+                  Webhook:
+                </span>
+                <code className="text-[11px] font-mono text-zinc-800 dark:text-zinc-200 truncate select-all">
+                  {typeof window !== "undefined"
+                    ? `${window.location.origin}/api/sync/sleep`
+                    : "https://entrenoapp-blond.vercel.app/api/sync/sleep"}
+                </code>
+              </div>
+              <button
+                type="button"
+                onClick={copyWebhookUrl}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-zinc-100 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 shrink-0 cursor-pointer transition-colors shadow-2xs"
+              >
+                {copiedWebhook ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                <span>{copiedWebhook ? "Copiada" : "Copiar URL"}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
