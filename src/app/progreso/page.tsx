@@ -49,6 +49,7 @@ import { AerobicEfficiencyCard } from "@/components/dashboard/aerobic-efficiency
 import { WeeklyClosingCard } from "@/components/dashboard/weekly-closing-card";
 import { WeightEvolutionCard } from "@/components/dashboard/weight-evolution-card";
 import { WeeklyMuscleMap } from "@/components/dashboard/weekly-muscle-map";
+import { FitnessFormCard, type ProgressTimeframe } from "@/components/dashboard/fitness-form-card";
 import { RecoveryRing } from "@/components/recovery-ring";
 import {
   saveLocalHistory,
@@ -201,6 +202,7 @@ export default function ProgresoPage() {
     };
   } | null>(null);
   const [showDetailedHistory, setShowDetailedHistory] = useState(false);
+  const [timeframe, setTimeframe] = useState<ProgressTimeframe>("30d");
   const [activeTab, setActiveTab] = useState<"todos" | "maraton" | "entrenos" | "fuerza" | "sueno" | "peso">("todos");
   const [weightForm, setWeightForm] = useState({ date: "", weight_kg: "" });
   const [saving, setSaving] = useState(false);
@@ -399,14 +401,40 @@ export default function ProgresoPage() {
     <div className="w-full max-w-none mx-auto space-y-6">
       <PageHeader
         title="Estado"
-        description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
+        description="Recuperación diaria, carga muscular real, forma física (CTL/ATL/TSB) y proyección hacia el Maratón."
+        actions={
+          <div className="inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-bold">
+            {(
+              [
+                { id: "7d", label: "7D" },
+                { id: "30d", label: "30D" },
+                { id: "90d", label: "90D" },
+                { id: "ciclo", label: "Ciclo Maratón" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setTimeframe(opt.id)}
+                className={`px-2.5 py-1.5 rounded-lg transition-colors duration-150 cursor-pointer ${
+                  timeframe === opt.id
+                    ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 shadow-2xs"
+                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        }
       />
 
       {/* 2 Columnas Reales Independientes (flex-col gap-6 dentro de cada columna) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Columna Izquierda (6/12): Mapa Muscular Semanal + Eficiencia Aeróbica (EF) */}
+        {/* Columna Izquierda (6/12): Mapa Muscular Semanal + Curva de Forma Física + Eficiencia Aeróbica (EF) */}
         <section className="lg:col-span-6 flex flex-col gap-6 min-w-0">
           <WeeklyMuscleMap />
+          <FitnessFormCard timeframe={timeframe} />
           <AerobicEfficiencyCard />
         </section>
 
