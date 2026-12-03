@@ -196,13 +196,22 @@ function parseCrossfitNotes(notes: string): {
   let text = stripEmojis(notes);
   const lines = text.split("\n");
   if (lines.length > 0 && (lines[0].startsWith("CROSSFIT") || lines[0].startsWith("GIMNASIO") || lines[0].endsWith(":"))) {
-    header = lines[0].replace(/:$/, "").trim();
+    let rawHeader = lines[0].replace(/:$/, "").trim();
+    const hourMatch = rawHeader.match(/\b(\d{1,2}:\d{2}h?)\b/i);
+    if (hourMatch && !schedule) schedule = hourMatch[1];
+    header = rawHeader
+      .replace(/\s*·\s*\d{1,2}:\d{2}h?\b/i, "")
+      .replace(/\s*\([^)]*(?:min|rpe)[^)]*\)\s*$/i, "")
+      .trim();
     text = lines.slice(1).join("\n").trim();
   }
 
-  // Dividir por bloques mayores indicados por "- " al inicio de línea
+  // Dividir únicamente por párrafos / encabezados reales de bloque (nunca por cada sub-viñeta "- ")
   const rawSections = text
-    .split(/\n(?=-\s*)/g)
+    .replace(/^\s*Desglose de la Sesi[oó]n\s*:?\s*$/gim, "")
+    .split(
+      /\n\s*\n|(?=\n(?:[-•*]\s*)?(?:Qu[eé]\s*se\s*trabaja\s*hoy|Horario\s*de\s*Sesi[oó]n|Calentamiento|Bloque\s*[12]|Fuerza|Strength|WOD|Metcon|Flujo\s*Regenerativo|Vuelta\s*a\s*la\s*Calma|Estrategia\s*Nutrici[oó]n(?:al)?|Nutrici[oó]n|Hidrataci[oó]n|Enfoque\s*Psicol[oó]gico)\b)/gi
+    )
     .map((s) => s.trim())
     .filter(Boolean);
 
@@ -216,35 +225,49 @@ function parseCrossfitNotes(notes: string): {
       continue;
     }
 
-    // 2. QUÉ SE TRABAJA HOY / Músculos / Estímulo
-    if (/^(?:qu[eé]\s*se\s*trabaja\s*hoy|m[uú]sculos|est[ií]mulo\s*y\s*estrategia)/i.test(normalizedSec)) {
+    // 2. QUÉ SE TRABAJA HOY / Músculos / Estímulo / Pacing & Fisioterapia (nunca crear nodo A/B/C)
+    if (
+      /^(?:qu[eé]\s*se\s*trabaja\s*hoy|grupos?\s*musculares?|m[uú]sculos|est[ií]mulo(?:\s*fisiol[oó]gico)?|pacing\s*(?:&|y)\s*fisioterapia)/i.test(
+        normalizedSec
+      )
+    ) {
       const secLines = cleanSec.split("\n");
-      let muscles: string[] = [];
-      let stimulus = "";
-      let pacingAdvice = "";
+      let muscles: string[] = focusToday?.muscles ?? [];
+      let stimulus: string = focusToday?.stimulus ?? "";
+      let pacingAdvice: string = focusToday?.pacingAdvice ?? "";
 
-      for (const l of secLines.slice(1)) {
+      for (const l of secLines) {
         const cleanL = l.replace(/^[•*\-\s]+/, "").trim();
         if (/^(?:grupos?\s*musculares?|m[uú]sculos?):/i.test(cleanL)) {
           const rawMuscles = cleanL.replace(/^(?:grupos?\s*musculares?|m[uú]sculos?):\s*/i, "").trim();
           muscles = rawMuscles.split(/[,·+]/).map((m) => m.trim()).filter(Boolean);
         } else if (/^est[ií]mulo(?:\s*fisiol[oó]gico)?(?:\s*y\s*sistema)?:/i.test(cleanL)) {
           stimulus = cleanL.replace(/^est[ií]mulo(?:\s*fisiol[oó]gico)?(?:\s*y\s*sistema)?:\s*/i, "").trim();
-        } else if (/^(?:estrategia(?:\s*de)?\s*(?:pacing|dosificaci[oó]n|ritmo)|consejo(?:\s*pr[aá]ctico)?(?:\s*de\s*ritmo)?):/i.test(cleanL)) {
-          pacingAdvice = cleanL.replace(/^(?:estrategia(?:\s*de)?\s*(?:pacing|dosificaci[oó]n|ritmo)|consejo(?:\s*pr[aá]ctico)?(?:\s*de\s*ritmo)?):\s*/i, "").trim();
+        } else if (
+          /^(?:pacing\s*(?:&|y)\s*fisioterapia|estrategia(?:\s*de)?\s*(?:pacing|dosificaci[oó]n|ritmo)|consejo(?:\s*pr[aá]ctico)?(?:\s*de\s*ritmo)?):/i.test(
+            cleanL
+          )
+        ) {
+          pacingAdvice = cleanL
+            .replace(
+              /^(?:pacing\s*(?:&|y)\s*fisioterapia|estrategia(?:\s*de)?\s*(?:pacing|dosificaci[oó]n|ritmo)|consejo(?:\s*pr[aá]ctico)?(?:\s*de\s*ritmo)?):\s*/i,
+              ""
+            )
+            .trim();
         }
       }
 
       if (muscles.length > 0 || stimulus || pacingAdvice) {
         const fullLower = notes.toLowerCase();
         const fallbackMuscles: string[] = [];
+        if (/deadlift|peso\s*muerto|clean|cargada|snatch|arrancada/i.test(fullLower)) {
+          fallbackMuscles.push("Cadena Posterior", "Glúteos e Isquios");
+        }
         if (/pecho|pectoral|banca|bench|flexi[oó]n|push-?up|fondo|dip/i.test(fullLower)) fallbackMuscles.push("Pectoral y Tríceps");
         if (/espalda|remo|row|dominada|pull-?up|dorsal/i.test(fullLower)) fallbackMuscles.push("Espalda y Bíceps");
         if (/hombro|press|overhead|elevaci/i.test(fullLower)) fallbackMuscles.push("Hombros");
         if (/core|abdom|plancha|hollow|t2b|toes\s*to\s*bar|ghd/i.test(fullLower)) fallbackMuscles.push("Core / Abdomen");
-        if (/deadlift|peso\s*muerto|sentadilla|squat|zancada|lunge|pierna|cu[aá]driceps|isquio|gl[uú]teo/i.test(fullLower)) {
-          fallbackMuscles.push("Cadena Posterior / Piernas");
-        }
+        if (/sentadilla|squat|zancada|lunge|cu[aá]driceps/i.test(fullLower)) fallbackMuscles.push("Cuádriceps");
         if (fallbackMuscles.length === 0) {
           fallbackMuscles.push(/recuperaci[oó]n|movilidad|descarga/i.test(fullLower) ? "Movilidad y Descarga" : "Tren Superior y Core");
         }
@@ -498,8 +521,8 @@ function parseCrossfitNotes(notes: string): {
       continue;
     }
 
-    // 8. Estrategia Nutrición
-    if (/^(?:estrategia\s+)?nutrici[oó]n/i.test(normalizedSec)) {
+    // 8. Estrategia Nutricional / Hidratación / Comida (nunca crear nodo A/B/C)
+    if (/^(?:estrategia\s+)?nutrici[oó]n(?:al)?|^hidrataci[oó]n|^comida\s+completa/i.test(normalizedSec)) {
       const nutLines = cleanSec.split("\n");
       const firstLine = nutLines[0];
       const subLines = nutLines.slice(1).map((l) => l.trim().replace(/^[•*\-\s]+/, "")).filter(Boolean);
@@ -544,7 +567,10 @@ function parseCrossfitNotes(notes: string): {
       continue;
     }
 
-    // 10. Bloque general (nunca perder texto y NUNCA repetir "Instrucciones de la Sesión")
+    // 10. Bloque general (solo si es fase real de entreno y nunca si ya tenemos 4 fases o es metadata)
+    if (/^(?:desglose\s*de\s*la\s*sesi[oó]n|estrategia|comida|merienda|botell[ií]n|cero\s*frutos)/i.test(normalizedSec)) {
+      continue;
+    }
     const subLines = splitBullets(cleanSec);
     if (subLines.length === 0) continue;
     if (subLines.length === 1 && header && subLines[0].toLowerCase() === header.toLowerCase()) continue;
@@ -739,7 +765,8 @@ export function WorkoutStructuredNotes({
 
     const scoreTypePill = (b: (typeof cfData.blocks)[number]) => {
       const txt = `${b.badge || ""} ${b.scoreNote || ""} ${b.title || ""}`.toLowerCase();
-      if (b.type === "warmup" || b.type === "cooldown" || /min\b|minutos/i.test(txt)) return "Minutos";
+      if (b.type === "warmup") return b.badge || "6-8 min";
+      if (b.type === "cooldown") return b.badge || "8 min";
       if (/amrap|rondas|rounds/i.test(txt)) return "Rondas";
       if (/for\s*time|tiempo/i.test(txt)) return "Tiempo";
       if (b.type === "strength" || /kg|peso|weight|rm\b|rpe/i.test(txt)) return "Peso";
@@ -804,18 +831,19 @@ export function WorkoutStructuredNotes({
             const exerciseSteps = b.steps?.filter((s) => s.kind === "exercise") ?? [];
             const noteSteps = b.steps?.filter((s) => s.kind === "note") ?? [];
             const formatHeadline =
-              b.badge ||
-              (b.type === "strength" && b.items?.[0] && b.items[0].length < 40 ? b.items[0] : null);
+              b.type === "strength" || b.type === "wod"
+                ? b.badge || (b.items?.[0] && b.items[0].length < 44 ? b.items[0] : null)
+                : null;
 
             return (
               <div key={idx} className="flex gap-3.5">
                 {/* Nodo circular + línea conectora */}
                 <div className="flex flex-col items-center shrink-0">
-                  <div className="w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center z-10">
+                  <div className="w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-100 font-bold text-xs flex items-center justify-center z-10">
                     {letter}
                   </div>
                   {!isLast && (
-                    <div className="w-[1.5px] flex-1 bg-zinc-200 my-1" />
+                    <div className="w-[1.5px] flex-1 bg-zinc-200 dark:bg-zinc-700 my-1" />
                   )}
                 </div>
 
