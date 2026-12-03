@@ -1014,7 +1014,7 @@ export default function PlanSemanalPage() {
                           </div>
                         )}
 
-                        <div className="flex items-start justify-between gap-2.5 w-full">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 w-full">
                           <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
                             <div
                               style={{
@@ -1083,7 +1083,7 @@ export default function PlanSemanalPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0 self-start pt-0.5 flex-wrap justify-end">
+                          <div className="flex items-center gap-1 flex-shrink-0 w-full sm:w-auto justify-end pt-2 sm:pt-0.5 border-t border-zinc-100 dark:border-zinc-800 sm:border-t-0 flex-wrap">
                             {s.discipline !== "descanso" && (
                               <SuuntoPushButton
                                 sessionId={s.id}
