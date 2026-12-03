@@ -111,6 +111,17 @@ Siempre que diseñes o generes un archivo PDF de entrenamiento para Dani:
    - Cues biomecánicos del fisioterapeuta directos al grano en una sola frase en negrita.
    - Desglose estructurado por pantallas: Calentamiento, Bloques de Fuerza (máx. 2 ejercicios grandes por pantalla), Metcon/WOD con reloj visual, y Finisher/Descarga.
 
+---
+
+# REGLAS INMUTABLES DE DETERMINISMO, CARGA REAL Y ARQUITECTURA UI
+
+1. **Determinismo Absoluto (`0` Aleatoriedad):** Prohibido `Math.random()`, jitter o dependencias de hora/segundos en **Recuperación (`0–100%`)**, **Sueño (`0–100%`)** y **EF**. `calcularBaseMatutina` es pura y se congela en Supabase (`daily_readiness`); `/hoy` y `/estado` comparten fuente única de verdad.
+2. **Solo Ejecutado + Variante Activa (`esEntrenoRealizado`):** Prohibido sumar sesiones futuras o pendientes. Prioridad en completadas: (1) Suunto/`.FIT` real, (2) Variante `Adaptación` (ignorando el plan descartado), (3) Plan programado.
+3. **Mapa Muscular SVG Continuo + Biomecánica Real:** Silueta continua Frontal/Dorsal adaptada a Claro/Noche, coloreada solo con carga real semanal y desglose por sesión.
+4. **Parsers Limpios + 0 Emojis:** Cero emoticonos Unicode (`lucide-react` exclusivamente); nodos `A`–`D` en CrossFit y 3 bloques separados en Carrera.
+5. **Layout Responsivo (`1440px+` y `390px`):** Columnas apiladas independientes (`flex flex-col gap-6`) en PC con estética mate clara/noche, y `grid-cols-1` sin desbordamiento en móvil.
+
+
 
 
 

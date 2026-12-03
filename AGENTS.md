@@ -154,6 +154,17 @@ Siempre que el usuario solicite un PDF para entrenar (sesión de gimnasio, Cross
    - **Fondo de estudio interior sutil:** Modelo sobre fondo de estudio interior muy sutilmente iluminado (tipo gimnasio o clínica deportiva con material desenfocado al fondo).
    - **Encuadre amplio sin distorsión:** Lienzo grande de alta resolución (300 DPI) perfectamente centrado, sin textos flotantes ni etiquetas encima de la anatomía que tapen las zonas. Las etiquetas de `"FRONTAL"` y `"DORSAL"` deben ir arriba en tipografía fina discreta, dejando el modelo totalmente limpio e interactivo.
 
+---
+
+## 12. DETERMINISMO BIOMÉTRICO, CARGA REAL Y ARQUITECTURA UI
+
+1. **Determinismo Absoluto (`0` Aleatoriedad):** Prohibido `Math.random()`, jitter o dependencias de hora/segundos en **Recuperación (`0–100%`)**, **Sueño (`0–100%`)** y **EF**. `calcularBaseMatutina` es pura y se congela en Supabase (`daily_readiness`); `/hoy` y `/estado` comparten fuente única de verdad.
+2. **Solo Ejecutado + Variante Activa (`esEntrenoRealizado`):** Prohibido sumar sesiones futuras o pendientes. Prioridad en completadas: (1) Suunto/`.FIT` real, (2) Variante `Adaptación` (ignorando el plan descartado), (3) Plan programado.
+3. **Mapa Muscular SVG Continuo + Biomecánica Real:** Silueta continua Frontal/Dorsal adaptada a Claro/Noche, coloreada solo con carga real semanal y desglose por sesión.
+4. **Parsers Limpios + 0 Emojis:** Cero emoticonos Unicode (`lucide-react` exclusivamente); nodos `A`–`D` en CrossFit y 3 bloques separados en Carrera.
+5. **Layout Responsivo (`1440px+` y `390px`):** Columnas apiladas independientes (`flex flex-col gap-6`) en PC con estética mate clara/noche, y `grid-cols-1` sin desbordamiento en móvil.
+
+
 
 
 

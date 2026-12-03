@@ -111,6 +111,24 @@ Toda sesión de natación en análisis, programación, almacenamiento (`sessions
 - **Fondo de estudio interior sutil:** Coloca el modelo sobre un fondo de estudio interior muy sutilmente iluminado (tipo gimnasio o clínica deportiva con material desenfocado al fondo, como soportes metálicos o suelo de madera natural), dando un aspecto de foto casera o de catálogo técnico.
 - **Encuadre amplio sin distorsión:** El lienzo debe ser grande, de alta resolución (300 DPI) y estar perfectamente centrado, sin textos flotantes encima ni etiquetas encima de la anatomía que tapen las zonas. Las etiquetas de "FRONTAL" y "DORSAL" deben ir arriba en tipografía fina discreta, dejando el modelo totalmente limpio e interactivo.
 
+---
+
+# REGLAS INMUTABLES DE DETERMINISMO, CARGA REAL Y ARQUITECTURA UI
+
+1. **Determinismo Absoluto e Inmutabilidad Biométrica (`0` Aleatoriedad):**
+   - Prohibido `Math.random()`, jitter, simulaciones o dependencias de hora/segundos (`Date.now()`, `getSeconds()`) en el cálculo de **Recuperación (`0–100%`)**, **Sueño (`0–100%`)** y **Eficiencia Aeróbica (EF)**.
+   - La **Base Matutina** se calcula con función pura (`calcularBaseMatutina`) sobre datos reales de la noche (`HRV`, `FC Reposo`, `Sueño`, `Resp/Temp`) y se congela en Supabase (`daily_readiness` por `user_id` + `YYYY-MM-DD`). `/hoy` y `/estado` leen la misma fuente única de verdad.
+2. **Jerarquía Estricta de Carga Real (`Solo Ejecutado + Variante Activa`):**
+   - Prohibido sumar entrenos futuros o pendientes (`esEntrenoRealizado`).
+   - Prioridad obligatoria en sesiones completadas: (1) Actividad real Suunto / `.FIT`, (2) Variante `Adaptación` (`active_variant === 'adapted'` / `[ADAPTACIÓN]`, ignorando el plan descartado), (3) Plan programado (`active_variant === 'planned'`).
+3. **Mapa Muscular Anatómico Real (`SVG Continuo` + Biomecánica Real):**
+   - Mantener el SVG anatómico humano continuo (Frontal y Dorsal, Modo Claro/Noche), coloreado únicamente con la carga real acumulada de sesiones completadas de la semana actual y desglose exacto al pulsar cada músculo.
+4. **Parsers Limpios de CrossFit y Carrera + Cero Emoticonos Unicode:**
+   - Cero emoticonos Unicode (`stripEmojis` obligatorio); usar únicamente iconos `lucide-react`. CrossFit en nodos `A`–`D` completos; Carrera separando `Calentamiento`, `Parte Principal` y `Vuelta a la Calma`.
+5. **Layout Responsivo Completo (`PC 1440px+` + `Móvil 390px`):**
+   - Contenedores amplios en PC con columnas apiladas independientes (`flex flex-col gap-6`), estética mate clara/noche sin cajas negras en modo claro, y `grid-cols-1` limpio en móvil `390px`.
+
+
 
 
 
