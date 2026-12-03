@@ -313,7 +313,7 @@ export function CrossfitAnalyzerModal({
                         <span className="font-bold">{d.dayName}</span>
                         {isRec && (
                           <span className={`text-[9px] font-bold ${isSelected ? "text-red-100" : "text-emerald-600 dark:text-emerald-400"}`}>
-                            ★ Óptimo
+                            Óptimo
                           </span>
                         )}
                       </button>

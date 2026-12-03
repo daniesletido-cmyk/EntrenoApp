@@ -918,7 +918,7 @@ export default function ConfiguracionPage() {
                   </span>
                   <span>
                     Subida de planes (SuuntoPlus Guides):{" "}
-                    <strong>{suuntoStatus.uploadPlannedWorkoutsEnabled ? "Habilitada ✓" : "Deshabilitada"}</strong>
+                    <strong>{suuntoStatus.uploadPlannedWorkoutsEnabled ? "Habilitada" : "Deshabilitada"}</strong>
                   </span>
                   {suuntoStatus.directOAuthConnected && (
                     <span>

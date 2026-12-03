@@ -187,7 +187,7 @@ export default function InformeSemanalPage() {
                   <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                     {data.coachWeeklyConclusion.strengths.map((str, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-emerald-700 dark:text-emerald-300 font-bold">✓</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
                         <span>{str}</span>
                       </li>
                     ))}

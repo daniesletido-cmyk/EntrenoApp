@@ -561,7 +561,7 @@ export default function HoyPage() {
                 {!hasProposal && modInfo?.isModified && (
                   <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 text-xs text-emerald-900">
                     <span className="font-semibold truncate">
-                      ✓ Adaptación aplicada · {modInfo.headline}
+                      Adaptación aplicada · {modInfo.headline}
                     </span>
                     {modInfo.canRevert && (
                       <button

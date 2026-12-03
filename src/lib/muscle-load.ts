@@ -252,11 +252,34 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
     return map;
   }
 
-  // CrossFit / Gimnasio / Otro: parseo línea por línea de ejercicios reales
-  const lines = `${s.planned_code || ""}\n${s.notes || ""}`
-    .split(/\r?\n/)
-    .map((l) => l.trim().toLowerCase())
-    .filter(Boolean);
+  // CrossFit / Gimnasio / Otro: parseo línea por línea SOLO de bloques principales (excluyendo calentamiento, vuelta a la calma, nutrición y meta)
+  const rawLines = (s.notes || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const workLines: string[] = [];
+  let inExcludedSection = false;
+  const hasWorkHeaders = rawLines.some((l) =>
+    /^(?:bloque\s*[12]|wod|metcon|fuerza|strength)/i.test(l)
+  );
+
+  for (const line of rawLines) {
+    if (/^(?:calentamiento|vuelta\s*a\s*la\s*calma|descarga|estrategia\s*nutricional|qu[eé]\s*se\s*trabaja)/i.test(line)) {
+      inExcludedSection = true;
+      continue;
+    }
+    if (/^(?:bloque\s*[12]|wod|metcon|fuerza|strength|desglose)/i.test(line)) {
+      inExcludedSection = false;
+      continue;
+    }
+    if (inExcludedSection) continue;
+    if (hasWorkHeaders && /^(?:-?\s*grupos\s*musculares|-?\s*est[ií]mulo|-?\s*pacing)/i.test(line)) {
+      continue;
+    }
+    workLines.push(line.toLowerCase());
+  }
+
+  const lines = [
+    ...(s.planned_code ? [s.planned_code.toLowerCase()] : []),
+    ...workLines,
+  ];
 
   for (const line of lines) {
     // 1. Bisagra de cadera / Cadena posterior pesada
@@ -269,7 +292,7 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
       addMax("cuadriceps", 1.5);
     }
     // 2. Dominantes de rodilla / Saltos
-    if (/squat|sentadilla|thruster|wall\s*ball|box\s*jump|caj[oó]n|lunge|zancada|step-?up/i.test(line)) {
+    if (/squat|sentadilla|thruster|wall\s*ball|box\s*jump|caj[oó]n|\blunges?\b|\bzancadas\b|step-?up/i.test(line)) {
       addMax("cuadriceps", 3.5);
       addMax("gluteos", 3.0);
       addMax("core", 1.5);

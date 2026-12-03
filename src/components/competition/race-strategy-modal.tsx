@@ -219,7 +219,7 @@ export function RaceStrategyModal({
         { km: "Km 10", item: "Gel 1", detail: "Isotónico 30g CHO", icon: "", tag: "Energía" },
         { km: "Km 20", item: "Gel 2 + Sales", detail: "30g CHO + Cápsula electrolitos", icon: "", tag: "Sales" },
         { km: "Km 28", item: "Gel 3", detail: "Energía sostenida + Agua", icon: "", tag: "Energía" },
-        { km: "Km 35", item: "Gel 4 (Cafeína)", detail: "Pico de foco y adrenalina final", icon: "☕", tag: "Pico Final" },
+        { km: "Km 35", item: "Gel 4 (Cafeína)", detail: "Pico de foco y adrenalina final", icon: "", tag: "Pico Final" },
       ];
     }
     if (distancePreset === "21k") {

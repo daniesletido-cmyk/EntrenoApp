@@ -757,7 +757,7 @@ export function WorkoutStructuredNotes({
       {copied ? (
         <>
           <Check size={13} className="text-emerald-600" />
-          <span className="text-emerald-700 dark:text-emerald-300 font-medium">Copiado ✓</span>
+          <span className="text-emerald-700 dark:text-emerald-300 font-medium">Copiado</span>
         </>
       ) : (
         <>

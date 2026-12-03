@@ -191,7 +191,7 @@ export function SuuntoPushButton({
               : errorMsg
               ? "Reintentar"
               : isSynced
-              ? "En Suunto ✓"
+              ? "En Suunto"
               : "A Suunto"}
           </span>
         </button>
