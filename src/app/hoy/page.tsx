@@ -86,7 +86,7 @@ const DISCIPLINE_LABEL: Record<string, { label: string; Icon: React.ComponentTyp
   carrera: { label: "Carrera", Icon: Footprints },
   gimnasio: { label: "Gimnasio", Icon: Dumbbell },
   natacion: { label: "Natación", Icon: Waves },
-  crossfit: { label: "CrossFit", Icon: Flame },
+  crossfit: { label: "CrossFit", Icon: Dumbbell },
   caminata: { label: "Caminata", Icon: Footprints },
   otro: { label: "Entrenamiento", Icon: MoreHorizontal },
   descanso: { label: "Descanso", Icon: BedDouble },

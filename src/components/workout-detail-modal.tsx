@@ -84,7 +84,7 @@ const DISCIPLINE_ICON: Record<string, React.ComponentType<{ size?: number; class
   carrera: Footprints,
   gimnasio: Dumbbell,
   natacion: Waves,
-  crossfit: Flame,
+  crossfit: Dumbbell,
   caminata: Footprints,
   ciclismo: Bike,
   remo: Waves,

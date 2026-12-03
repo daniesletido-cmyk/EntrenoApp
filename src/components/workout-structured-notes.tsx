@@ -345,11 +345,25 @@ function parseCrossfitNotes(notes: string): {
         cleanTitle = `Bloque 1 — ${cleanTitle}`;
       }
 
+      let strengthCoachNote = "";
+      const filteredItems: string[] = [];
+      for (const it of items) {
+        if (/^formato:\s*/i.test(it) && parenMatch) {
+          continue;
+        }
+        if (/^carga:\s*/i.test(it)) {
+          strengthCoachNote = it.replace(/^carga:\s*/i, "").trim();
+          continue;
+        }
+        filteredItems.push(it);
+      }
+
       blocks.push({
         type: "strength",
         title: cleanTitle,
         badge: parenMatch ? parenMatch[1] : "Fuerza Principal",
-        items,
+        items: filteredItems.length > 0 ? filteredItems : items,
+        scoreNote: strengthCoachNote || undefined,
       });
       continue;
     }
@@ -361,7 +375,7 @@ function parseCrossfitNotes(notes: string): {
       let scoreNote = "";
 
       const parenInfo = titleLine.match(/\(([^)]+)\)/g)?.map((p) => p.replace(/[()]/g, "")) ?? [];
-      const formatMatch = titleLine.match(/(\d+\s*Rondas[^(:]*|3-3-3-4:00\s*AMRAP|\d+:\d{2}\s*AMRAP|\d+\s*min\s*AMRAP|Por Tiempo|FOR TIME|EMOM\s*\d+|AMRAP|Chipper[^(:]*)/i);
+      const formatMatch = titleLine.match(/(\d+\s*Rounds?\s*For\s*Time|\d+\s*Rondas[^(:·]*|3-3-3-4:00\s*AMRAP|\d+:\d{2}\s*AMRAP|\d+\s*min\s*AMRAP|AMRAP\s*\d+(?::\d{2})?|EMOM\s*\d+|For\s*Time|Por\s*Tiempo|Chipper[^(:]*)/i);
       const formatBadge = formatMatch
         ? formatMatch[1].trim()
         : parenInfo.find((p) => !/^RX$/i.test(p)) || "WOD Clave";
@@ -387,7 +401,7 @@ function parseCrossfitNotes(notes: string): {
       if (rawWodContentLines.length === 0 && titleLine.includes(":")) {
         const inlineWod = titleLine.slice(titleLine.indexOf(":") + 1).trim();
         rawWodContentLines = inlineWod
-          .split(/(?<=[.;])\s+(?=[A-Z0-9•*\d])|(?=)/)
+          .split(/(?<=[.;])\s+(?=[A-Z0-9•*\d])/)
           .map((s) => s.trim().replace(/^[•*\-\s]+/, ""))
           .filter(Boolean);
       }
@@ -399,12 +413,12 @@ function parseCrossfitNotes(notes: string): {
         const cleanLine = tr.replace(/^[•*\-\s]+/, "").trim();
         if (!cleanLine) continue;
 
-        if (/^Puntuación:/i.test(cleanLine)) {
-          scoreNote = cleanLine;
+        if (/^(?:formato:|puntuación:|score\s+is)/i.test(cleanLine)) {
+          if (/^(?:puntuación:|score\s+is)/i.test(cleanLine)) scoreNote = cleanLine;
           continue;
         }
 
-        if (/^|adaptaci[oó]n|fisioterapeuta|aviso|atenci[oó]n/i.test(cleanLine)) {
+        if (/^(?:adaptaci[oó]n|fisioterapeuta|aviso|atenci[oó]n|nota\s+fisio)/i.test(cleanLine)) {
           steps.push({
             kind: "note",
             name: cleanLine,
@@ -903,14 +917,29 @@ export function WorkoutStructuredNotes({
                         ))}
                     </div>
                   )}
+
+                  {/* NOTA DEL COACH integrada dentro del bloque correspondiente */}
+                  {((b.type === "strength" && b.scoreNote) ||
+                    (b.type === "wod" && (b.scoreNote || coachNoteText))) && (
+                    <div className="mt-3 bg-zinc-100/80 dark:bg-zinc-800/80 rounded-xl p-3.5 space-y-1">
+                      <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                        NOTA DEL COACH
+                      </div>
+                      <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        {b.type === "wod"
+                          ? [b.scoreNote, coachNoteText].filter(Boolean).join(" · ")
+                          : b.scoreNote}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Caja inferior NOTA DEL COACH */}
-        {coachNoteText && (
+        {/* Caja inferior NOTA DEL COACH solo si no hubo bloque WOD donde integrarla */}
+        {coachNoteText && !cfData.blocks.some((b) => b.type === "wod") && (
           <div className="bg-zinc-100/80 dark:bg-zinc-800/80 rounded-xl p-3.5 space-y-1">
             <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               NOTA DEL COACH
