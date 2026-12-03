@@ -6,6 +6,7 @@ import { weekStartOf, addDays, todayISO } from "@/lib/dates";
 import type { SessionRow } from "@/lib/repo/sessions";
 import {
   calcularCargaMuscularSemanal,
+  esEntrenoRealizado,
   MUSCLE_CATALOG,
   type MuscleId,
 } from "@/lib/muscle-load";
@@ -37,6 +38,11 @@ export function WeeklyMuscleMap() {
       .catch(() => {})
       .finally(() => setLoading(false));
   }, [today]);
+
+  const completedCount = useMemo(
+    () => sessions.filter((s) => esEntrenoRealizado(s, today)).length,
+    [sessions, today]
+  );
 
   const muscleMap = useMemo(
     () => calcularCargaMuscularSemanal(sessions, today),
@@ -100,7 +106,7 @@ export function WeeklyMuscleMap() {
               Mapa Muscular Semanal
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-              Carga acumulada de lunes a domingo (toca o pasa el cursor por cada zona)
+              Carga calculada sobre {completedCount} {completedCount === 1 ? "entreno completado" : "entrenos completados"} esta semana (toca cada zona)
             </p>
           </div>
         </div>

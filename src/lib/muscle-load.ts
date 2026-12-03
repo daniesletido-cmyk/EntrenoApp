@@ -336,19 +336,25 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
 }
 
 /**
+ * Filtro estricto: una sesión SOLO suma carga/fatiga si está completada
+ * (`realizada` / `parcial`) y su fecha es <= fechaActual.
+ */
+export function esEntrenoRealizado(s: SessionRow, fechaActual: string): boolean {
+  if (s.discipline === "descanso") return false;
+  const isDone = s.status === "realizada" || s.status === "parcial";
+  if (!isDone) return false;
+  return s.date.slice(0, 10) <= fechaActual.slice(0, 10);
+}
+
+/**
  * Motor biomecánico puro y determinista de carga muscular semanal (Lunes a Domingo).
  */
 export function calcularCargaMuscularSemanal(
   sesionesSemana: SessionRow[],
   fechaActual: string
 ): Record<MuscleId, MuscleLoadEntry> {
-  // Leer únicamente sesiones reales completadas o del día actual (nunca sesiones futuras sin hacer ni descanso)
-  const relevantSessions = sesionesSemana.filter((s) => {
-    if (s.discipline === "descanso") return false;
-    const isDone = s.status === "realizada" || s.status === "parcial";
-    const isTodayOrPastPlanned = s.date === fechaActual;
-    return isDone || isTodayOrPastPlanned;
-  });
+  // Leer únicamente sesiones reales ya ejecutadas (nunca sesiones pendientes ni futuras)
+  const relevantSessions = sesionesSemana.filter((s) => esEntrenoRealizado(s, fechaActual));
 
   const rawByMuscle: Record<
     MuscleId,
