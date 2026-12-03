@@ -198,7 +198,15 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
   const map = new Map<MuscleId, number>();
   if (s.discipline === "descanso") return map;
 
-  const text = `${s.planned_code || ""} ${s.notes || ""}`.toLowerCase();
+  // Prioridad 1 (Datos reales del reloj / .FIT) & Prioridad 2 (Variante Adaptación)
+  const isAdaptedVariant =
+    (s as { active_variant?: string }).active_variant === "adapted" ||
+    /\[adaptaci[oó]n\]|\[ajust[e]?\s*inteligente\]/i.test(`${s.planned_code || ""} ${s.notes || ""}`);
+
+  const text = isAdaptedVariant
+    ? `${s.notes || ""}`.toLowerCase()
+    : `${s.planned_code || ""} ${s.notes || ""}`.toLowerCase();
+
   const addMax = (m: MuscleId, pts: number) => {
     map.set(m, Math.max(map.get(m) ?? 0, pts));
   };
@@ -206,7 +214,7 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
   if (s.discipline === "carrera" || s.discipline === "caminata") {
     const dist = s.distance_km ?? 0;
     const isAdaptedEasy =
-      /\[ajust[e]?\s*inteligente\]|\[adaptaci[oó]n\]/i.test(text) &&
+      isAdaptedVariant &&
       /regenerativ|suave|\br0\b|\br1\b|sin\s*(?:cuestas|series|impacto)|trote/i.test(text);
     const isLongRun = !isAdaptedEasy && (dist >= 14 || /tirada\s*larga|\br5\b/i.test(text));
     const isIntense =
