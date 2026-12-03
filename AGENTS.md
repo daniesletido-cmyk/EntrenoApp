@@ -136,6 +136,25 @@ Siempre que el usuario solicite un PDF para entrenar (sesión de gimnasio, Cross
 - Este proyecto integra de forma permanente las skills de ingeniería UI/UX de `.agents/skills/` (`better-interface`, `better-layout`, `better-ui`, `better-typography`, `better-colors`, `better-motion`, `better-accessibility`, `better-writing`, `interface-review`).
 - Antes de diseñar o modificar cualquier vista, tarjeta, modal o componente interactivo, aplicar estrictamente sus criterios de radios concéntricos (`outerRadius = innerRadius + padding`), alineación óptica, `tabular-nums` en métricas y ritmos, jerarquía tipográfica, sombras/bordes limpios en claro y oscuro, transiciones táctiles (`150ms–200ms`, `ease-out`, `prefers-reduced-motion`) y accesibilidad WCAG 2.2.
 
+---
+
+## 11. ESTÁNDAR PARA MAPA MUSCULAR ANATÓMICO TRIDIMENSIONAL (REALISTA)
+
+1. **Fotorrealismo Físico y Anatómico (Adiós 2D Plano):**
+   - **Visualización tridimensional con volumen:** En lugar de ilustraciones planas en 2D, generar las vistas **frontal y dorsal** del mapa de carga muscular semanal con el aspecto de un **maniquí o modelo anatómico de resina/plástico duro tridimensional** de color gris oscuro, con el cuerpo dividido en zonas musculares bien definidas por líneas de relieve y contornos.
+   - **Renderizado realista con iluminación natural:** Aplicar iluminación suave y natural de día (con ligeros reflejos y sombras ópticas sobre el material de resina) que aporte volumen, profundidad y textura realista.
+   - **Proporciones y anatomía perfecta:** Ambas siluetas deben mostrar proporción física real y natural, de pie (frontal de cara y dorsal de espaldas, lado a lado) sin deformarse ni estirarse, con la musculatura bien detallada (hombros, pectorales, bíceps, antebrazos, core/abdomen, cuádriceps, glúteos, isquiotibiales, gemelos).
+2. **Aplicación Texturizada del Semáforo de Carga:**
+   - Aplicar los colores como **zonas de color natural integradas en el propio material de resina** con sutiles degradados, reflejos y texturas de desgaste (nunca pintura plana digital):
+     - **Rojo intenso apagado:** Carga alta / fatiga preventiva (ej. cuádriceps, glúteos, hombros).
+     - **Naranja / Amarillo cálido:** Carga moderada / fatiga (ej. gemelos, brazos).
+     - **Verde oliva suave:** Carga óptima / asimilada (ej. isquiotibiales, pectoral, core).
+     - **Gris oscuro/neutro original:** Zonas sin carga semanal (cuello, pies, lumbares si no han trabajado).
+3. **Integración Limpia en la Interfaz:**
+   - **Fondo de estudio interior sutil:** Modelo sobre fondo de estudio interior muy sutilmente iluminado (tipo gimnasio o clínica deportiva con material desenfocado al fondo).
+   - **Encuadre amplio sin distorsión:** Lienzo grande de alta resolución (300 DPI) perfectamente centrado, sin textos flotantes ni etiquetas encima de la anatomía que tapen las zonas. Las etiquetas de `"FRONTAL"` y `"DORSAL"` deben ir arriba en tipografía fina discreta, dejando el modelo totalmente limpio e interactivo.
+
+
 
 
 

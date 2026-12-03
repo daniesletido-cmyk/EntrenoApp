@@ -191,7 +191,7 @@ export function WeeklyMuscleMap() {
       const score = item.loadScore;
       let status: MuscleLoadEntry["status"] = "none";
       let statusLabel = "Sin carga esta semana";
-      let fillColor = "#E4E4E7";
+      let fillColor = "#3F3F46";
       let badgeClass = "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800";
 
       if (item.stimuliCount === 0 || score <= 0) {
@@ -199,17 +199,17 @@ export function WeeklyMuscleMap() {
       } else if (score >= 3.0 || item.stimuliCount >= 4) {
         status = "high";
         statusLabel = "Alta carga · Prioridad Descarga";
-        fillColor = "#DC2626";
+        fillColor = "#991B1B";
         badgeClass = "bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/80";
       } else if (score > 2.0 || item.stimuliCount >= 3) {
         status = "moderate";
         statusLabel = "Fatiga media · Vigilar";
-        fillColor = "#F59E0B";
+        fillColor = "#D97706";
         badgeClass = "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80";
       } else {
         status = "optimal";
         statusLabel = "Óptimo · Carga asimilable";
-        fillColor = "#22C55E";
+        fillColor = "#4D7C0F";
         badgeClass = "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80";
       }
 
@@ -237,16 +237,22 @@ export function WeeklyMuscleMap() {
   const renderMuscleAttrs = (id: MuscleId) => {
     const entry = muscleMap[id];
     const isSelected = selectedMuscle === id;
-    const isNone = entry.status === "none";
+    const gradId =
+      entry.status === "high"
+        ? "url(#resin-high)"
+        : entry.status === "moderate"
+        ? "url(#resin-moderate)"
+        : entry.status === "optimal"
+        ? "url(#resin-optimal)"
+        : "url(#resin-neutral)";
     return {
-      fill: isNone ? undefined : entry.fillColor,
-      strokeWidth: isSelected ? 2.2 : 1.1,
-      className: `cursor-pointer transition-all duration-150 hover:opacity-90 ${
-        isNone ? "fill-zinc-200 dark:fill-zinc-800" : ""
-      } ${
+      fill: gradId,
+      strokeWidth: isSelected ? 1.8 : 0.85,
+      filter: isSelected ? "url(#resin-selected-glow)" : "url(#resin-depth)",
+      className: `cursor-pointer transition-opacity duration-150 hover:opacity-95 ${
         isSelected
-          ? "stroke-zinc-900 dark:stroke-zinc-100"
-          : "stroke-zinc-500 dark:stroke-zinc-600"
+          ? "stroke-zinc-100 dark:stroke-white"
+          : "stroke-zinc-900/75 dark:stroke-zinc-950/90"
       }`,
       onMouseEnter: () => setSelectedMuscle(id),
       onClick: () => setSelectedMuscle(id),
@@ -283,106 +289,216 @@ export function WeeklyMuscleMap() {
         {/* Semáforo leyenda */}
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 border border-zinc-400" />
+            <span className="w-2.5 h-2.5 rounded-full bg-zinc-600 border border-zinc-700" />
             Sin carga
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-lime-700" />
             Óptimo
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-600" />
             Fatiga media
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/80">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-600" />
+            <span className="w-2.5 h-2.5 rounded-full bg-red-800" />
             Alta carga
           </span>
         </div>
       </div>
 
-      {/* Siluetas Anatómicas SVG (Frontal y Dorsal) + Inspector Lateral */}
+      {/* Siluetas Anatómicas 3D en Resina Mate (Frontal y Dorsal) + Inspector Lateral */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Figuras SVG */}
-        <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5 bg-zinc-50/70 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-3 sm:p-5">
-          {/* VISTA FRONTAL */}
-          <div className="flex flex-col items-center">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-              Frontal
-            </span>
-            <svg viewBox="0 0 200 420" className="w-full max-w-[175px] h-auto select-none">
-              {/* Cabeza y cuello */}
-              <circle cx="100" cy="30" r="18" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.2" />
-              <rect x="90" y="48" width="20" height="14" rx="4" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.1" />
-              {/* Hombros (Deltoides) */}
-              <path d="M68,66 Q50,70 46,92 L62,96 L68,78 Z" {...renderMuscleAttrs("hombros")} />
-              <path d="M132,66 Q150,70 154,92 L138,96 L132,78 Z" {...renderMuscleAttrs("hombros")} />
-              {/* Pectoral */}
-              <path d="M68,66 L99,66 L99,112 L68,108 Q64,88 68,66 Z" {...renderMuscleAttrs("pectoral")} />
-              <path d="M132,66 L101,66 L101,112 L132,108 Q136,88 132,66 Z" {...renderMuscleAttrs("pectoral")} />
-              {/* Bíceps */}
-              <path d="M46,94 L62,98 L58,142 L43,138 Z" {...renderMuscleAttrs("biceps")} />
-              <path d="M154,94 L138,98 L142,142 L157,138 Z" {...renderMuscleAttrs("biceps")} />
-              {/* Antebrazos */}
-              <path d="M43,144 L57,146 L50,198 L38,194 Z" {...renderMuscleAttrs("antebrazos")} />
-              <path d="M157,144 L143,146 L150,198 L162,194 Z" {...renderMuscleAttrs("antebrazos")} />
-              {/* Core / Abdomen */}
-              <rect x="74" y="114" width="52" height="72" rx="10" {...renderMuscleAttrs("core")} />
-              <line x1="100" y1="116" x2="100" y2="184" stroke="#71717A" strokeWidth="0.8" strokeOpacity="0.45" className="pointer-events-none" />
-              <line x1="76" y1="138" x2="124" y2="138" stroke="#71717A" strokeWidth="0.8" strokeOpacity="0.45" className="pointer-events-none" />
-              <line x1="76" y1="160" x2="124" y2="160" stroke="#71717A" strokeWidth="0.8" strokeOpacity="0.45" className="pointer-events-none" />
-              {/* Pelvis neutra */}
-              <path d="M72,188 L128,188 L122,212 L100,218 L78,212 Z" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.1" />
-              {/* Cuádriceps */}
-              <path d="M68,212 L88,216 L86,298 L64,295 Q60,254 68,212 Z" {...renderMuscleAttrs("cuadriceps")} />
-              <path d="M132,212 L112,216 L114,298 L136,295 Q140,254 132,212 Z" {...renderMuscleAttrs("cuadriceps")} />
-              {/* Aductores */}
-              <path d="M88,218 L99,220 L95,288 L86,288 Z" {...renderMuscleAttrs("aductores")} />
-              <path d="M112,218 L101,220 L105,288 L114,288 Z" {...renderMuscleAttrs("aductores")} />
-              {/* Tibiales */}
-              <path d="M66,306 L86,306 L82,386 L68,386 Z" {...renderMuscleAttrs("tibiales")} />
-              <path d="M134,306 L114,306 L118,386 L132,386 Z" {...renderMuscleAttrs("tibiales")} />
-              {/* Pies */}
-              <ellipse cx="75" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
-              <ellipse cx="125" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
-            </svg>
-          </div>
+        {/* Escenario de estudio interior sutil con maniquíes 3D */}
+        <div className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-gradient-to-b from-zinc-200/75 via-zinc-100/70 to-stone-200/80 dark:from-zinc-900 dark:via-zinc-900/95 dark:to-zinc-950 p-4 sm:p-6">
+          {/* Iluminación sutil de estudio deportivo al fondo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-radial from-white/55 via-transparent to-transparent dark:from-white/[0.04]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 border-t border-zinc-300/60 dark:border-zinc-800/70 bg-gradient-to-b from-stone-300/40 to-stone-400/25 dark:from-zinc-950/60 dark:to-black/40"
+          />
 
-          {/* VISTA DORSAL */}
-          <div className="flex flex-col items-center">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
-              Dorsal
-            </span>
-            <svg viewBox="0 0 200 420" className="w-full max-w-[175px] h-auto select-none">
-              {/* Cabeza y cuello */}
-              <circle cx="100" cy="30" r="18" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1.2" />
-              {/* Trapecio y Espalda Alta */}
-              <path d="M86,50 L114,50 L138,76 L100,104 L62,76 Z" {...renderMuscleAttrs("trapecio")} />
-              {/* Dorsal Ancho */}
-              <path d="M64,82 L99,106 L99,152 L72,146 Z" {...renderMuscleAttrs("dorsal")} />
-              <path d="M136,82 L101,106 L101,152 L128,146 Z" {...renderMuscleAttrs("dorsal")} />
-              {/* Tríceps */}
-              <path d="M46,84 L62,88 L58,142 L43,138 Z" {...renderMuscleAttrs("triceps")} />
-              <path d="M154,84 L138,88 L142,142 L157,138 Z" {...renderMuscleAttrs("triceps")} />
-              {/* Antebrazos dorsales */}
-              <path d="M43,144 L57,146 L50,198 L38,194 Z" {...renderMuscleAttrs("antebrazos")} />
-              <path d="M157,144 L143,146 L150,198 L162,194 Z" {...renderMuscleAttrs("antebrazos")} />
-              {/* Zona Lumbar */}
-              <path d="M74,150 L126,150 L124,186 L76,186 Z" {...renderMuscleAttrs("lumbar")} />
-              {/* Glúteos */}
-              <path d="M70,188 L99,188 L99,228 L68,224 Q64,205 70,188 Z" {...renderMuscleAttrs("gluteos")} />
-              <path d="M130,188 L101,188 L101,228 L132,224 Q136,205 130,188 Z" {...renderMuscleAttrs("gluteos")} />
-              {/* Isquiosurales */}
-              <path d="M68,230 L96,232 L92,298 L65,295 Z" {...renderMuscleAttrs("isquios")} />
-              <path d="M132,230 L104,232 L108,298 L135,295 Z" {...renderMuscleAttrs("isquios")} />
-              {/* Gemelos / Sóleos */}
-              <path d="M66,306 L90,306 L84,382 L68,382 Q60,340 66,306 Z" {...renderMuscleAttrs("gemelos")} />
-              <path d="M134,306 L110,306 L116,382 L132,382 Q140,340 134,306 Z" {...renderMuscleAttrs("gemelos")} />
+          {/* SVG compartido con definiciones 3D de resina, relieve e iluminación natural */}
+          <svg
+            viewBox="0 0 460 465"
+            className="relative z-10 w-full h-auto select-none"
+            role="img"
+            aria-label="Mapa muscular anatómico tridimensional vistas frontal y dorsal"
+          >
+            <defs>
+              {/* Gradientes 3D de resina mate con iluminación superior izquierda */}
+              <radialGradient id="resin-neutral" cx="38%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#71717A" />
+                <stop offset="48%" stopColor="#3F3F46" />
+                <stop offset="100%" stopColor="#18181B" />
+              </radialGradient>
+
+              <radialGradient id="resin-high" cx="36%" cy="26%" r="74%">
+                <stop offset="0%" stopColor="#DC2626" />
+                <stop offset="45%" stopColor="#991B1B" />
+                <stop offset="100%" stopColor="#450A0A" />
+              </radialGradient>
+
+              <radialGradient id="resin-moderate" cx="36%" cy="26%" r="74%">
+                <stop offset="0%" stopColor="#F59E0B" />
+                <stop offset="48%" stopColor="#B45309" />
+                <stop offset="100%" stopColor="#451A03" />
+              </radialGradient>
+
+              <radialGradient id="resin-optimal" cx="36%" cy="26%" r="74%">
+                <stop offset="0%" stopColor="#84CC16" />
+                <stop offset="48%" stopColor="#4D7C0F" />
+                <stop offset="100%" stopColor="#1A2E05" />
+              </radialGradient>
+
+              {/* Sombra de contacto en suelo de estudio */}
+              <radialGradient id="floor-shadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#09090B" stopOpacity="0.42" />
+                <stop offset="65%" stopColor="#09090B" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
+              </radialGradient>
+
+              {/* Relieve e iluminación especular suave sobre resina */}
+              <filter id="resin-depth" x="-8%" y="-8%" width="116%" height="116%">
+                <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" floodColor="#09090B" floodOpacity="0.35" />
+              </filter>
+              <filter id="resin-selected-glow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3.5" floodColor="#DC2626" floodOpacity="0.45" />
+              </filter>
+            </defs>
+
+            {/* Etiquetas discretas superiores */}
+            <text
+              x="115"
+              y="16"
+              textAnchor="middle"
+              className="fill-zinc-500 dark:fill-zinc-400 font-mono text-[10px] font-semibold tracking-[0.24em]"
+            >
+              FRONTAL
+            </text>
+            <text
+              x="345"
+              y="16"
+              textAnchor="middle"
+              className="fill-zinc-500 dark:fill-zinc-400 font-mono text-[10px] font-semibold tracking-[0.24em]"
+            >
+              DORSAL
+            </text>
+
+            {/* Sombras de suelo bajo ambos maniquíes */}
+            <ellipse cx="115" cy="442" rx="56" ry="11" fill="url(#floor-shadow)" />
+            <ellipse cx="345" cy="442" rx="56" ry="11" fill="url(#floor-shadow)" />
+
+            {/* ===================== MANIQUÍ FRONTAL (x: 15..215) ===================== */}
+            <g transform="translate(15, 24)">
+              {/* Cabeza y cuello esculpidos */}
+              <path
+                d="M100,8 C111,8 118,17 117,29 C116,40 109,48 100,48 C91,48 84,40 83,29 C82,17 89,8 100,8 Z"
+                fill="url(#resin-neutral)"
+                stroke="#18181B"
+                strokeWidth="0.9"
+                filter="url(#resin-depth)"
+              />
+              <path
+                d="M90,46 L110,46 L114,63 L86,63 Z"
+                fill="url(#resin-neutral)"
+                stroke="#18181B"
+                strokeWidth="0.85"
+              />
+              {/* Clavículas */}
+              <path
+                d="M72,64 Q86,68 100,66 Q114,68 128,64"
+                fill="none"
+                stroke="#18181B"
+                strokeWidth="1.2"
+                strokeOpacity="0.55"
+                className="pointer-events-none"
+              />
+              {/* Hombros (Deltoides) */}
+              <path d="M67,64 C52,66 43,78 43,96 L60,100 L68,78 Z" {...renderMuscleAttrs("hombros")} />
+              <path d="M133,64 C148,66 157,78 157,96 L140,100 L132,78 Z" {...renderMuscleAttrs("hombros")} />
+              {/* Pectorales */}
+              <path d="M68,66 L99,67 L99,111 C84,113 70,109 65,98 C62,88 64,74 68,66 Z" {...renderMuscleAttrs("pectoral")} />
+              <path d="M132,66 L101,67 L101,111 C116,113 130,109 135,98 C138,88 136,74 132,66 Z" {...renderMuscleAttrs("pectoral")} />
+              {/* Bíceps */}
+              <path d="M44,98 L60,101 C61,118 59,134 55,146 L41,142 C39,126 40,111 44,98 Z" {...renderMuscleAttrs("biceps")} />
+              <path d="M156,98 L140,101 C139,118 141,134 145,146 L159,142 C161,126 160,111 156,98 Z" {...renderMuscleAttrs("biceps")} />
+              {/* Antebrazos + manos neutras */}
+              <path d="M41,144 L55,147 C54,167 49,187 46,204 L35,200 C35,180 37,161 41,144 Z" {...renderMuscleAttrs("antebrazos")} />
+              <path d="M159,144 L145,147 C146,167 151,187 154,204 L165,200 C165,180 163,161 159,144 Z" {...renderMuscleAttrs("antebrazos")} />
+              <ellipse cx="39" cy="212" rx="5.5" ry="9" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              <ellipse cx="161" cy="212" rx="5.5" ry="9" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              {/* Core / Abdomen + líneas anatómicas */}
+              <path d="M72,113 L128,113 L124,187 C110,192 90,192 76,187 Z" {...renderMuscleAttrs("core")} />
+              <line x1="100" y1="115" x2="100" y2="186" stroke="#18181B" strokeWidth="1" strokeOpacity="0.45" className="pointer-events-none" />
+              <path d="M81,131 Q100,134 119,131" fill="none" stroke="#18181B" strokeWidth="0.9" strokeOpacity="0.4" className="pointer-events-none" />
+              <path d="M81,150 Q100,153 119,150" fill="none" stroke="#18181B" strokeWidth="0.9" strokeOpacity="0.4" className="pointer-events-none" />
+              <path d="M83,169 Q100,172 117,169" fill="none" stroke="#18181B" strokeWidth="0.9" strokeOpacity="0.4" className="pointer-events-none" />
+              {/* Cadera / Pelvis */}
+              <path d="M75,188 L125,188 L131,210 L100,222 L69,210 Z" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.85" />
+              {/* Cuádriceps */}
+              <path d="M68,211 L89,219 L87,303 L64,299 C58,270 60,238 68,211 Z" {...renderMuscleAttrs("cuadriceps")} />
+              <path d="M132,211 L111,219 L113,303 L136,299 C142,270 140,238 132,211 Z" {...renderMuscleAttrs("cuadriceps")} />
+              {/* Aductores */}
+              <path d="M89,220 L99,223 L95,294 L87,294 Z" {...renderMuscleAttrs("aductores")} />
+              <path d="M111,220 L101,223 L105,294 L113,294 Z" {...renderMuscleAttrs("aductores")} />
+              {/* Rodillas neutras */}
+              <ellipse cx="76" cy="306" rx="10" ry="7" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              <ellipse cx="124" cy="306" rx="10" ry="7" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              {/* Tibiales */}
+              <path d="M66,313 L86,313 C86,342 84,370 81,394 L68,394 C64,366 64,338 66,313 Z" {...renderMuscleAttrs("tibiales")} />
+              <path d="M134,313 L114,313 C114,342 116,370 119,394 L132,394 C136,366 136,338 134,313 Z" {...renderMuscleAttrs("tibiales")} />
               {/* Pies */}
-              <ellipse cx="75" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
-              <ellipse cx="125" cy="396" rx="10" ry="6" className="fill-zinc-200 stroke-zinc-500 dark:fill-zinc-800 dark:stroke-zinc-600" strokeWidth="1" />
-            </svg>
-          </div>
+              <path d="M67,395 L82,395 L84,412 C76,415 66,414 63,408 Z" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.85" />
+              <path d="M133,395 L118,395 L116,412 C124,415 134,414 137,408 Z" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.85" />
+            </g>
+
+            {/* ===================== MANIQUÍ DORSAL (x: 245..445) ===================== */}
+            <g transform="translate(245, 24)">
+              {/* Cabeza posterior */}
+              <path
+                d="M100,8 C111,8 118,17 117,29 C116,40 109,48 100,48 C91,48 84,40 83,29 C82,17 89,8 100,8 Z"
+                fill="url(#resin-neutral)"
+                stroke="#18181B"
+                strokeWidth="0.9"
+                filter="url(#resin-depth)"
+              />
+              {/* Trapecio y Espalda Alta */}
+              <path d="M87,47 L113,47 L139,75 L100,106 L61,75 Z" {...renderMuscleAttrs("trapecio")} />
+              {/* Hombros posteriores */}
+              <path d="M61,75 C49,77 43,86 43,97 L60,99 L66,81 Z" {...renderMuscleAttrs("hombros")} />
+              <path d="M139,75 C151,77 157,86 157,97 L140,99 L134,81 Z" {...renderMuscleAttrs("hombros")} />
+              {/* Dorsal Ancho */}
+              <path d="M64,81 L99,107 L99,153 L72,148 C65,127 62,102 64,81 Z" {...renderMuscleAttrs("dorsal")} />
+              <path d="M136,81 L101,107 L101,153 L128,148 C135,127 138,102 136,81 Z" {...renderMuscleAttrs("dorsal")} />
+              {/* Tríceps */}
+              <path d="M43,99 L60,101 C60,119 58,134 55,146 L41,142 C39,126 40,112 43,99 Z" {...renderMuscleAttrs("triceps")} />
+              <path d="M157,99 L140,101 C140,119 142,134 145,146 L159,142 C161,126 160,112 157,99 Z" {...renderMuscleAttrs("triceps")} />
+              {/* Antebrazos dorsales + manos */}
+              <path d="M41,144 L55,147 C54,167 49,187 46,204 L35,200 C35,180 37,161 41,144 Z" {...renderMuscleAttrs("antebrazos")} />
+              <path d="M159,144 L145,147 C146,167 151,187 154,204 L165,200 C165,180 163,161 159,144 Z" {...renderMuscleAttrs("antebrazos")} />
+              <ellipse cx="39" cy="212" rx="5.5" ry="9" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              <ellipse cx="161" cy="212" rx="5.5" ry="9" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.8" />
+              {/* Zona Lumbar */}
+              <path d="M73,150 L127,150 L124,187 L76,187 Z" {...renderMuscleAttrs("lumbar")} />
+              <line x1="100" y1="152" x2="100" y2="186" stroke="#18181B" strokeWidth="1" strokeOpacity="0.45" className="pointer-events-none" />
+              {/* Glúteos */}
+              <path d="M71,188 L99,188 L99,231 C83,233 69,227 66,214 C64,202 67,194 71,188 Z" {...renderMuscleAttrs("gluteos")} />
+              <path d="M129,188 L101,188 L101,231 C117,233 131,227 134,214 C136,202 133,194 129,188 Z" {...renderMuscleAttrs("gluteos")} />
+              {/* Isquiosurales */}
+              <path d="M67,228 L97,232 L92,302 L65,299 C60,275 62,250 67,228 Z" {...renderMuscleAttrs("isquios")} />
+              <path d="M133,228 L103,232 L108,302 L135,299 C140,275 138,250 133,228 Z" {...renderMuscleAttrs("isquios")} />
+              {/* Gemelos / Sóleos */}
+              <path d="M65,307 L91,307 C92,336 86,366 82,394 L68,394 C60,362 59,332 65,307 Z" {...renderMuscleAttrs("gemelos")} />
+              <path d="M135,307 L109,307 C108,336 114,366 118,394 L132,394 C140,362 141,332 135,307 Z" {...renderMuscleAttrs("gemelos")} />
+              {/* Pies */}
+              <path d="M67,395 L82,395 L84,412 C76,415 66,414 63,408 Z" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.85" />
+              <path d="M133,395 L118,395 L116,412 C124,415 134,414 137,408 Z" fill="url(#resin-neutral)" stroke="#18181B" strokeWidth="0.85" />
+            </g>
+          </svg>
         </div>
 
         {/* Panel Inspector + Selector rápido móvil */}
@@ -460,10 +576,10 @@ export function WeeklyMuscleMap() {
                     key={id}
                     type="button"
                     onClick={() => setSelectedMuscle(id)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors duration-150 cursor-pointer inline-flex items-center gap-1.5 ${
                       isSel
-                        ? "border-zinc-900 bg-zinc-900 text-white"
-                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100"
+                        ? "border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
+                        : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                     }`}
                   >
                     <span

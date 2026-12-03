@@ -91,5 +91,26 @@ Toda sesión de natación en análisis, programación, almacenamiento (`sessions
 - **PROHIBIDO GENERAR O RENDERIZAR EMOJIS UNICODE**: Queda estrictamente prohibido incluir emoticonos o emojis Unicode (ej. `🟢`, `⚡`, `🔵`, `🔥`, `👟`, `🥗`, `💤`, `⚠️`, etc.) en cualquier componente de React, respuesta del Coach AI, nota de entrenamiento (`sessions.notes`), sesión de CrossFit, natación o carrera.
 - **ICONOGRAFÍA VECTORIAL MONOCROMÁTICA**: Cualquier indicador visual debe usar exclusivamente iconos vectoriales de `lucide-react` (`strokeWidth={1.75}`, `w-4 h-4` en `text-zinc-500` o `text-red-600`) o puntos geométricos limpios (`w-2 h-2 rounded-full`).
 
+---
+
+# ESTÁNDAR PARA MAPA MUSCULAR ANATÓMICO TRIDIMENSIONAL (REALISTA)
+
+## 1. Fotorrealismo Físico y Anatómico (Adiós 2D Plano)
+- **Visualización tridimensional con volumen:** En lugar de ilustraciones planas en 2D, genera las vistas **frontal y dorsal** del mapa de carga muscular semanal con el aspecto de un **maniquí o modelo anatómico de resina/plástico duro tridimensional** de color gris oscuro, con el cuerpo dividido en zonas musculares bien definidas por líneas de relieve y contornos.
+- **Renderizado realista con iluminación natural:** Aplica un efecto de iluminación suave y natural de día (con ligeros reflejos y sombras ópticas sobre el material de resina) que aporte volumen, profundidad y textura realista (como si de una fotografía de plano medio de un maniquí real se tratase).
+- **Proporciones y anatomía perfecta:** Ambas siluetas deben mostrar una proporción física real y natural, de pie (la frontal de cara y la dorsal de espaldas, lado a lado) sin deformarse ni estirarse, con la musculatura bien detallada (hombros, pectorales, bíceps, antebrazos, core/abdomen, cuádriceps, glúteos, isquiotibiales, gemelos).
+
+## 2. Aplicación Texturizada del Semáforo de Carga
+- Los colores del semáforo de carga semanal (verde, amarillo/naranja, rojo y gris sin carga) no deben parecer pintura plana digital; aplícalos como **zonas de color natural integradas en el propio material de resina** con sutiles degradados, reflejos y texturas de desgaste:
+  - **Rojo intenso apagado:** Indica carga alta/fatiga preventiva (ej. cuádriceps, glúteos, hombros).
+  - **Naranja / Amarillo cálido:** Indica carga moderada/fatiga (ej. gemelos, brazos).
+  - **Verde oliva suave:** Indica carga óptima/asimilada (ej. isquiotibiales, pectoral, core).
+  - **Gris oscuro/neutro original:** Para zonas que no han tenido carga esa semana (cuello, pies, lumbares si no han trabajado).
+
+## 3. Integración Limpia en la Interfaz
+- **Fondo de estudio interior sutil:** Coloca el modelo sobre un fondo de estudio interior muy sutilmente iluminado (tipo gimnasio o clínica deportiva con material desenfocado al fondo, como soportes metálicos o suelo de madera natural), dando un aspecto de foto casera o de catálogo técnico.
+- **Encuadre amplio sin distorsión:** El lienzo debe ser grande, de alta resolución (300 DPI) y estar perfectamente centrado, sin textos flotantes encima ni etiquetas encima de la anatomía que tapen las zonas. Las etiquetas de "FRONTAL" y "DORSAL" deben ir arriba en tipografía fina discreta, dejando el modelo totalmente limpio e interactivo.
+
+
 
 
