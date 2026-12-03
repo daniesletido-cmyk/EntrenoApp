@@ -435,6 +435,7 @@ export default function ConfiguracionPage() {
       <PageHeader title="Ajustes" description="Zonas de ritmo, conexiones (Suunto / Zepp / S200) y zapatillas." />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full min-w-0">
+        <div className="flex flex-col gap-6 min-w-0">
         {/* ACORDEÓN 1: ZONAS DE RITMO (min/km) */}
         <div className="surface p-4 w-full min-w-0">
           <button
@@ -495,7 +496,9 @@ export default function ConfiguracionPage() {
             </div>
           )}
         </div>
+        </div>
 
+        <div className="flex flex-col gap-6 min-w-0">
         {/* ACORDEÓN 3: ZAPATILLAS */}
         <div className="surface p-4 w-full min-w-0">
           <button
@@ -1129,6 +1132,7 @@ export default function ConfiguracionPage() {
         </div>
             </div>
           )}
+        </div>
         </div>
       </div>
 

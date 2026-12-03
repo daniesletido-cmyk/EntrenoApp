@@ -383,91 +383,74 @@ export default function ProgresoPage() {
         description="Recuperación diaria (Readiness, sueño Zepp y peso S200) y evolución hacia el Maratón."
       />
 
-      {/* Fila Superior: Mapa Muscular (7/12) + Recuperación, Peso S200 y Progreso Maratón (5/12) */}
+      {/* 2 Columnas Reales Independientes (flex-col gap-6 dentro de cada columna) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-7 min-w-0 space-y-4">
+        {/* Columna Izquierda (6/12): Mapa Muscular Semanal + Eficiencia Aeróbica (EF) */}
+        <section className="lg:col-span-6 flex flex-col gap-6 min-w-0">
           <WeeklyMuscleMap />
+          <AerobicEfficiencyCard />
         </section>
 
-        <section className="lg:col-span-5 min-w-0 space-y-4">
-          <RecoveryRing
-            variant="full"
-            score={readinessToday?.score ?? null}
-            hrvMs={readinessToday?.stats?.hrvMs ?? latestSleep?.hrv_rmssd ?? null}
-            restingHr={readinessToday?.stats?.restingHr ?? latestSleep?.resting_hr ?? null}
-            sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
-            sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
-            respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
-            morningBaseScore={(readinessToday?.stats as any)?.morningBaseScore ?? null}
-            trainingStrainPct={(readinessToday?.stats as any)?.trainingStrainPct ?? 0}
-            fatiguePenaltyPct={(readinessToday?.stats as any)?.fatiguePenaltyPct ?? 0}
-            strainBreakdown={(readinessToday?.stats as any)?.strainBreakdown ?? []}
-            lastSyncDate={readinessToday?.stats?.lastSyncDate ?? null}
-          />
-          {readinessToday?.stats?.lastSyncDate && (
-            <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
-              Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
-              {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
-              {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
-            </div>
-          )}
-
-          <div className="surface p-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0 text-zinc-700 dark:text-zinc-300">
-                <Scale size={18} />
+        {/* Columna Derecha (6/12): Recuperación + Peso S200, Objetivo Maratón e Historial Rápido */}
+        <section className="lg:col-span-6 flex flex-col gap-6 min-w-0">
+          <div className="space-y-2">
+            <RecoveryRing
+              variant="full"
+              score={readinessToday?.score ?? null}
+              hrvMs={readinessToday?.stats?.hrvMs ?? latestSleep?.hrv_rmssd ?? null}
+              restingHr={readinessToday?.stats?.restingHr ?? latestSleep?.resting_hr ?? null}
+              sleepHours={readinessToday?.stats?.sleepHours ?? latestSleep?.hours ?? (avgSleepHours ? Number(avgSleepHours) : null)}
+              sleepScore={readinessToday?.stats?.sleepScore ?? latestSleep?.score ?? (avgSleepScore ? Number(avgSleepScore) : null)}
+              respRate={readinessToday?.stats?.respRate ?? latestSleep?.respiratory_rate ?? null}
+              morningBaseScore={(readinessToday?.stats as any)?.morningBaseScore ?? null}
+              trainingStrainPct={(readinessToday?.stats as any)?.trainingStrainPct ?? 0}
+              fatiguePenaltyPct={(readinessToday?.stats as any)?.fatiguePenaltyPct ?? 0}
+              strainBreakdown={(readinessToday?.stats as any)?.strainBreakdown ?? []}
+              lastSyncDate={readinessToday?.stats?.lastSyncDate ?? null}
+              headerExtra={
+                <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700">
+                  <Scale size={14} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Peso S200
+                    </span>
+                    <span className="text-sm font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
+                      {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
+                    </span>
+                    {weightTrendKg !== null && (
+                      <span
+                        className={`text-[10px] font-mono font-bold ${
+                          weightTrendKg <= 0 ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"
+                        }`}
+                      >
+                        {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg
+                      </span>
+                    )}
+                  </div>
+                </div>
+              }
+            />
+            {readinessToday?.stats?.lastSyncDate && (
+              <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 px-1">
+                Última sincronización biométrica: {readinessToday.stats.lastSyncDate}
+                {readinessToday.stats.hrvBaseline ? ` · Línea base HRV: ${readinessToday.stats.hrvBaseline} ms` : ""}
+                {readinessToday.stats.rhrBaseline ? ` · RHR base: ${readinessToday.stats.rhrBaseline} lpm` : ""}
               </div>
-              <div className="min-w-0">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Último Peso (Xiaomi S200)
-                </div>
-                <div className="text-lg font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50">
-                  {latestMeasurement?.weight_kg != null ? `${latestMeasurement.weight_kg.toFixed(1)} kg` : "—"}
-                </div>
-              </div>
-            </div>
-
-            <div className="text-right shrink-0">
-              {weightTrendKg !== null ? (
-                <span
-                  className={`inline-block text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border ${
-                    weightTrendKg <= 0
-                      ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80"
-                      : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80"
-                  }`}
-                >
-                  {weightTrendKg > 0 ? `+${weightTrendKg}` : weightTrendKg} kg / sem
-                </span>
-              ) : (
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">{latestMeasurement?.date || "Sin registro"}</span>
-              )}
-              {latestMeasurement?.body_fat_pct != null && (
-                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">
-                  {latestMeasurement.body_fat_pct.toFixed(1)}% grasa
-                </div>
-              )}
-            </div>
+            )}
           </div>
 
           <MarathonProjectionCard />
-        </section>
-      </div>
 
-      {/* Fila Inferior a Ancho Completo: Eficiencia Aeróbica (EF) */}
-      <section className="w-full min-w-0">
-        <AerobicEfficiencyCard />
-      </section>
-
-      {/* ACORDEÓN CERRADO POR DEFECTO: Gráficos detallados, peso, sueño y marcas */}
-      <div className="surface p-4">
-        <button
-          type="button"
-          onClick={() => setShowDetailedHistory(!showDetailedHistory)}
-          className="w-full flex items-center justify-between min-h-[44px] text-xs font-bold text-zinc-900 dark:text-zinc-50 hover:text-zinc-700 transition-colors cursor-pointer"
-        >
-          <span>Ver análisis detallado, gráficos históricos y registro de peso</span>
-          {showDetailedHistory ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400" />}
-        </button>
+          {/* Historial Rápido de Peso y Evolución integrado en la columna derecha */}
+          <div className="surface p-4">
+            <button
+              type="button"
+              onClick={() => setShowDetailedHistory(!showDetailedHistory)}
+              className="w-full flex items-center justify-between min-h-[44px] text-xs font-bold text-zinc-900 dark:text-zinc-50 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors cursor-pointer"
+            >
+              <span>Historial rápido de peso, gráficos y análisis detallado</span>
+              {showDetailedHistory ? <ChevronUp size={16} className="text-zinc-500 dark:text-zinc-400" /> : <ChevronDown size={16} className="text-zinc-500 dark:text-zinc-400" />}
+            </button>
 
         {showDetailedHistory && (
           <div className="pt-4 mt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-4">
@@ -1087,6 +1070,8 @@ export default function ProgresoPage() {
       )}
           </div>
         )}
+      </div>
+        </section>
       </div>
 
       {/* Modal explicativo de alertas */}

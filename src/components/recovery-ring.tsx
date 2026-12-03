@@ -18,6 +18,7 @@ export interface RecoveryRingProps {
   strainBreakdown?: { label: string; pct: number }[];
   lastSyncDate?: string | null;
   variant?: "compact" | "full";
+  headerExtra?: React.ReactNode;
 }
 
 export function getRecoveryZone(score: number) {
@@ -72,6 +73,7 @@ export function RecoveryRing({
   strainBreakdown = [],
   lastSyncDate = null,
   variant = "compact",
+  headerExtra,
 }: RecoveryRingProps) {
   const [infoOpen, setInfoOpen] = useState(false);
   const resolvedScore = typeof score === "number" && Number.isFinite(score) ? score : 80;
@@ -255,41 +257,46 @@ export function RecoveryRing({
           </div>
 
           <div className="flex-1 min-w-0 space-y-3">
-            <div className="hidden sm:flex items-center gap-2.5 flex-wrap">
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
-                {meta.zoneName}
-              </span>
-              <span className="text-sm font-bold text-zinc-900 dark:text-zinc-50">{meta.shortLabel}</span>
+            <div className="hidden sm:flex items-center justify-between gap-2.5 flex-wrap">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
+                  {meta.zoneName}
+                </span>
+                <span className="text-sm font-bold text-zinc-900 dark:text-zinc-50">{meta.shortLabel}</span>
+              </div>
+              {headerExtra}
             </div>
 
+            {headerExtra && <div className="sm:hidden">{headerExtra}</div>}
+
             {/* 4 micro-tarjetas nocturnas limpias */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
                 <div className="flex items-center gap-1 text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400">
                   <Activity size={11} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
                   <span>HRV</span>
                 </div>
-                <div className="text-sm font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                <div className="text-lg font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                   {hrvMs != null ? `${Math.round(hrvMs)} ms` : "—"}
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
                 <div className="flex items-center gap-1 text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400">
                   <HeartPulse size={11} className="text-red-600 shrink-0" />
                   <span>FC Reposo</span>
                 </div>
-                <div className="text-sm font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                <div className="text-lg font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                   {restingHr != null ? `${Math.round(restingHr)} lpm` : "—"}
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
                 <div className="flex items-center gap-1 text-[10px] font-mono uppercase text-zinc-500">
                   <Moon size={11} className="text-zinc-600 dark:text-zinc-400 shrink-0" />
                   <span>Sueño</span>
                 </div>
-                <div className="text-sm font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
+                <div className="text-lg font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5">
                   {sleepHours != null ? `${sleepHours.toFixed(1)} h` : "—"}
                   {sleepScore != null && (
                     <span className="text-[10px] font-normal text-zinc-500 dark:text-zinc-400 ml-1">({sleepScore})</span>
@@ -297,12 +304,12 @@ export function RecoveryRing({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
                 <div className="flex items-center gap-1 text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400">
                   <Thermometer size={11} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
                   <span>Resp / Temp</span>
                 </div>
-                <div className="text-sm font-extrabold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5 truncate">
+                <div className="text-lg font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-50 mt-0.5 truncate">
                   {respRate != null
                     ? `${respRate} rpm`
                     : tempDeltaC != null
