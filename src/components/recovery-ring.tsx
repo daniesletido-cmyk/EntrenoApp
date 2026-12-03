@@ -202,7 +202,7 @@ export function RecoveryRing({
 
   return (
     <>
-      <div className="surface p-4 sm:p-5 space-y-4">
+      <div className="@container surface p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -220,10 +220,10 @@ export function RecoveryRing({
           </button>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+        <div className="flex flex-col @[460px]:flex-row @[460px]:items-center gap-4">
           {/* Anillo grande */}
           <div className="flex items-center gap-4">
-            <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
+            <div className="relative w-24 h-24 @[460px]:w-28 @[460px]:h-28 flex items-center justify-center shrink-0">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 112 112">
                 <circle cx="56" cy="56" r={radius} stroke={meta.trackColor} strokeWidth="9" fill="none" />
                 <circle
@@ -249,7 +249,7 @@ export function RecoveryRing({
               </div>
             </div>
 
-            <div className="space-y-1.5 sm:hidden">
+            <div className="space-y-1.5 @[460px]:hidden min-w-0">
               <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
                 {meta.zoneName}
               </span>
@@ -258,7 +258,7 @@ export function RecoveryRing({
           </div>
 
           <div className="flex-1 min-w-0 space-y-3">
-            <div className="hidden sm:flex items-center justify-between gap-2.5 flex-wrap">
+            <div className="hidden @[460px]:flex items-center justify-between gap-2.5 flex-wrap">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
                   {meta.zoneName}
@@ -268,10 +268,10 @@ export function RecoveryRing({
               {headerExtra}
             </div>
 
-            {headerExtra && <div className="sm:hidden">{headerExtra}</div>}
+            {headerExtra && <div className="@[460px]:hidden">{headerExtra}</div>}
 
-            {/* 4 micro-tarjetas nocturnas limpias */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {/* 4 micro-tarjetas nocturnas limpias (2x2 en columnas estrechas, 4 en ancho) */}
+            <div className="grid grid-cols-2 @[520px]:grid-cols-4 gap-2.5">
               <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800 min-w-0">
                 <div className="flex items-center gap-1 text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400">
                   <Activity size={11} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
