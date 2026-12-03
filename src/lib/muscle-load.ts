@@ -205,10 +205,14 @@ function detectSessionStress(s: SessionRow): Map<MuscleId, number> {
 
   if (s.discipline === "carrera" || s.discipline === "caminata") {
     const dist = s.distance_km ?? 0;
-    const isLongRun = dist >= 14 || /tirada\s*larga|\br5\b/i.test(text);
+    const isAdaptedEasy =
+      /\[ajust[e]?\s*inteligente\]|\[adaptaci[oó]n\]/i.test(text) &&
+      /regenerativ|suave|\br0\b|\br1\b|sin\s*(?:cuestas|series|impacto)|trote/i.test(text);
+    const isLongRun = !isAdaptedEasy && (dist >= 14 || /tirada\s*larga|\br5\b/i.test(text));
     const isIntense =
-      /cuesta|serie|interval|vam|umbral|\br3\b|\br4\b/i.test(text) ||
-      (s.rpe != null && s.rpe >= 8);
+      !isAdaptedEasy &&
+      (/cuesta|serie|interval|vam|umbral|\br3\b|\br4\b/i.test(text) ||
+        (s.rpe != null && s.rpe >= 8));
 
     if (isLongRun) {
       addMax("gemelos", 4.0);
