@@ -986,11 +986,14 @@ export function buildCoachSessionFeedback(
   }
 
   // --- 3. ANÁLISIS DE NATACIÓN / OTROS ---
-  const isRecoverySwim = (session.planned_code ?? "").toUpperCase().includes("NAT-D") ||
-    (session.planned_code ?? "").toLowerCase().includes("regenera") ||
-    (session.planned_code ?? "").toLowerCase().includes("descarga");
+  const isSwim = session.discipline === "natacion";
+  const isRecoverySwim =
+    isSwim &&
+    ((session.planned_code ?? "").toUpperCase().includes("NAT-D") ||
+      (session.planned_code ?? "").toLowerCase().includes("regenera") ||
+      (session.planned_code ?? "").toLowerCase().includes("descarga"));
   const overdidSwim = isRecoverySwim && ((rpe !== null && rpe >= 7) || (avgHr !== null && avgHr >= 145));
-  const underSwim = !isRecoverySwim && session.discipline === "natacion" && ((rpe !== null && rpe <= 4) || (avgHr !== null && avgHr < 120));
+  const underSwim = !isRecoverySwim && isSwim && ((rpe !== null && rpe <= 4) || (avgHr !== null && avgHr < 120));
 
   return {
     status: "completed",
@@ -1001,7 +1004,7 @@ export function buildCoachSessionFeedback(
       ? "Podías haber apretado algo más en las series"
       : "Sesión completada en zona óptima",
     overallBadge: overdidSwim ? "Exceso" : underSwim ? "Suave" : "Óptima",
-    summaryNarrative: `Completados ${durMin ?? "—"} min${distKm ? ` (${Math.round(distKm * 1000)}m)` : ""}${avgHr ? ` con FC media ${avgHr} lpm` : ""}${rpe ? ` y RPE ${rpe}/10` : ""}.`,
+    summaryNarrative: `Completados ${durMin ?? "—"} min${distKm && isSwim ? ` (${Math.round(distKm * 1000)}m)` : distKm ? ` (${distKm} km)` : ""}${avgHr ? ` con FC media ${avgHr} lpm` : ""}${rpe ? ` y RPE ${rpe}/10` : ""}.`,
     overdidAnalysis: {
       triggered: overdidSwim,
       severity: overdidSwim ? "mild" : "none",
@@ -1012,14 +1015,24 @@ export function buildCoachSessionFeedback(
     },
     pushMoreAnalysis: {
       triggered: underSwim,
-      title: underSwim ? "Margen en el bloque principal" : isRecoverySwim ? "No tocaba apretar" : "Ritmo acuático sólido",
+      title: underSwim
+        ? "Margen en el bloque principal"
+        : isRecoverySwim
+        ? "No tocaba apretar"
+        : isSwim
+        ? "Ritmo acuático sólido"
+        : "Estímulo cardiovascular controlado",
       detail: underSwim
         ? "Con pulso contenido, puedes bajar 3-5 segundos cada 100m en las series centrales la próxima semana."
         : isRecoverySwim
         ? "En días regenerativos en piscina el objetivo es fluir, no competir contra el reloj."
-        : "Buen equilibrio entre técnica de brazada y estímulo cardiovascular.",
+        : isSwim
+        ? "Buen equilibrio entre técnica de brazada y estímulo cardiovascular."
+        : "Buen equilibrio entre trabajo técnico de fuerza/movilidad y control de pulso.",
     },
-    nextStepTip: "Hidrátate bien al salir de la piscina (la pérdida de líquidos en agua también cuenta).",
+    nextStepTip: isSwim
+      ? "Hidrátate bien al salir de la piscina (la pérdida de líquidos en agua también cuenta)."
+      : "Hidrátate bien y prioriza proteína + carbohidrato limpio para optimizar la recuperación.",
   };
 }
 
