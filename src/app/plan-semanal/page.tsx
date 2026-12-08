@@ -46,6 +46,7 @@ import { parseWorkoutModification } from "@/lib/workout-modifications";
 import { detectVamZoneForSession } from "@/lib/vam-zones";
 import { WorkoutModificationBanner } from "@/components/workout-modification-banner";
 import { AdaptiveWeekCard } from "@/components/adaptive-week-card";
+import { CalendarReviewDraftCard } from "@/components/calendar/calendar-review-draft-card";
 import { SessionFeedbackCard } from "@/components/session-feedback-card";
 import { SuuntoPushButton, type SuuntoSyncInfo } from "@/components/suunto-push-button";
 import { WorkoutDetailModal } from "@/components/workout-detail-modal";
@@ -1284,6 +1285,7 @@ export default function PlanSemanalPage() {
 
           {/* Columna Derecha Sticky (Panel de Carga y Adaptación Semanal) */}
           <div className="lg:col-span-5 lg:sticky lg:top-6 min-w-0">
+            <CalendarReviewDraftCard weekStart={weekStart} onPlanUpdated={() => load(true)} />
             <AdaptiveWeekCard currentViewWeekStart={weekStart} onPlanApplied={() => load(true)} />
           </div>
         </div>

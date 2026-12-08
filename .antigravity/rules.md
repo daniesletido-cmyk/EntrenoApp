@@ -132,3 +132,9 @@ Toda sesión de natación en análisis, programación, almacenamiento (`sessions
 
 
 
+# REGLAS PERMANENTES ENTRENOAPP
+
+## Revisión Obligatoria de Google Calendar + Confirmación Previa
+- Al abrir `Plan` (`/plan-semanal`) o recalcular semanas, consultar siempre los eventos de Google Calendar de la semana en curso y la siguiente (excluyendo festivos informativos que no bloqueen agenda), detectando solapamientos directos de horario y conflictos fisiológicos indirectos.
+- **Modo Borrador Obligatorio:** Prohibido sobrescribir el plan definitivo sin mostrar antes una propuesta de cambios (**Borrador de Adaptación Semanal**) con el evento detectado, el cambio propuesto y los botones **`Confirmar y Aplicar`** y **`Descartar / Mantener Plan`**.
+- **Invariantes Blindados:** Cero emojis Unicode (`lucide-react` exclusivamente), cálculo determinista y prioridad estricta `Suunto Real > Adaptación > Programado`.

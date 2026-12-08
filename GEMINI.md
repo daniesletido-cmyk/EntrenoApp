@@ -126,3 +126,12 @@ Siempre que diseñes o generes un archivo PDF de entrenamiento para Dani:
 
 
 
+
+
+---
+
+# REVISIÓN OBLIGATORIA DE GOOGLE CALENDAR + CONFIRMACIÓN PREVIA
+
+1. **Lectura Obligatoria al Planificar:** Al abrir `Plan` (`/plan-semanal`) o recalcular semanas, revisar siempre los eventos de Google Calendar de la semana en curso y la siguiente (excluyendo festivos informativos que no bloqueen agenda), detectando solapamientos directos y conflictos fisiológicos indirectos.
+2. **Modo Borrador Obligatorio (Prohibido Sobrescribir Silenciosamente):** Nunca sobrescribir el plan definitivo sin mostrar antes una propuesta de cambios (**Borrador de Adaptación Semanal**) con el evento detectado, el cambio propuesto y los botones **`Confirmar y Aplicar`** y **`Descartar / Mantener Plan`**.
+3. **Invariantes Blindados:** Cero emojis Unicode (`lucide-react` exclusivamente), cálculo determinista y prioridad estricta `Suunto Real > Adaptación > Programado`.
