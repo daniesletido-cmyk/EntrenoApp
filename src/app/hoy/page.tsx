@@ -22,6 +22,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { ReadinessCard, type ReadinessRecentSession } from "@/components/dashboard/readiness-card";
+import { DailyPulseBento } from "@/components/dashboard/daily-pulse-bento";
 import { FallbackManualModal } from "@/components/suunto/fallback-manual-modal";
 import { todayISO, weekStartOf, weekDates } from "@/lib/dates";
 import {
@@ -892,6 +893,12 @@ export default function HoyPage() {
           onSuccess={() => load(false)}
         />
       )}
+
+      <DailyPulseBento
+        readiness={readiness}
+        sleep={sleep}
+        todaySession={weekSessions.find((s) => s.date === today) ?? null}
+      />
 
       {shareCardSession && (
         <WorkoutShareCardModal
