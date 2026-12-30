@@ -129,7 +129,7 @@ export function DailyPulseBento({ readiness, sleep, todaySession }: DailyPulseBe
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* 1. Puntaje de Progreso Diario (0-100) */}
       <section
-        className="rounded-2xl p-5 flex flex-col justify-between gap-4"
+        className="rounded-3xl p-6 flex flex-col justify-between gap-4 transition-colors duration-200"
         style={{
           background: "var(--color-surface)",
           border: "1px solid var(--color-border)",
@@ -209,7 +209,7 @@ export function DailyPulseBento({ readiness, sleep, todaySession }: DailyPulseBe
 
       {/* 2. Calendario de Registros · Hoy */}
       <section
-        className="rounded-2xl p-5 flex flex-col gap-4"
+        className="rounded-3xl p-6 flex flex-col gap-4 transition-colors duration-200"
         style={{
           background: "var(--color-surface)",
           border: "1px solid var(--color-border)",
